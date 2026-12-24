@@ -47,7 +47,10 @@ jobs:
     # Pixel gate, BLOCKING. Both darwin (local) and linux (CI) baselines are
     # committed; any rendered pixel change fails until a baseline is updated
     # with a stated reason. See docs/design-system.md section 8.
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which Playwright 1.59.1 has no
+    # Chromium build for. Same image in ci.yml and visual-baselines.yml, so the
+    # baselines and the gate render alike.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       PLAYWRIGHT_BROWSERS_PATH: .playwright-browsers

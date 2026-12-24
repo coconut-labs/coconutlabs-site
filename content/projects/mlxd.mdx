@@ -2,10 +2,22 @@
 name: "mlxd"
 tagline: "Tenant-fair LLM inference on Apple Silicon."
 status: "research"
-result: "In research"
+result: "v0.1 built, not released"
 outbound: "https://github.com/coconut-labs"
 ---
 
-mlxd is a planned scheduler and admission layer that lives on top of `mlx_lm.server`. The thesis: today MLX has no tenant identity, so concurrent requests can bleed KV cache between callers. Once correctness is restored, the next gap is fairness, and the model has to be different from CUDA's KV-block partitioning because unified memory makes bandwidth the shared resource, not GPU memory.
+mlxd is a scheduler and admission layer for local inference on Apple Silicon. It sits in front of a local model server, knows which tenant sent each request, and decides whose turn is next. v0.1 is built and has a test suite. It is not released, and the repo is still private.
+
+## What we measured
+
+In one 60 s run per arm, a light tenant sharing a Mac with a heavy one waited a median of 43.3 s sent direct and 9.4 s through mlxd's fair scheduler (n=12 per arm, `google/gemma-3-12b` on LM Studio, mlxd 0.1.0, chip not recorded). The heavy tenant waited longer. [The full note](/evidence/one-noisy-tenant-on-a-mac) has the control arm, the older runs that disagree, and the limits.
+
+## The bug this page used to describe
+
+This page used to say that concurrent requests in MLX can bleed KV cache between callers. That was [reported against mlx_lm.server](https://github.com/ml-explore/mlx-lm/issues/965), and it has been fixed upstream. [PR #976](https://github.com/ml-explore/mlx-lm/pull/976) merged on 10 March 2026 and is in mlx-lm v0.31.1 and later. We read the fix in the source. We did not rerun the reproduction.
+
+## What is left
+
+Fairness. On CUDA, KVWarden can treat GPU memory as the thing tenants compete for. On Apple Silicon the memory is unified, so we think bandwidth is the shared resource and time on the model is what a scheduler has to divide. v0.1 divides turns. It does not split the KV cache per tenant.
 
 Sibling to KVWarden under coconut-labs. Shared methodology, separate codebase.

@@ -2,7 +2,7 @@ import type { Project } from "@/lib/content";
 
 /* No state pill above the wordmark. The maturity of each project is already
    in the result line below it: KVWarden carries its measured figures, mlxd
-   reads "In research", Coconut OS reads "Spec phase, kernel prototypes". A
+   reads "v0.1 built, not released", Coconut OS reads "Spec phase, kernel prototypes". A
    chip saying the same word twice was noise, not honesty. */
 export function ProjectHero({ project }: { project: Project }) {
   return (

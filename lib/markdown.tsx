@@ -164,6 +164,12 @@ export function parseMarkdown(markdown: string): MarkdownBlock[] {
   return blocks;
 }
 
+/** The part of a document before its first section heading. */
+export function leadOf(markdown: string): string {
+  const end = markdown.search(/^#{2,3} /m);
+  return (end === -1 ? markdown : markdown.slice(0, end)).trim();
+}
+
 export function Markdown({ content }: { content: string }): React.ReactElement {
   const blocks = parseMarkdown(content);
 

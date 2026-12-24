@@ -5,7 +5,10 @@ on:
 
 jobs:
   generate:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which Playwright 1.59.1 has no
+    # Chromium build for. Same image in ci.yml and visual-baselines.yml, so the
+    # baselines and the gate render alike.
+    runs-on: ubuntu-24.04
     env:
       PLAYWRIGHT_BROWSERS_PATH: .playwright-browsers
     steps:

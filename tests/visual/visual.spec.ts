@@ -22,6 +22,7 @@ const ROUTES = [
   "/",
   "/evidence",
   "/evidence/tenant-fairness-on-shared-inference",
+  "/evidence/one-noisy-tenant-on-a-mac",
   "/evidence/benchmarks",
   "/projects",
   "/projects/kvwarden",

@@ -15,7 +15,7 @@ const projects = [
     name: "mlxd",
     href: "/projects/mlxd",
     result: "Tenant-fair inference on Apple Silicon",
-    body: "A scheduler and admission layer on top of mlx_lm.server. Tenant identity first, then fairness on unified memory. Still in research.",
+    body: "A scheduler and admission layer for a local model server on a Mac. It knows which tenant sent each request and decides whose turn is next. v0.1 is built, not released.",
   },
   {
     name: "Coconut OS",

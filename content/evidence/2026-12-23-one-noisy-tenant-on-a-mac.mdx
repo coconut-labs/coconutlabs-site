@@ -1,0 +1,64 @@
+---
+title: "One noisy tenant on a Mac"
+dek: "Three 60-second runs, one per scheduler. The light tenant's median request took 43.3 s sent direct and 9.4 s through mlxd's fair scheduler, with 12 requests per run. The heavy tenant paid for part of it."
+date: "2026-12-23"
+type: "evidence"
+authors:
+  - "Shrey Patel"
+slug: "one-noisy-tenant-on-a-mac"
+status: "published"
+---
+
+## The setup
+
+Two tenants share one local model server. The flooder sends 2 requests per second. The starver sends one every 5 seconds. Together they ask for about 2.2 requests per second, and the server finishes about 0.9. A backlog is certain. The question is who waits in it.
+
+- **Machine:** an Apple Silicon Mac. The result files do not record the chip or the memory size, so we do not name them.
+- **Server:** LM Studio with `google/gemma-3-12b`. The model name comes from the committed bench script, not from the result files. The LM Studio version was not recorded.
+- **Scheduler:** mlxd 0.1.0, one request in flight at a time, equal weights.
+- **Load:** 60 s window, 16 output tokens per request, 132 requests per run, no errors.
+- **Runs:** one per arm, on 19 May 2026.
+
+## What happened
+
+Latency is the full request, from send to last byte. It is not time to first token.
+
+| Arm | Starver median (n=12) | Starver worst | Flooder median (n=120) |
+| --- | --- | --- | --- |
+| Direct to the server | 43.3 s | 82.7 s | 45.2 s |
+| mlxd, FIFO order | 46.3 s | 87.4 s | 48.2 s |
+| mlxd, fair order | 9.4 s | 13.2 s | 54.3 s |
+
+The middle row is the control. It puts mlxd in the path but keeps first-come order, and the starver gains nothing. So the gain comes from the ordering, not from having a proxy in front. Fair order cut the starver's median by 4.6× against direct and 4.9× against the control.
+
+It was not free. The flooder's median rose by 9.1 s against direct and 6.0 s against the control. The server did the same amount of work in all three runs, between 0.87 and 0.89 requests per second. Fair order only changed who waited.
+
+## Why our own notes had three ratios
+
+Our earlier write-ups say 2.1×, about 6× and 7× for the same idea. Those come from two older pairs of 30 s runs, with 6 starver requests per arm. We recomputed them.
+
+| Runs | Statistic | Ratio |
+| --- | --- | --- |
+| 60 s, n=12 | median | 4.6× |
+| 30 s, slow server, n=6 | median | 2.2× |
+| same runs | upper of the two middle values | 2.1× |
+| 30 s, fast server, n=6 | upper of the two middle values | 6.1× |
+| same runs | p95, which at n=6 is the maximum | 7.0× |
+
+Two of the gaps are arithmetic. 2.1× and 2.2× are the same runs with a different rule for the middle of an even list. 6.1× and 7.0× are the same runs with a different statistic, and a p95 over six samples is just the worst one.
+
+The gap between 2.2× and 6.1× is real, and we can only partly explain it. The bench settings match, but the server finished 0.34 requests per second in one direct run and 0.90 in the other. The files do not say why. mlxd releases about one request per second at these settings. When the server is slower than that, requests pile up behind the scheduler in a queue that does not know about tenants. That fits the smaller gain. We read it from the code and did not trace it.
+
+## What this does not show
+
+- One run per arm. There is no error bar on any number here.
+- The ratio is not a constant. In first-come order the backlog grows for as long as the overload lasts, so a longer window gives a larger ratio.
+- Fair order did not hold the starver flat. Its first request took 6.4 s and its last took 13.2 s.
+- One model, one machine, one load shape, short outputs.
+- The per-request data for the 6.1× and 7.0× pair was not kept. Only its printed summary survives.
+- The raw files and the script that recomputes these numbers are committed, but the mlxd repo is still private. You cannot check this yourself yet.
+
+## Next
+
+- Run each arm several times at 240 s, with the chip, memory and server version written into the result file.
+- Move the wait out of the queue that ignores tenants, then measure again.
