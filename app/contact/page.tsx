@@ -37,7 +37,7 @@ export const metadata = buildMetadata({
 const NOT_FOR = [
   "Sales outreach. If you are selling something, you can stop here.",
   "Recruiting. I am not hiring.",
-  "Bug reports for KVWarden or mlxd. File an issue on the repo instead.",
+  "Bug reports for KVWarden. File an issue on the repo instead.",
 ];
 
 export default function ContactPage() {
