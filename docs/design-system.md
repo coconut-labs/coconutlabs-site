@@ -141,5 +141,7 @@ No icon libraries. The full set: ● live/status dot, ○ open slot, ✓ pass,
   (threshold 0 matters: pixelmatch's default 0.2 ignores low-contrast
   changes and once passed a whole dark-theme background swap). Motion
   disabled via reduced motion; fonts awaited; deviceScaleFactor 1.
+- The home status strip shows two counts that the nightly job rewrites. The
+  spec pins those two numbers (`data-nightly`) and compares everything else.
 - Baseline update is a deliberate act: `npm run test:visual -- --update-snapshots`
   plus a commit message explaining what changed visually and why.
