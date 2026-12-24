@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { loadProject, loadWork } from "@/lib/content";
+import { leadOf, Markdown } from "@/lib/markdown";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -7,6 +8,17 @@ export const metadata = buildMetadata({
   description: "The lab's projects: KVWarden, mlxd, Coconut OS, the hall of demos, and the smaller tools behind the public work. One lab, several surfaces.",
   path: "/projects",
 });
+
+// The cards carry the opening of each project page, up to its first heading.
+// It goes through the renderer: printed as a plain string it shipped link
+// brackets and "##" as text.
+function ProjectLead({ content }: { content: string }) {
+  return (
+    <div className="mt-7 max-w-3xl space-y-5 text-lg leading-8 text-ink-1 [&_a]:text-accent [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-2">
+      <Markdown content={leadOf(content)} />
+    </div>
+  );
+}
 
 export default async function ProjectsPage() {
   const [kvwarden, mlxd, coconutOs, work] = await Promise.all([
@@ -39,7 +51,7 @@ export default async function ProjectsPage() {
           <p className="mt-8 font-mono text-[clamp(1.6rem,3.5vw,3.2rem)] leading-tight text-ink-0">
             {kvwarden.result}
           </p>
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-ink-1">{kvwarden.content}</p>
+          <ProjectLead content={kvwarden.content} />
           <div className="mt-8 flex flex-wrap gap-5 font-mono text-xs">
             <Link
               className="focus-ring inline-flex items-center gap-2 rounded-sm text-accent"
@@ -66,7 +78,7 @@ export default async function ProjectsPage() {
         <article className="mt-10 rounded-lg border border-rule bg-bg-1/40 p-8">
           <h2 className="text-[clamp(2.4rem,5vw,4.4rem)] leading-none">{mlxd.name}</h2>
           <p className="mt-3 font-mono text-xs uppercase text-ink-2">{mlxd.tagline}</p>
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-ink-1">{mlxd.content}</p>
+          <ProjectLead content={mlxd.content} />
           {mlxd.probeWindow ? (
             <p className="mt-5 font-mono text-xs text-ink-2">Probe window: {mlxd.probeWindow}.</p>
           ) : null}
@@ -84,7 +96,7 @@ export default async function ProjectsPage() {
         <article className="mt-10 rounded-lg border border-rule bg-bg-1/40 p-8">
           <h2 className="text-[clamp(2.4rem,5vw,4.4rem)] leading-none">{coconutOs.name}</h2>
           <p className="mt-3 font-mono text-xs uppercase text-ink-2">{coconutOs.tagline}</p>
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-ink-1">{coconutOs.content}</p>
+          <ProjectLead content={coconutOs.content} />
           <div className="mt-7 flex flex-wrap gap-5 font-mono text-xs">
             <Link
               className="focus-ring inline-flex items-center gap-2 rounded-sm text-accent"

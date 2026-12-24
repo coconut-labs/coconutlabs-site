@@ -61,6 +61,16 @@ test("/projects shows KVWarden + mlxd + Coconut OS + tools section", async ({ pa
   await expect(page.getByText(/In research/i).first()).toBeVisible();
 });
 
+test("/projects renders project copy, not raw markdown", async ({ page }) => {
+  await page.goto("/projects", { waitUntil: "domcontentloaded" });
+  const main = page.getByRole("main");
+  const text = await main.innerText();
+  for (const raw of ["](", "## ", "`", "**"]) {
+    expect(text).not.toContain(raw);
+  }
+  await expect(main.getByRole("link", { name: "coconutos.org" }).first()).toHaveAttribute("href", "https://coconutos.org");
+});
+
 // The filter row is gone: five tabs over three empty arrays, two of them the
 // destination of a cached permanent redirect. /evidence carries one kind of
 // thing and lists it plainly.

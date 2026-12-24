@@ -3,9 +3,15 @@ name: visual-baselines
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   generate:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which Playwright 1.59.1 has no
+    # Chromium build for. Same image in ci.yml and visual-baselines.yml, so the
+    # baselines and the gate render alike.
+    runs-on: ubuntu-24.04
     env:
       PLAYWRIGHT_BROWSERS_PATH: .playwright-browsers
     steps:
@@ -23,3 +29,17 @@ jobs:
           name: linux-visual-baselines
           path: tests/visual/visual.spec.ts-snapshots/*-linux.png
           retention-days: 3
+      # A deliberate act stays one: someone dispatches this on a branch and
+      # reads the image diff in the PR. It never commits to main.
+      - name: Commit the baselines to this branch
+        if: ${{ github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch }}
+        run: |
+          git add tests/visual/visual.spec.ts-snapshots/*-linux.png
+          if git diff --cached --quiet; then
+            echo "baselines already match, nothing to push"
+          else
+            git config user.name "$(git log -1 --format=%an)"
+            git config user.email "$(git log -1 --format=%ae)"
+            git commit -m "visual: linux baselines regenerated from $(git rev-parse --short HEAD)"
+            git push
+          fi

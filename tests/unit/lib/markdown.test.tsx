@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Markdown, parseMarkdown } from "@/lib/markdown";
+import { leadOf, Markdown, parseMarkdown } from "@/lib/markdown";
 
 describe("markdown renderer", () => {
   it("parses headings, paragraphs, lists, quotes, and code", () => {
@@ -12,5 +12,10 @@ describe("markdown renderer", () => {
     render(<Markdown content="A `scheduler` with [numbers](https://example.com)." />);
     expect(screen.getByText("scheduler")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "numbers" })).toHaveAttribute("href", "https://example.com");
+  });
+
+  it("takes the lead up to the first heading", () => {
+    expect(leadOf("One [a](https://a.org).\n\nTwo.\n\n## Specs\n\n- x")).toBe("One [a](https://a.org).\n\nTwo.");
+    expect(leadOf("Only ## inline here.")).toBe("Only ## inline here.");
   });
 });
