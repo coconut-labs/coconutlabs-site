@@ -8,7 +8,7 @@ outbound: "https://github.com/coconut-labs"
 
 mlxd is a scheduler and admission layer that sits on top of `mlx_lm.server`. It is in research and nothing is released yet.
 
-It started from a correctness bug. Under concurrent load, `mlx_lm.server` could answer one request with the output of another ([issue #965](https://github.com/ml-explore/mlx-lm/issues/965)). That was fixed upstream in [PR #976](https://github.com/ml-explore/mlx-lm/pull/976), first released in mlx-lm 0.31.1 in March 2026. The fix is not ours.
+An earlier version of this page described a correctness bug as still open. Under concurrent load, `mlx_lm.server` could put content from one request into the answer to another ([issue #965](https://github.com/ml-explore/mlx-lm/issues/965)). That was fixed upstream in [PR #976](https://github.com/ml-explore/mlx-lm/pull/976), first released in mlx-lm 0.31.1 in March 2026. The fix is not ours.
 
 What mlxd works on is fairness between tenants. The model has to be different from CUDA's KV-block partitioning because unified memory makes bandwidth the shared resource, not GPU memory.
 
