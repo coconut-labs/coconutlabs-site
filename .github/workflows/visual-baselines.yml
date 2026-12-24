@@ -31,6 +31,8 @@ jobs:
           retention-days: 3
       # A deliberate act stays one: someone dispatches this on a branch and
       # reads the image diff in the PR. It never commits to main.
+      # A push made with GITHUB_TOKEN does not start CI on its own: push another
+      # commit to run the gate on the new baselines.
       - name: Commit the baselines to this branch
         if: ${{ github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch }}
         run: |
