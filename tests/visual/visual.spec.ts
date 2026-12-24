@@ -37,6 +37,8 @@ const ROUTES = [
   "/colophon",
 ];
 
+const NIGHTLY_COUNTS = { "commits this week": 15, "repos tracked": 10 };
+
 const VIEWPORTS = [
   { name: "desktop", width: 1440, height: 900 },
   { name: "mobile", width: 375, height: 812 },
@@ -61,6 +63,16 @@ for (const vp of VIEWPORTS) {
           // settle any first-paint reveal that reduced-motion converts to
           // an instant state change
           await page.waitForTimeout(150);
+          // The nightly job rewrites these counts on main, which failed this
+          // gate on PRs that changed no pixels. Pin the numbers to the ones in
+          // the baseline; the words, type and layout are still compared.
+          await page.evaluate((pinned) => {
+            for (const el of document.querySelectorAll("[data-nightly]")) {
+              for (const [label, count] of Object.entries(pinned)) {
+                if (el.textContent?.endsWith(label)) el.textContent = `${count} ${label}`;
+              }
+            }
+          }, NIGHTLY_COUNTS);
           await expect(page).toHaveScreenshot(
             `${route.replaceAll("/", "_") || "_home"}-${vp.name}-${scheme}.png`,
             {

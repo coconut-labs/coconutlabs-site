@@ -6,6 +6,10 @@ result: "In research"
 outbound: "https://github.com/coconut-labs"
 ---
 
-mlxd is a planned scheduler and admission layer that lives on top of `mlx_lm.server`. The thesis: today MLX has no tenant identity, so concurrent requests can bleed KV cache between callers. Once correctness is restored, the next gap is fairness, and the model has to be different from CUDA's KV-block partitioning because unified memory makes bandwidth the shared resource, not GPU memory.
+mlxd is a scheduler and admission layer that sits on top of `mlx_lm.server`. It is in research and nothing is released yet.
+
+It started from a correctness bug. Under concurrent load, `mlx_lm.server` could answer one request with the output of another ([issue #965](https://github.com/ml-explore/mlx-lm/issues/965)). That was fixed upstream in [PR #976](https://github.com/ml-explore/mlx-lm/pull/976), first released in mlx-lm 0.31.1 in March 2026. The fix is not ours.
+
+What mlxd works on is fairness between tenants. The model has to be different from CUDA's KV-block partitioning because unified memory makes bandwidth the shared resource, not GPU memory.
 
 Sibling to KVWarden under coconut-labs. Shared methodology, separate codebase.
