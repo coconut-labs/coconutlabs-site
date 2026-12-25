@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 /* Ironwright ships films, not an in-browser demo, so the page's contract is
-   honesty about that: five lazy videos (intro + four packs), the four-pack
-   claim stated against the six films that exist, and no source link until
-   the repository is public. */
+   honesty about that: five lazy videos (intro + four packs), the fifth pack
+   named as having no film, the two spec-only films named as ideation, and no
+   wording that suggests a hosted product while nothing is deployed. */
 
 test("the page carries the intro and exactly four pack films, all lazy", async ({ page }) => {
   await page.goto("/projects/ironwright");
@@ -58,4 +58,19 @@ test("the pack films are the four real packs, named", async ({ page }) => {
   for (const name of ["Brightline Retail", "Corvane Distribution", "Harborview Bank", "Granite Mutual"]) {
     await expect(page.getByText(name)).toBeVisible();
   }
+});
+
+test("the fifth pack is named as having no film yet", async ({ page }) => {
+  await page.goto("/projects/ironwright");
+  await expect(page.getByText("The fifth pack, Quillback Casualty", { exact: false })).toContainText("has no film yet");
+});
+
+test("the page says the team version is not deployed and not ready", async ({ page }) => {
+  await page.goto("/projects/ironwright");
+  const row = page.locator("details", { hasText: "What changed since the films" });
+  // Closed on phones, opened after hydration on desktop.
+  await row.evaluate((el) => el.setAttribute("open", ""));
+  await expect(row.getByText("It is not deployed anywhere", { exact: false })).toBeVisible();
+  await expect(row.getByText("not ready to launch", { exact: false })).toBeVisible();
+  await expect(row.locator('a[href$="docs/review/2026-11-production-qa.md"]')).toHaveCount(1);
 });
