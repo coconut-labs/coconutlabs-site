@@ -176,14 +176,14 @@ const UNIT_CARDS: UnitCard[] = [
   {
     title: "Ironwright",
     hook: "A company that runs on mainframe files and CSV drops, taken to the point where an AI agent can make a business decision on it, safely.",
-    action: "Watch the engine take four mock businesses from legacy mess to a policy-gated agent decision, rendered from its own runs.",
+    action: "Watch the engine take mock businesses from legacy mess to a policy-gated agent decision, rendered from its own runs.",
     numbers: (
       <>
-        <span className="font-mono">4 packs</span> with planted defects and ground truth ·
+        <span className="font-mono">5 packs</span> with planted defects and ground truth ·
         write-audit-publish on Iceberg · hash-chained audit · $0, local, no keys
       </>
     ),
-    meta: "Legacy modernization · one engine, four mock businesses",
+    meta: "Legacy modernization · one engine, five mock businesses",
     href: "/projects/ironwright",
     source: "https://github.com/ShreyPatel4/ironwright",
     caveat: "The films are the engine's own runs, and the demo verifies the run's hash-chained audit log in your browser. No pack executes end to end on this page yet.",

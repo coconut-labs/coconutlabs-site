@@ -6,7 +6,7 @@ import Demo from "./Demo";
 export const metadata = buildMetadata({
   title: "Ironwright · Coconut Labs",
   description:
-    "A company that runs on mainframe files and CSV drops, taken to the point where an AI agent can make a business decision on it, safely. Four industry packs, $0, local.",
+    "A company that runs on mainframe files and CSV drops, taken to the point where an AI agent can make a business decision on it, safely. Five industry packs, $0, local.",
   path: "/projects/ironwright",
 });
 
@@ -43,7 +43,7 @@ export default function IronwrightPage() {
         <p className="mt-6 max-w-2xl text-xl leading-9 text-ink-1">
           A company that runs on old iron: mainframe fixed-width files, aging databases, CSV
           drops. Ironwright takes it, end to end, to the point where an AI agent can make a real
-          business decision on top of that data, safely. Not one demo: one engine and four mock
+          business decision on top of that data, safely. Not one demo: one engine and five mock
           businesses, each with its own legacy mess, its own ontology, and its own agent.
         </p>
 
@@ -57,6 +57,7 @@ export default function IronwrightPage() {
           />
           <figcaption className="mt-2 font-mono text-[12px] text-ink-2">
             The whole story in 3 min 41 s, rendered from the engine&rsquo;s own runs. Silent.
+            Made in October 2026, so it shows four of the five packs.
           </figcaption>
         </figure>
 
@@ -77,7 +78,7 @@ export default function IronwrightPage() {
               },
               {
                 label: "agent decides",
-                text: "A LangGraph agent works the decision through ontology calls only, behind default-deny policy. Irreversible actions stop for a human. Every step lands in a hash-chained audit log.",
+                text: "A LangGraph agent works the decision through ontology calls only, behind default-deny policy. Actions marked for approval stop for a human. Every action lands in a hash-chained audit log.",
               },
             ]}
           />
@@ -93,11 +94,11 @@ export default function IronwrightPage() {
           <Demo />
         </div>
 
-        <h2 className="mt-14 text-2xl">Four packs, four decisions</h2>
+        <h2 className="mt-14 text-2xl">Five packs, five decisions</h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-ink-1">
           Each film below is rendered from the engine&rsquo;s own export for that pack: the
           numbers, runs and traces on screen are what the engine actually produced. 1 min 34 s
-          each, silent.
+          each, silent. They cover the first four packs.
         </p>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -119,6 +120,12 @@ export default function IronwrightPage() {
           ))}
         </div>
 
+        <p className="mt-8 max-w-2xl text-base leading-7 text-ink-1">
+          The fifth pack, Quillback Casualty, landed on 2026-11-04 and has no film yet. Its
+          question: was this loss covered on the loss date, or does a person need to review the
+          coverage?
+        </p>
+
         <div className="mt-14 border-t border-rule">
           <h2 className="sr-only">Go deeper</h2>
 
@@ -127,8 +134,35 @@ export default function IronwrightPage() {
               Everything runs on a laptop for $0: no Docker, no API keys, no cloud account. The
               lakehouse is PyIceberg on SQLite with DuckDB reads. The agent runs offline by
               default; pointing it at a hosted model is a config change, not a code change. The
-              suite is 9 tests covering the engine and all four packs end to end, green on the
-              2026-10-13 build of this page (Apple M1 Pro).
+              suite had 9 tests when this page first shipped on 2026-10-13. On 2026-12-24 (UTC) the{" "}
+              <a
+                className="focus-ring text-accent underline decoration-1 underline-offset-2"
+                href="https://github.com/ShreyPatel4/ironwright/actions/runs/51509818925"
+              >
+                CI run on main
+              </a>{" "}
+              (commit 648c5f5, GitHub-hosted Linux) passed 2,839 tests with 0 failures.
+              GitHub shows the test log only when you are signed in. CI also runs
+              all five packs end to end and fails if any eval fails.
+            </p>
+          </Disclosure>
+
+          <Disclosure summary="What changed since the films, and what is not ready" defaultOpenDesktop>
+            <p className="max-w-2xl text-base leading-7 text-ink-1">
+              The repository now also holds a version for teams: sign up, upload exports from your
+              own systems, and run the same gated pipeline over them. It runs on your own machine.
+              It is not deployed anywhere, and there is no hosted service to sign up for.
+            </p>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-ink-1">
+              Our own QA says it is not ready to launch. The re-run on 2026-12-23 closed the one
+              blocking defect and left four that must be fixed first. The{" "}
+              <a
+                className="focus-ring text-accent underline decoration-1 underline-offset-2"
+                href="https://github.com/ShreyPatel4/ironwright/blob/main/docs/review/2026-11-production-qa.md"
+              >
+                full QA report
+              </a>{" "}
+              is public, with what broke and what held.
             </p>
           </Disclosure>
 
@@ -136,15 +170,15 @@ export default function IronwrightPage() {
             <p className="max-w-2xl text-base leading-7 text-ink-1">
               Healthcare and investing films exist too, rendered from hand-written specs rather
               than engine runs. They are ideation, not evidence, so they are not shown beside the
-              four real packs. They ship with the source and are labeled the same way there.
+              real packs. They ship with the source and are labeled the same way there.
             </p>
           </Disclosure>
 
           <Disclosure summary="The policy and audit posture">
             <p className="max-w-2xl text-base leading-7 text-ink-1">
               Policy is Cedar-style and default deny: an action either has a permit or it does
-              not run, and irreversible actions carry forbids that route to human approval
-              instead. Model output never picks an action and never reaches a tool argument. The
+              not run. Some actions are forbidden to agents outright. Others are permitted but wait
+              for a person to approve them. Model output never picks an action and never reaches a tool argument. The
               audit log is hash-chained, so editing history breaks the chain visibly.
             </p>
           </Disclosure>
@@ -158,9 +192,12 @@ export default function IronwrightPage() {
               >
                 github.com/ShreyPatel4/ironwright
               </a>
-              : the engine, the four packs, the tests, and the scripts that rendered these very
-              films from the engine&rsquo;s own exports. Clone it and <span className="font-mono text-[13px]">make test</span>{" "}
-              runs the same 9 tests this page cites.
+              : the engine, the five packs, the tests, and the scripts that rendered these very
+              films from the engine&rsquo;s own exports. Clone it, run{" "}
+              <span className="font-mono text-[13px]">make install</span>, then{" "}
+              <span className="font-mono text-[13px]">make test</span>. Tests that need Postgres, an
+              object store or a browser are skipped if you do not have them, so your count can
+              differ from CI&rsquo;s.
             </p>
           </Disclosure>
         </div>
