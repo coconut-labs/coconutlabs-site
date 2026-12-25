@@ -78,7 +78,7 @@ export default function IronwrightPage() {
               },
               {
                 label: "agent decides",
-                text: "A LangGraph agent works the decision through ontology calls only, behind default-deny policy. Irreversible actions stop for a human. Every step lands in a hash-chained audit log.",
+                text: "A LangGraph agent works the decision through ontology calls only, behind default-deny policy. Actions marked for approval stop for a human. Every action lands in a hash-chained audit log.",
               },
             ]}
           />
@@ -134,14 +134,15 @@ export default function IronwrightPage() {
               Everything runs on a laptop for $0: no Docker, no API keys, no cloud account. The
               lakehouse is PyIceberg on SQLite with DuckDB reads. The agent runs offline by
               default; pointing it at a hosted model is a config change, not a code change. The
-              suite had 9 tests when this page first shipped on 2026-10-13. On 2026-12-24 the{" "}
+              suite had 9 tests when this page first shipped on 2026-10-13. On 2026-12-24 (UTC) the{" "}
               <a
                 className="focus-ring text-accent underline decoration-1 underline-offset-2"
                 href="https://github.com/ShreyPatel4/ironwright/actions/runs/51509818925"
               >
                 CI run on main
               </a>{" "}
-              (commit 648c5f5, GitHub-hosted Linux) passed 2,839 tests with 0 failures. CI also runs
+              (commit 648c5f5, GitHub-hosted Linux) passed 2,839 tests with 0 failures.
+              GitHub shows the test log only when you are signed in. CI also runs
               all five packs end to end and fails if any eval fails.
             </p>
           </Disclosure>
@@ -176,8 +177,8 @@ export default function IronwrightPage() {
           <Disclosure summary="The policy and audit posture">
             <p className="max-w-2xl text-base leading-7 text-ink-1">
               Policy is Cedar-style and default deny: an action either has a permit or it does
-              not run, and irreversible actions carry forbids that route to human approval
-              instead. Model output never picks an action and never reaches a tool argument. The
+              not run. Some actions are forbidden to agents outright. Others are permitted but wait
+              for a person to approve them. Model output never picks an action and never reaches a tool argument. The
               audit log is hash-chained, so editing history breaks the chain visibly.
             </p>
           </Disclosure>
@@ -192,8 +193,11 @@ export default function IronwrightPage() {
                 github.com/ShreyPatel4/ironwright
               </a>
               : the engine, the five packs, the tests, and the scripts that rendered these very
-              films from the engine&rsquo;s own exports. Clone it and <span className="font-mono text-[13px]">make test</span>{" "}
-              runs the suite.
+              films from the engine&rsquo;s own exports. Clone it, run{" "}
+              <span className="font-mono text-[13px]">make install</span>, then{" "}
+              <span className="font-mono text-[13px]">make test</span>. Tests that need Postgres, an
+              object store or a browser are skipped if you do not have them, so your count will be
+              lower than CI&rsquo;s.
             </p>
           </Disclosure>
         </div>

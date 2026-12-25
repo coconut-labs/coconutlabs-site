@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 /* Ironwright ships films, not an in-browser demo, so the page's contract is
    honesty about that: five lazy videos (intro + four packs), the fifth pack
-   named as having no film, the two spec-only films named as ideation, and no
-   wording that suggests a hosted product while nothing is deployed. */
+   named as having no film, the two spec-only films named as ideation, and the
+   team version named as not deployed and not ready. */
 
 test("the page carries the intro and exactly four pack films, all lazy", async ({ page }) => {
   await page.goto("/projects/ironwright");
