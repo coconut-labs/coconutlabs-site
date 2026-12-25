@@ -196,8 +196,8 @@ export default function IronwrightPage() {
               films from the engine&rsquo;s own exports. Clone it, run{" "}
               <span className="font-mono text-[13px]">make install</span>, then{" "}
               <span className="font-mono text-[13px]">make test</span>. Tests that need Postgres, an
-              object store or a browser are skipped if you do not have them, so your count will be
-              lower than CI&rsquo;s.
+              object store or a browser are skipped if you do not have them, so your count can
+              differ from CI&rsquo;s.
             </p>
           </Disclosure>
         </div>
