@@ -19,7 +19,7 @@ With a per-tenant limit, the quiet tenant's p99 TTFT is **61.5 ms** under floode
 
 ## What changed
 
-Both flooded runs went through the same router. In one, each tenant could send 10 requests a second, with a burst of 10, and the rest were refused. In the other there was no limit, and every request went straight on to the engine. The router's own queue never filled in either run, so the limit is what made the difference. An earlier version of this note also described cache accounting. KVWarden does not read or write the KV cache today.
+Both flooded runs went through the same router. In one, each tenant could send 10 requests a second, with a burst of 10, and the rest were refused. In the other there was no limit, and every request went straight on to the engine. The router's own queue never filled in either run, so the gap does not come from queueing in the router. The runs were on separate machines, so part of it may be the machine. An earlier version of this note also described cache accounting. KVWarden does not read or write the KV cache today.
 
 ## Why this matters
 
