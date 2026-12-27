@@ -74,3 +74,15 @@ test("the page says the team version is not deployed and not ready", async ({ pa
   await expect(row.getByText("not ready to launch", { exact: false })).toBeVisible();
   await expect(row.locator('a[href$="docs/review/2026-11-production-qa.md"]')).toHaveCount(1);
 });
+
+/* The mount in middleware.ts is off until IRONWRIGHT_SITE_KEY is set, and the
+   test server never has it. Nothing is hosted yet, so the path must not lead
+   anywhere. */
+test("the hosted console path is a 404 while no key is set", async ({ request }) => {
+  for (const path of ["/projects/ironwright/app", "/projects/ironwright/app/auth/login"]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(404);
+    // A Worker that is not there may answer 404 too. This one is the site's own.
+    expect(res.headers()["x-middleware-rewrite"], path).toBeUndefined();
+  }
+});
