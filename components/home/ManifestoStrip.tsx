@@ -15,9 +15,14 @@ export function ManifestoStrip() {
               <SplitText text="The lab is small by design. Fewer abstractions between the benchmark, the note, and the code." />
             </p>
           </div>
+          <figure>
           <blockquote className="border-l-2 border-ink-0 pl-6 text-[clamp(1.5rem,2.6vw,2.3rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink-0">
-            1,585 ms of waiting for a prompt that costs 53.9 ms with nothing else on the box.
+            At p99, a quiet tenant waits 52.4 ms for its first token alone, 81.5 ms in a flood, and 61.5 ms in the same flood with a per-tenant limit.
           </blockquote>
+          <figcaption className="mt-4 pl-6 font-mono text-[11px] leading-5 text-ink-2">
+            1× A100 · Llama-3.1-8B · vLLM 0.19.1 · 300 s, first 10 s left out · one run per arm · n=310 to 311
+          </figcaption>
+          </figure>
         </div>
       </div>
     </section>

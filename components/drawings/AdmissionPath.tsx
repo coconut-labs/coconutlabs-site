@@ -4,10 +4,10 @@ import { Defs, NodeBox, SheetFrame, T, TitleBlock } from "./primitives";
 /* DWG-01: the kvwarden admission path.
  *
  * Request -> token bucket -> admission gate -> tenant-blind vLLM engine ->
- * response, with the FIFO bypass drawn dashed as the control and the two
+ * response, with the FIFO baseline drawn dashed as the control and the two
  * measured p99 figures as dimension lines between the same endpoints.
- * Numbers are the canonical bench: 61.5 ms post-warmup (n=311) vs 1,585 ms
- * FIFO, 26×, on 1× A100, Llama-3.1-8B, vLLM 0.19.1, 300 s. */
+ * Numbers are the canonical bench: 61.5 ms gated vs 81.5 ms FIFO, n=311 each,
+ * first 10 s left out of both, on 1× A100, Llama-3.1-8B, vLLM 0.19.1, 300 s. */
 
 const W = 980;
 const H = 470;
@@ -16,7 +16,7 @@ const ID = "dwg1";
 export function AdmissionPath() {
   return (
     <svg
-      aria-label="Working drawing of the kvwarden admission path. A request passes through a token bucket and an admission gate before reaching a tenant-blind vLLM engine. The gated path measures 61.5 milliseconds p99 for a quiet tenant; the dashed FIFO bypass measures 1,585 milliseconds, 26 times slower."
+      aria-label="Working drawing of the kvwarden admission path. A request passes through a token bucket and an admission gate before reaching a tenant-blind vLLM engine. The gated path measures 61.5 milliseconds p99 for a quiet tenant; the dashed FIFO baseline, without a per-tenant limit, measures 81.5 milliseconds, 1.3 times as long."
       className="block h-auto w-full"
       focusable="false"
       role="img"
@@ -79,17 +79,17 @@ export function AdmissionPath() {
         tenant-blind past this line
       </T>
 
-      {/* FIFO bypass: the control, dashed */}
+      {/* FIFO baseline: the control, skips the bucket only, dashed */}
       <path
-        d="M 50 158 V 250 H 716 V 202"
+        d="M 50 158 V 250 H 344 V 158"
         fill="none"
         markerEnd={`url(#${ID}-a-dim)`}
         stroke={INK_DIM}
         strokeDasharray="6 4"
         strokeWidth={1.25}
       />
-      <T fill={INK_DIM} x={383} y={242}>
-        FIFO baseline · no bucket, no gate
+      <T anchor="start" fill={INK_DIM} x={356} y={242}>
+        FIFO baseline · limit switched off
       </T>
 
       {/* dimension lines: measured, between the same endpoints */}
@@ -106,7 +106,7 @@ export function AdmissionPath() {
         y2={310}
       />
       <T fill={ACCENT} size={11} x={469} y={302}>
-        61.5 ms p99 · quiet tenant · post-warmup · n=311
+        61.5 ms p99 · quiet tenant · first 10 s left out · n=311
       </T>
       <line
         markerEnd={`url(#${ID}-a-dim)`}
@@ -120,7 +120,7 @@ export function AdmissionPath() {
         y2={345}
       />
       <T fill={INK_DIM} x={469} y={337}>
-        1,585 ms p99 · same tenant when FIFO meets a flood · 26×
+        81.5 ms p99 · same tenant when FIFO meets a flood · n=311 · 1.3×
       </T>
 
       {/* regime note: numbers travel with their conditions */}

@@ -2,8 +2,8 @@
 name: "KVWarden"
 tagline: "Tenant fairness on shared inference."
 status: "live"
-result: "1.14× of solo TTFT, 26× better than FIFO"
+result: "Quiet-tenant p99 in a flood: 1.17× of solo, 1.56× on FIFO"
 outbound: "https://kvwarden.org"
 ---
 
-KVWarden is a scheduler and cache-pressure experiment for shared LLM inference. The first public result is narrow on purpose: a quiet tenant stays near solo latency while a flooder pushes the system. The harness is public; the plots do not hide the quiet tenant in an aggregate.
+KVWarden is a per-tenant request limiter for shared LLM inference. The first public result is narrow on purpose: a quiet tenant stays closer to its solo latency than on FIFO while a flooder pushes the system (1× A100 · Llama-3.1-8B · vLLM 0.19.1 · 300 s · n=310 to 311, one run per arm). The flooder pays for it: 68% of its requests were refused. The harness is public; the plots do not hide the quiet tenant in an aggregate.

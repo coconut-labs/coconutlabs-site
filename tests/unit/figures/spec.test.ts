@@ -147,7 +147,7 @@ describe("the caption convention", () => {
   it("writes a measured caption as the full regime", () => {
     const caption = composeCaption(distExample as FigureSpec);
     expect(caption.left).toBe("fig-ev-01 · quiet-tenant TTFT p99");
-    expect(caption.right).toBe("1x A100 · Llama-3.1-8B · vLLM 0.19.1 · n=311 · 300 s");
+    expect(caption.right).toBe("1x A100 · Llama-3.1-8B · vLLM 0.19.1 · n=310 to 311 · 300 s, first 10 s left out");
     expect(caption.footnote).toEqual({
       label: "numbers",
       href: "/evidence/benchmarks",

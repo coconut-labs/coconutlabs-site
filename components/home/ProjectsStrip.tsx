@@ -8,8 +8,8 @@ const projects = [
   {
     name: "KVWarden",
     href: "/projects/kvwarden",
-    result: "1.14× of solo · 26× better than FIFO",
-    body: "Tenant fairness on shared inference. A quiet tenant stays near solo latency while a flooder pushes the same engine.",
+    result: "Quiet-tenant p99 in a flood: 1.17× of solo, 1.56× on FIFO",
+    body: "Tenant fairness on shared inference. A quiet tenant stays closer to its solo latency than on FIFO while a flooder pushes the same engine. 1× A100 · Llama-3.1-8B · vLLM 0.19.1 · 300 s · n=310 to 311.",
   },
   {
     name: "mlxd",

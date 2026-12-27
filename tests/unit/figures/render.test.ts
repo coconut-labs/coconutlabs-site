@@ -151,7 +151,7 @@ describe("the honesty rule, in the output", () => {
 
   it("puts the grade in the right caption slot", () => {
     const measured = renderFigure(SPECS.find((s) => s.claim === "measured")!);
-    expect(measured.caption.right).toContain("n=311");
+    expect(measured.caption.right).toContain("n=310 to 311");
     const illustrative = renderFigure(SPECS.find((s) => s.claim === "illustrative")!);
     expect(illustrative.caption.right).toBe("illustrative · shape only");
     const schematic = renderFigure(SPECS.find((s) => s.claim === "schematic")!);

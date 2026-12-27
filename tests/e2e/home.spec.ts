@@ -14,11 +14,11 @@ test("home renders the full composition in the new order", async ({ page }) => {
 
   // Plot card carries provenance, not just numbers
   await expect(page.getByText(/quiet-tenant p99 TTFT/i)).toBeVisible();
-  await expect(page.getByText(/n=311 post-warmup/i)).toBeVisible();
+  await expect(page.getByText(/one run per arm · first 10 s left out of all three · n=310 solo, 311 in each flood run/i)).toBeVisible();
 
   // Stat rail
   await expect(page.getByText("ratio to solo")).toBeVisible();
-  await expect(page.getByText("vs fifo tail")).toBeVisible();
+  await expect(page.getByText("fifo vs kvwarden p99")).toBeVisible();
 
   // Strips — Projects (three flagships) above Research (rows)
   await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();

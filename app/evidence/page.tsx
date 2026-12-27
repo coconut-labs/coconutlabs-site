@@ -25,13 +25,12 @@ export default async function EvidencePage() {
         <h1 className="mt-5 text-[clamp(30px,4vw,46px)] leading-[1.05] tracking-[-0.03em]">Evidence</h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-ink-1">
           Every entry is a lab record: a claim, the bench that tested it, and what survived. A
-          failed result is evidence too, so it gets an entry like any other. Newest first, each one
-          linked to its canonical artifact.
+          failed result is evidence too, so it gets an entry like any other. Newest first.
         </p>
 
         <div className="mt-10 flex items-center justify-between border-y border-rule py-4 font-mono text-xs uppercase text-ink-2">
           <p>
-            provenance for every number lives on the{" "}
+            provenance for the KVWarden numbers lives on the{" "}
             <Link className="focus-ring rounded-sm text-accent underline decoration-1 underline-offset-2" href="/evidence/benchmarks">
               benchmarks page
             </Link>
