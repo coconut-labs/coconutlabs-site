@@ -57,7 +57,7 @@ test("/projects shows KVWarden + mlxd + Coconut OS + tools section", async ({ pa
   await expect(page.getByRole("heading", { name: "mlxd" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Coconut OS" })).toBeVisible();
   await expect(page.getByText(/tools and experiments/i)).toBeVisible();
-  await expect(page.getByText(/1\.14× of solo TTFT, 26× better than FIFO/i)).toBeVisible();
+  await expect(page.getByText(/Quiet-tenant p99 in a flood: 1\.17× of solo, 1\.56× on FIFO/i)).toBeVisible();
   await expect(page.getByText(/In research/i).first()).toBeVisible();
 });
 

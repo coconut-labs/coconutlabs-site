@@ -6,10 +6,11 @@ import { getLatestPostSlug } from "@/lib/content";
 // column is the plot card that backs it, stat rail underneath. The DotField
 // ground behind it is mounted page-wide by app/page.tsx, not here.
 const BARS = [
-  { label: "solo", ms: 53.9, cls: "bg-ink-2" },
+  { label: "solo", ms: 52.4, cls: "bg-ink-2" },
   { label: "kvwarden", ms: 61.5, cls: "bg-accent" },
+  { label: "fifo", ms: 81.5, cls: "bg-danger/60" },
 ] as const;
-const SCALE_MAX = 80;
+const SCALE_MAX = 100;
 
 export async function Hero() {
   const latestSlug = await getLatestPostSlug();
@@ -67,16 +68,9 @@ export async function Hero() {
                 <span className="text-right font-mono text-[13px] text-ink-0">{b.ms} ms</span>
               </div>
             ))}
-            <div className="grid grid-cols-[6.5rem_1fr_4rem] items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-2">fifo</span>
-              <div className="h-3.5 rounded-sm border border-dashed border-danger/60">
-                <div className="h-full w-full rounded-sm bg-danger/15" />
-              </div>
-              <span className="text-right font-mono text-[13px] text-danger">1,585</span>
-            </div>
           </div>
           <p className="mt-4 border-t border-[var(--hair)] pt-3 font-mono text-[10.5px] leading-5 text-ink-2">
-            1× A100 · Llama-3.1-8B · vLLM 0.19.1 · n=311 post-warmup · FIFO bar off scale.{" "}
+            1× A100 · Llama-3.1-8B · vLLM 0.19.1 · one run per arm · first 10 s left out of all three · n=310 solo, 311 in each flood run.{" "}
             <Link className="focus-ring text-accent underline decoration-1 underline-offset-2" href="/evidence/benchmarks">
               full provenance
             </Link>
@@ -87,8 +81,8 @@ export async function Hero() {
       {/* stat rail */}
       <div className="relative mx-auto mt-14 grid max-w-[88rem] grid-cols-2 gap-px overflow-hidden rounded-sm border border-rule bg-rule md:grid-cols-4">
         {[
-          { label: "ratio to solo", value: "1.14×" },
-          { label: "vs fifo tail", value: "26×" },
+          { label: "ratio to solo", value: "1.17×" },
+          { label: "fifo vs kvwarden p99", value: "1.3×" },
           { label: "harness", value: "public" },
           { label: "engineers", value: "two" },
         ].map((s) => (

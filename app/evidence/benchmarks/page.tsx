@@ -11,24 +11,27 @@ export const metadata = buildMetadata({
 // Every figure on this page comes from committed artifacts in
 // coconut-labs/kvwarden. Regime: 1x A100 SXM4, Llama-3.1-8B-Instruct,
 // vLLM 0.19.1, 300 s sustained, flooder 32 RPS + quiet tenant 1 RPS.
-// Full-bench percentiles are the whole 300 s window; the hero p99 excludes
-// the first 10 s JIT warmup transient per CORRECTIONS C7 in the repo.
-const REGIME = "1× A100 SXM4 · Llama-3.1-8B · vLLM 0.19.1 · 300 s · flooder 32 RPS / quiet 1 RPS";
+// Every percentile here leaves out the first 10 s of its run, the same rule for
+// all three arms. Until this correction only the gated arm was trimmed, which
+// produced a 26x that the raw data does not support.
+const REGIME = "1× A100 SXM4 · Llama-3.1-8B · vLLM 0.19.1 · 300 s · flooder 32 RPS / quiet 1 RPS · run 19 April 2026, before the rename from InferGrid";
 
 const STATS = [
-  { label: "quiet tenant p99 TTFT", value: "61.5", unit: "ms", note: "1.14× of solo · post-warmup · n=311", tone: "good" },
-  { label: "solo baseline p99", value: "53.9", unit: "ms", note: "same box, no contention · n=320", tone: "plain" },
-  { label: "tail vs FIFO", value: "26×", unit: "", note: "1,585 ms down to 61.5 ms", tone: "plain" },
-  { label: "quiet requests", value: "321", unit: "ok", note: "0 errors, both arms", tone: "plain" },
+  { label: "quiet tenant p99, kvwarden", value: "61.5", unit: "ms", note: "1.17× of solo · n=311", tone: "good" },
+  { label: "quiet tenant p99, FIFO", value: "81.5", unit: "ms", note: "1.56× of solo · n=311", tone: "plain" },
+  { label: "quiet tenant p99, solo", value: "52.4", unit: "ms", note: "no flooder · n=310", tone: "plain" },
+  { label: "FIFO vs kvwarden p99", value: "1.3×", unit: "", note: "81.5 ms against 61.5 ms", tone: "plain" },
 ] as const;
 
-// CSS bar chart: percentile spread of the quiet tenant, kvwarden arm,
-// full 300 s bench. FIFO p99 drawn as the off-scale reference.
-const SCALE_MAX = 80; // ms, x-axis ceiling; FIFO p99 is 20x past it
+// CSS bar chart: the quiet tenant's median and p99 in each arm.
+const SCALE_MAX = 100; // ms, x-axis ceiling
 const BARS = [
-  { label: "p50", ms: 37.9 },
-  { label: "p95", ms: 51.4 },
-  { label: "p99 (post-warmup)", ms: 61.5 },
+  { label: "p50 · solo", ms: 34.4, cls: "bg-ink-2" },
+  { label: "p50 · kvwarden", ms: 37.3, cls: "bg-accent" },
+  { label: "p50 · FIFO", ms: 58.3, cls: "bg-danger/60" },
+  { label: "p99 · solo", ms: 52.4, cls: "bg-ink-2" },
+  { label: "p99 · kvwarden", ms: 61.5, cls: "bg-accent" },
+  { label: "p99 · FIFO", ms: 81.5, cls: "bg-danger/60" },
 ] as const;
 
 export default function BenchmarksPage() {
@@ -46,7 +49,7 @@ export default function BenchmarksPage() {
         </div>
 
         <p className="mt-6 max-w-2xl text-base leading-7 text-ink-1">
-          This is the lab&rsquo;s proof page: every number we cite in public lives here, and a
+          This is the lab&rsquo;s proof page: every KVWarden result we cite in public lives here, and a
           number without its hardware, sample count, and methodology is not a result. Every figure
           below carries all three and links to the raw artifact that produced it.
         </p>
@@ -70,7 +73,7 @@ export default function BenchmarksPage() {
         <div className="mt-12 rounded-sm border border-rule bg-bg-1 p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-[22px] font-semibold tracking-[-0.03em]">Quiet-tenant TTFT under flood</h2>
-            <p className="font-mono text-[11px] text-ink-2">kvwarden token bucket · full 300 s bench</p>
+            <p className="font-mono text-[11px] text-ink-2">p50 and p99 per arm · 300 s runs</p>
           </div>
           <div className="mt-6 space-y-4">
             {BARS.map((b) => (
@@ -78,67 +81,85 @@ export default function BenchmarksPage() {
                 <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-2">{b.label}</span>
                 <div className="h-4 rounded-sm bg-bg-2">
                   <div
-                    className="h-4 rounded-sm bg-accent"
+                    className={`h-4 rounded-sm ${b.cls}`}
                     style={{ width: `${Math.min(100, (b.ms / SCALE_MAX) * 100)}%` }}
                   />
                 </div>
                 <span className="text-right font-mono text-sm text-ink-0">{b.ms} ms</span>
               </div>
             ))}
-            <div className="grid grid-cols-[9rem_1fr_4.5rem] items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-2">p99 · FIFO</span>
-              <div className="h-4 rounded-sm border border-dashed border-danger/60 bg-transparent">
-                <div className="h-full w-full rounded-sm bg-danger/15" />
-              </div>
-              <span className="text-right font-mono text-sm text-danger">1,585 ms</span>
-            </div>
           </div>
           <p className="mt-4 border-t border-[var(--hair)] pt-3 font-mono text-[11px] leading-5 text-ink-2">
-            FIFO bar is off scale: the axis ends at {SCALE_MAX} ms and the FIFO tail is 20× past it.
-            That gap is the product. p50 and p95 are the full bench; p99 excludes the first 10 s
-            warmup transient, methodology in CORRECTIONS C7.
+            Every bar leaves out the first 10 s of its run. n=310 solo, n=311 KVWarden and FIFO. One run
+            per arm, each on its own rented machine. The solo run had one warm-up request first, and
+            one of its requests failed.
           </p>
         </div>
 
-        {/* walkthrough */}
-        <details className="group mt-10 rounded-sm border border-rule bg-bg-1">
-          <summary className="focus-ring flex cursor-pointer items-center gap-2 p-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">
-            Watch the walkthrough (35 s, silent)
-          </summary>
-          <div className="border-t border-[var(--hair)] p-4">
-            <video className="w-full rounded-sm" controls preload="none" src="/walkthroughs/benchmarks-walkthrough.webm" />
-            <p className="mt-2 font-mono text-[10.5px] text-ink-2">
-              The proof page top to bottom: plot, tables, the honesty panel, the reproduce bar ·
-              recorded from this page, unedited.
+        {/* correction: stays on the page, the old number was public for months */}
+        <div className="mt-10 rounded-sm border border-danger/40 bg-bg-1 p-6">
+          <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-danger">correction, December 2026</h2>
+          <div className="mt-4 max-w-3xl space-y-3 text-sm leading-6 text-ink-1">
+            <p>
+              This page used to say KVWarden cut the FIFO tail 26 times, from 1,585 ms to 61.5 ms. That
+              comparison was wrong. It left the first 10 s out of the KVWarden run and kept them in the
+              FIFO run. All seven of the quiet tenant&rsquo;s requests slower than 200 ms in the FIFO run
+              came in the first 8 s, right after the engine started. The KVWarden run had the same
+              start: five such requests, the slowest 5,818 ms. We read this as warm-up, but the engine
+              logs were not kept, so that is an inference.
+            </p>
+            <p>
+              With the same rule for both, p99 is 81.5 ms against 61.5 ms, about 1.3 times. With
+              nothing left out it is 1,585 ms against 1,230 ms, also about 1.3 times. The solo figure
+              moved from 53.9 ms to 52.4 ms for the same reason, so 1.14 times solo is now 1.17.
             </p>
           </div>
-        </details>
+        </div>
 
         {/* honesty panel */}
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-sm border border-danger/40 bg-bg-1 p-6">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-danger">what this does not show</h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-ink-1">
-              <li>The starvation regime is A100-at-saturation. On H100 at the same offered load, FIFO does not starve, so the mechanism runs clean but is not stressed.</li>
-              <li>An earlier run on vLLM 0.8.5 measured 523× starvation. The v1 batcher absorbs cold-start backpressure better; 26× is the honest steady-state number and the only one we cite.</li>
-              <li>Full-bench p99 for the KVWarden arm is 1,230 ms including the warmup transient. The 61.5 ms hero is post-warmup by stated method, not by trimming inconvenient data silently.</li>
-              <li>Flooder rejections are the mechanism working: 6,488 requests got 429, by design.</li>
+              <li>Starvation. After the first 10 s, FIFO is slower for the quiet tenant but does not starve it: the longest wait for a first token was 87.9 ms. Our runbook set 2× of solo as the line below which there is no starvation to fix, and this run is at 1.56×. A separate run on 1× H100 with seven quiet tenants (Llama-3.1-8B, vLLM 0.19.1, 300 s, first 10 s left out) did not starve them either: its report gives a worst p99 of 59.0 ms on FIFO and 48.1 ms without a flooder.</li>
+              <li>How much of the gap is the machine. This is one run per arm on separate machines, and two solo runs on two machines already gave a p99 of 52.4 and 57.8 ms. The second is shown only for that spread.</li>
+              <li>An earlier 120 s run on vLLM 0.8.5 measured 523× starvation. Its queue was still growing when the run ended, so we do not cite it.</li>
+              <li>A cold start. In both arms the first seconds hold requests of 2 s and more, and KVWarden does not remove them.</li>
+              <li>Flooder rejections are the mechanism working: 6,488 of 9,497 requests got a 429, by design.</li>
             </ul>
           </div>
           <div className="rounded-sm border border-rule bg-bg-1 p-6">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">raw artifacts</h2>
-            <ul className="mt-4 space-y-3 font-mono text-[13px] leading-6">
+            <ul className="mt-4 space-y-3 break-words font-mono text-[13px] leading-6 [overflow-wrap:anywhere]">
               <li>
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/tree/main/results/gate2_preprint_v3">
                   results/gate2_preprint_v3/
                 </a>
-                <span className="ml-2 text-ink-2">arm summaries, per-window traces</span>
+                <span className="ml-2 text-ink-2">FIFO and KVWarden arms, one row per request</span>
+              </li>
+              <li>
+                <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/tree/main/results/gate2_preprint_pod2_partial">
+                  results/gate2_preprint_pod2_partial/
+                </a>
+                <span className="ml-2 text-ink-2">solo arm</span>
+              </li>
+              <li>
+                <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/tree/main/results/gate2_preprint_pod1_evidence">
+                  results/gate2_preprint_pod1_evidence/
+                </a>
+                <span className="ml-2 text-ink-2">second solo run, for the spread between machines</span>
+              </li>
+              <li>
+                <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/tree/main/results/gate21_n8_20260421">
+                  results/gate21_n8_20260421/
+                </a>
+                <span className="ml-2 text-ink-2">the H100 run</span>
               </li>
               <li>
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/blob/main/results/CORRECTIONS.md">
                   results/CORRECTIONS.md
                 </a>
-                <span className="ml-2 text-ink-2">every caveat we know about, C1 to C7</span>
+                <span className="ml-2 text-ink-2">caveats C1 to C7. C7 and the repo README still show the old comparison</span>
               </li>
               <li>
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/blob/main/docs/launch/gate2_fairness_runbook.md">

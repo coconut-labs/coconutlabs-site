@@ -1,7 +1,7 @@
 import { getRepoSignals } from "@/lib/github";
 import { loadEvidenceFeed } from "@/lib/content";
 
-const KVWARDEN_BANNER = "kvwarden gate 2 · 1.14× solo · 26× better than fifo";
+const KVWARDEN_BANNER = "kvwarden gate 2 · quiet p99 1.17× of solo, 1.56× on fifo · 1× a100";
 
 function relativeDate(date: string): string {
   const diffMs = Date.now() - new Date(date).getTime();

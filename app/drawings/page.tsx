@@ -34,7 +34,7 @@ export default function DrawingsPage() {
             the measured cost of not doing it drawn dashed.
           </p>
           <DrawingFigure
-            alt="Path: request, then token bucket, then admission gate, then vLLM engine, then response. The token bucket refills at rate_limit_rpm over 60 tokens per second with burst up to bucket capacity. The admission gate holds max_concurrent requests in flight with a queue wait of up to 30 seconds, then sheds. The engine is tenant-blind. Measured: 61.5 milliseconds p99 for a quiet tenant post-warmup, n equals 311. The dashed FIFO bypass measures 1,585 milliseconds p99, 26 times slower. Regime: one A100, Llama-3.1-8B, vLLM 0.19.1, 300 second window."
+            alt="Path: request, then token bucket, then admission gate, then vLLM engine, then response. The token bucket refills at rate_limit_rpm over 60 tokens per second with burst up to bucket capacity. The admission gate holds max_concurrent requests in flight with a queue wait of up to 30 seconds, then sheds. The engine is tenant-blind. Measured: 61.5 milliseconds p99 for a quiet tenant with the first 10 s left out, n equals 311. The dashed FIFO baseline, the same router without a per-tenant limit, measures 81.5 milliseconds p99, 1.3 times as long, with the first 10 seconds left out of both. Regime: one A100, Llama-3.1-8B, vLLM 0.19.1, 300 second window."
             caption="dwg-01 · kvwarden admission path"
             conditions="1x A100 · Llama-3.1-8B · vLLM 0.19.1 · 300 s"
             minWidth={980}
@@ -43,8 +43,8 @@ export default function DrawingsPage() {
               "The token bucket refills at rate_limit_rpm divided by 60 tokens per second, and the bucket depth is the burst allowance: a tenant can spend saved tokens in a spike but cannot beat the refill rate for long.",
               "The admission gate caps requests in flight at max_concurrent. A request that cannot get a slot waits up to 30 seconds, then is shed instead of queueing forever.",
               "The vLLM engine runs continuous batching and is tenant-blind by design; the dash-dot line marks where tenant identity stops existing.",
-              "The accent dimension is the measured result: 61.5 ms p99 for a quiet tenant post-warmup, n=311, on 1x A100, Llama-3.1-8B, vLLM 0.19.1, over a 300 s window.",
-              "The dashed dimension is the control: the same quiet tenant behind a flood sees 1,585 ms p99 when requests go straight to the engine FIFO, 26× the gated figure.",
+              "The accent dimension is the measured result: 61.5 ms p99 for a quiet tenant with the first 10 s left out, n=311, on 1x A100, Llama-3.1-8B, vLLM 0.19.1, over a 300 s window.",
+              "The dashed dimension is the control: the same quiet tenant behind a flood sees 81.5 ms p99, n=311, through the same router without a per-tenant limit, 1.3× as long. Both leave out the first 10 s after the engine starts.",
             ]}
           >
             <AdmissionPath />

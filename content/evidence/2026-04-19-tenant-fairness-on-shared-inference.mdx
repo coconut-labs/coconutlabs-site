@@ -1,6 +1,6 @@
 ---
 title: "Tenant fairness on shared inference"
-dek: "KVWarden Gate 2: 53.9 ms quiet TTFT, 61.5 ms under flooder pressure, and 26× better tail behavior than FIFO."
+dek: "KVWarden Gate 2: a quiet tenant sees a p99 TTFT of 52.4 ms alone, 61.5 ms in a flood with a per-tenant limit, and 81.5 ms in the same flood on FIFO."
 date: "2026-04-19"
 type: "evidence"
 authors:
@@ -9,24 +9,17 @@ slug: "tenant-fairness-on-shared-inference"
 status: "published"
 ---
 
+> Correction, December 2026: this note first said KVWarden was 26× better than FIFO, 1,585 ms against 61.5 ms. That left the first 10 s out of the KVWarden run and kept them in the FIFO run. With the same rule for both, the gap is about 1.3×. The numbers below are corrected, and the [benchmarks page](/evidence/benchmarks) has the details.
+
 ## The pressure case
 
 Shared inference should not let one noisy tenant turn the rest of the system into a queue of apologies. KVWarden Gate 2 tests a simple fairness question: when a flooder pushes load into the scheduler, does a quiet tenant still get service that resembles solo performance?
 
-The current run holds quiet tenant TTFT at **61.5 ms** under flooder pressure, against **53.9 ms** in the solo case. FIFO does not hold that line. In this setup KVWarden is **26× better than FIFO** at protecting the quiet tenant.
+With a per-tenant limit, the quiet tenant's p99 TTFT is **61.5 ms** under flooder pressure, against **52.4 ms** alone. On FIFO it is **81.5 ms**, about **1.3×** the limited figure. The setup is 1x A100, Llama-3.1-8B, vLLM 0.19.1, 300 s, with the flooder at 32 requests a second and the quiet tenant at 1, n=310 alone and n=311 in each flooded run. It is one run per arm, with the first 10 s left out of all three. The flooder paid for it: 6,488 of its 9,497 requests were refused.
 
 ## What changed
 
-KVWarden separates admission, token budget, and eviction pressure into explicit accounting. The scheduler does not treat every arrival as equal once tenant behavior diverges. It watches the load shape and spends the shared cache with a bias toward bounded harm.
-
-```ts
-type TenantBudget = {
-  tenantId: string;
-  tokensInFlight: number;
-  cachePressure: number;
-  lastServedAt: number;
-};
-```
+Both flooded runs went through the same router. In one, each tenant could send 10 requests a second, with a burst of 10, and the rest were refused. In the other there was no limit, and every request went straight on to the engine. The router's own queue never filled in either run, so the gap does not come from queueing in the router. The runs were on separate machines, so part of it may be the machine. An earlier version of this note also described cache accounting. KVWarden does not read or write the KV cache today.
 
 ## Why this matters
 
@@ -37,6 +30,5 @@ Inference systems are becoming shared infrastructure. That is good for utilizati
 ## Next
 
 - Re-run Gate 2 across longer traces.
-- Publish the harness.
-- Compare against additional cache-aware baselines.
+- Compare against other schedulers.
 - Keep the quiet tenant visible in every chart.

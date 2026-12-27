@@ -15,9 +15,11 @@ Non-negotiables you will be linted or reviewed against:
 - No em dashes in prose. No AI cadence (delve/moreover/leverage-as-verb/
   unlock/paradigm/"not just X but Y"). Plain short sentences.
 - Every number travels with its regime (hardware, n, version, duration).
-- Canonical figures: 53.9 ms solo / 61.5 ms post-warmup (n=311) / 1,585 ms
-  FIFO / 1.14x / 26x on 1x A100, Llama-3.1-8B, vLLM 0.19.1, 300 s. 26x is
-  the cited multiple, not 29x. The synth is only ever "syn1".
+- Canonical figures, quiet-tenant p99 TTFT with the first 10 s left out of
+  every arm: 52.4 ms solo (n=310) / 61.5 ms gated (n=311) / 81.5 ms FIFO
+  (n=311) / 1.17x of solo / 1.3x FIFO over gated, on 1x A100, Llama-3.1-8B,
+  vLLM 0.19.1, 300 s, one run per arm. 26x and 1,585 ms appear only inside
+  the correction. The synth is only ever "syn1".
 
 ## Gates (CI runs these; you will encounter them)
 
