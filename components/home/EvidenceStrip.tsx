@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getAllPosts } from "@/lib/content";
 
-// Direction A: evidence on the home page is three quiet rows, not cards.
+// Direction A: evidence on the home page is four quiet rows, not cards.
 // Mono date column, 19px title, 14px dek, hairline separators.
 export async function EvidenceStrip() {
   const posts = await getAllPosts();
@@ -19,7 +19,7 @@ export async function EvidenceStrip() {
           </Link>
         </div>
         <div className="divide-y divide-[var(--rule)] border-y border-rule">
-          {posts.slice(0, 3).map((post) => (
+          {posts.slice(0, 4).map((post) => (
             <Link
               className="focus-ring grid gap-2 py-6 transition hover:bg-bg-1 md:grid-cols-[120px_1fr] md:gap-6"
               href={`/evidence/${post.slug}`}
