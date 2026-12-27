@@ -6,6 +6,7 @@ const routes = [
   "/evidence",
   "/evidence/benchmarks",
   "/evidence/tenant-fairness-on-shared-inference",
+  "/evidence/one-noisy-tenant-on-a-mac",
   "/work",
   "/papers",
   "/podcasts",

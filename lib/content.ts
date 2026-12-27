@@ -50,6 +50,7 @@ export type Project = {
   status: ProjectStatus;
   result: string;
   outbound: string;
+  outboundLabel?: string;
   probeWindow?: string;
   content: string;
 };
@@ -194,6 +195,7 @@ export async function loadProject(slug: "kvwarden" | "mlxd" | "coconut-os"): Pro
     status,
     result: assertString(parsed.data.result, "project.result"),
     outbound: assertString(parsed.data.outbound, "project.outbound"),
+    outboundLabel: typeof parsed.data.outboundLabel === "string" ? parsed.data.outboundLabel : undefined,
     probeWindow: typeof parsed.data.probeWindow === "string" ? parsed.data.probeWindow : undefined,
     content: parsed.content.trim(),
   };

@@ -37,8 +37,9 @@ export default async function ProjectsPage() {
         <p className="font-mono text-xs uppercase text-ink-2">what the lab builds</p>
         <h1 className="mt-5 text-[clamp(30px,4vw,46px)] leading-[1.05] tracking-[-0.03em]">Projects</h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-ink-1">
-          Everything the lab builds, flagship first: KVWarden is live and measured, mlxd and
-          Coconut OS are in research, and the smaller tools behind the public work sit at the end.
+          Everything the lab builds, flagship first: KVWarden is live and measured, mlxd has
+          a first version that is not released, Coconut OS is in research, and the smaller tools
+          behind the public work sit at the end.
         </p>
         <p className="mt-4 max-w-2xl font-mono text-xs leading-6 text-ink-2">
           One lab, several surfaces. kvwarden.org and coconutos.org are separate domains for now, but everything here is Coconut Labs.
