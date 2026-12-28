@@ -142,7 +142,7 @@ export default function IronwrightPage() {
                 CI run on main
               </a>{" "}
               (commit 5bf16d5, GitHub-hosted Linux) passed 3,702 tests with 0 failures. It skipped 148,
-              and 4 more are marked as expected to fail.
+              and 4 more failed as expected.
               GitHub shows the test log only when you are signed in. CI also runs
               all five packs end to end and fails if any eval fails.
             </p>
@@ -155,18 +155,20 @@ export default function IronwrightPage() {
               It is not deployed anywhere, and there is no hosted service to sign up for.
             </p>
             <p className="mt-4 max-w-2xl text-base leading-7 text-ink-1">
-              Our own QA says it is not ready to launch. Of the six defects it said must be fixed
-              first, five are fixed on main. The sixth is a sign-in limit that visitors through
-              this site would share. The code for it is in place on both sides, but it is switched
-              off here and has never run behind a real proxy. Accessibility problems are also still
-              open. The{" "}
+              Our own QA says it is not ready to launch. It named six defects to fix first. As of
+              2026-12-28 (commit 5bf16d5), five are fixed on main. The sixth is the limit on sign-in
+              tries: people who came through this site would be counted as one visitor, so one
+              person could lock out the rest. The fix is written on both sides, but it is not
+              switched on and has never run behind a real proxy. Less severe accessibility problems
+              are also still open. The{" "}
               <a
                 className="focus-ring text-accent underline decoration-1 underline-offset-2"
                 href="https://github.com/ShreyPatel4/ironwright/blob/main/docs/review/2026-11-production-qa.md"
               >
                 full QA report
               </a>{" "}
-              is public, with what broke and what held.
+              is public, with what broke and what held. Its last entry on main is
+              older than this site&rsquo;s half of the fix.
             </p>
           </Disclosure>
 
