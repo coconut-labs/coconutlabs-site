@@ -72,6 +72,7 @@ test("the page says the team version is not deployed and not ready", async ({ pa
   await row.evaluate((el) => el.setAttribute("open", ""));
   await expect(row.getByText("It is not deployed anywhere", { exact: false })).toBeVisible();
   await expect(row.getByText("not ready to launch", { exact: false })).toBeVisible();
+  await expect(row.getByText("five are fixed on main", { exact: false })).toBeVisible();
   await expect(row.locator('a[href$="docs/review/2026-11-production-qa.md"]')).toHaveCount(1);
 });
 

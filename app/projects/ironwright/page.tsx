@@ -134,14 +134,15 @@ export default function IronwrightPage() {
               Everything runs on a laptop for $0: no Docker, no API keys, no cloud account. The
               lakehouse is PyIceberg on SQLite with DuckDB reads. The agent runs offline by
               default; pointing it at a hosted model is a config change, not a code change. The
-              suite had 9 tests when this page first shipped on 2026-10-13. On 2026-12-24 (UTC) the{" "}
+              suite had 9 tests when this page first shipped on 2026-10-13. On 2026-12-28 the{" "}
               <a
                 className="focus-ring text-accent underline decoration-1 underline-offset-2"
-                href="https://github.com/ShreyPatel4/ironwright/actions/runs/51509818925"
+                href="https://github.com/ShreyPatel4/ironwright/actions/runs/52334927214"
               >
                 CI run on main
               </a>{" "}
-              (commit 648c5f5, GitHub-hosted Linux) passed 2,839 tests with 0 failures.
+              (commit 5bf16d5, GitHub-hosted Linux) passed 3,702 tests with 0 failures. It skipped 148,
+              and 4 more are marked as expected to fail.
               GitHub shows the test log only when you are signed in. CI also runs
               all five packs end to end and fails if any eval fails.
             </p>
@@ -154,8 +155,11 @@ export default function IronwrightPage() {
               It is not deployed anywhere, and there is no hosted service to sign up for.
             </p>
             <p className="mt-4 max-w-2xl text-base leading-7 text-ink-1">
-              Our own QA says it is not ready to launch. The re-run on 2026-12-23 closed the one
-              blocking defect and left four that must be fixed first. The{" "}
+              Our own QA says it is not ready to launch. Of the six defects it said must be fixed
+              first, five are fixed on main. The sixth is a sign-in limit that visitors through
+              this site would share. The code for it is in place on both sides, but it is switched
+              off here and has never run behind a real proxy. Accessibility problems are also still
+              open. The{" "}
               <a
                 className="focus-ring text-accent underline decoration-1 underline-offset-2"
                 href="https://github.com/ShreyPatel4/ironwright/blob/main/docs/review/2026-11-production-qa.md"

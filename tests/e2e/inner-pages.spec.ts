@@ -91,3 +91,19 @@ test("/evidence carries no filter nav", async ({ page }) => {
     "/evidence/benchmarks",
   );
 });
+
+test("project titles stay inside a phone screen", async ({ page }) => {
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({ width, height: 812 });
+    for (const slug of ["kvwarden", "mlxd", "coconut-os"]) {
+      await page.goto(`/projects/${slug}`);
+      await page.evaluate(() => document.fonts.ready);
+      const right = await page.locator("h1").evaluate((h) => {
+        const text = document.createRange();
+        text.selectNodeContents(h);
+        return text.getBoundingClientRect().right;
+      });
+      expect(right, `${slug} at ${width}px`).toBeLessThanOrEqual(width - 20);
+    }
+  }
+});
