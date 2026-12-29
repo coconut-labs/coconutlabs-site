@@ -141,7 +141,7 @@ export default function BenchmarksPage() {
             <ul className="mt-4 space-y-3 text-sm leading-6 text-ink-1">
               <li>Starvation. After the first 10 s, FIFO is slower for the quiet tenant but does not starve it: the longest wait for a first token was 87.9 ms. Our runbook set 2× of solo as the line below which there is no starvation to fix, and this run is at 1.56×. A separate run on 1× H100 with seven quiet tenants (Llama-3.1-8B, vLLM 0.19.1, 300 s, first 10 s left out) did not starve them either: its report gives a worst p99 of 59.0 ms on FIFO and 48.1 ms without a flooder.</li>
               <li>How much of the gap is the machine. This is one run per arm on separate machines, and two solo runs on two machines already gave a p99 of 52.4 and 57.8 ms. The second is shown only for that spread.</li>
-              <li>What the queue order does. The KVWarden run had the per-tenant limit and also a fair queue (DRR) in place of FIFO. An older pair of runs kept the limit and changed only the queue: p99 was 73.4 ms with FIFO and 74.2 ms with DRR (1× A100, Llama-3.1-8B, vLLM 0.8.5, 120 s, first 10 s left out, n=103 each, one run per arm on separate machines, 19 April 2026). The medians were 38.4 ms and 32.8 ms, so the queue may help a little. We credit the limit for most of the gain. We did not repeat that on vLLM 0.19.1.</li>
+              <li>What the queue order does. The KVWarden run had the per-tenant limit and also a fair queue (DRR) in place of FIFO. An older pair of runs kept the limit and changed only the queue: p99 was 73.4 ms with FIFO and 74.2 ms with DRR (1× A100, Llama-3.1-8B, vLLM 0.8.5, 120 s, first 10 s left out, n=103 each, one run per arm on separate machines, 19 April 2026). The medians were 38.4 ms with FIFO and 32.8 ms with DRR, so the queue may help a little. We credit the limit for most of the gain. We did not repeat that on vLLM 0.19.1.</li>
               <li>An earlier 120 s run on vLLM 0.8.5 measured 523× starvation. Its queue was still growing when the run ended, so we do not cite it.</li>
               <li>A cold start. In both arms the first seconds hold requests of 2 s and more, and KVWarden does not remove them.</li>
               <li>Flooder rejections are the mechanism working: 6,488 of 9,497 requests got a 429, by design.</li>
@@ -173,6 +173,12 @@ export default function BenchmarksPage() {
                   results/sglang_parity_20260421/
                 </a>
                 <span className="ml-2 text-ink-2">the SGLang runs. The solo folder there is the flooder alone, not a quiet baseline. The report prints 283 ms, from a different percentile rule</span>
+              </li>
+              <li>
+                <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/tree/main/results/gate2_fairness_20260419">
+                  results/gate2_fairness_20260419/
+                </a>
+                <span className="ml-2 text-ink-2">the older pair on queue order, folders arm5b and arm6</span>
               </li>
               <li>
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/tree/main/results/gate21_n8_20260421">
