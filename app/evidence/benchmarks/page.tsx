@@ -100,9 +100,10 @@ export default function BenchmarksPage() {
         <div className="mt-10 rounded-sm border border-rule bg-bg-1 p-6">
           <h2 className="text-[22px] font-semibold tracking-[-0.03em]">The same load on SGLang</h2>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-ink-1">
-            Quiet-tenant p99 was 287 ms with no limit and 69 ms with a limit of 10 requests a second
-            per tenant, burst 10. That is about 4.1 times, and a rough figure: with 311 requests, p99
-            is the fourth slowest one. The medians were 55.4 ms and 43.0 ms. The limit refused 68% of
+            Through KVWarden, the quiet tenant&rsquo;s p99 time to first token was 287 ms with no limit
+            and 69 ms with a limit of 10 requests a second per tenant, burst 10. That is about 4.1
+            times, and a rough figure: with 311 requests, p99 is the fourth slowest one. The medians
+            were 55.4 ms and 43.0 ms. The limit refused 68% of
             the flooder&rsquo;s requests. Both arms ran on one machine, one after the other. There is
             no quiet-only run on SGLang, so we cannot say how close 69 ms is to an idle engine. The
             settings differ from the vLLM runs, so do not compare the two engines.
@@ -140,6 +141,7 @@ export default function BenchmarksPage() {
             <ul className="mt-4 space-y-3 text-sm leading-6 text-ink-1">
               <li>Starvation. After the first 10 s, FIFO is slower for the quiet tenant but does not starve it: the longest wait for a first token was 87.9 ms. Our runbook set 2× of solo as the line below which there is no starvation to fix, and this run is at 1.56×. A separate run on 1× H100 with seven quiet tenants (Llama-3.1-8B, vLLM 0.19.1, 300 s, first 10 s left out) did not starve them either: its report gives a worst p99 of 59.0 ms on FIFO and 48.1 ms without a flooder.</li>
               <li>How much of the gap is the machine. This is one run per arm on separate machines, and two solo runs on two machines already gave a p99 of 52.4 and 57.8 ms. The second is shown only for that spread.</li>
+              <li>What the queue order does. The KVWarden run had the per-tenant limit and also a fair queue (DRR) in place of FIFO. An older pair of runs kept the limit and changed only the queue: p99 was 73.4 ms with FIFO and 74.2 ms with DRR (1× A100, Llama-3.1-8B, vLLM 0.8.5, 120 s, first 10 s left out, n=103 each, one run per arm, 19 April 2026). So we credit the limit, not the queue. We did not repeat that on vLLM 0.19.1.</li>
               <li>An earlier 120 s run on vLLM 0.8.5 measured 523× starvation. Its queue was still growing when the run ended, so we do not cite it.</li>
               <li>A cold start. In both arms the first seconds hold requests of 2 s and more, and KVWarden does not remove them.</li>
               <li>Flooder rejections are the mechanism working: 6,488 of 9,497 requests got a 429, by design.</li>

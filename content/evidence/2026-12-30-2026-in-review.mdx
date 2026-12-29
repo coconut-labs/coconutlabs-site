@@ -21,7 +21,7 @@ status: "published"
 
 We sent a flood of 32 requests a second and one quiet tenant at 1 request a second through KVWarden, with and without a limit of 10 requests a second per tenant. The number is the quiet tenant's p99 time to first token, with the first 10 s left out of every run.
 
-| Engine | No limit | With a limit | Ratio |
+| Engine | p99, no limit | p99, with a limit | Ratio |
 | --- | --- | --- | --- |
 | vLLM 0.19.1, 19 April 2026 | 81.5 ms | 61.5 ms | 1.3× |
 | SGLang 0.5.9, 21 April 2026 | 287 ms | 69 ms | 4.1× |
@@ -32,7 +32,7 @@ On a Mac, mlxd's fair scheduler cut a light tenant's median request from 43.3 s 
 
 ## What did not work
 
-From 17 to 20 May we tried to rent a GPU for the next KVWarden experiment. Two tries on 2 May had already cost about $5. We created about 510 machines, and none showed us a network address before our script gave up on it. Our side had a fault too: the script froze 33 times, we think because the laptop suspended it, and the machines kept billing. It cost about $47 by our estimate, until the balance ran out. The experiment never ran, so there is no result.
+From 17 to 20 May we tried to rent a GPU for the next KVWarden experiment. Tries on 2 May had already cost about $5. We created about 510 machines, and none showed us a network address before our script gave up on it. Our side had a fault too: the script froze 33 times, we think because the laptop suspended it, and the machines kept billing. It cost about $47 by our estimate, until the balance ran out. The experiment never ran, so there is no result.
 
 ## Corrections
 
@@ -42,13 +42,18 @@ From 17 to 20 May we tried to rent a GPU for the next KVWarden experiment. Two t
 
 ## What is not finished
 
-- **Cache-pressure admission in KVWarden.** The code was parked on 2026-09-04 with two known blockers and a design defect. A fixed version that only records what it would do, off by default, is in review.
-- **Coconut OS.** Still specification and prototype.
-- **mlxd.** v0.1 is built, not released. The repo is still private.
+**Cache-pressure admission in KVWarden.** The code was parked on 2026-09-04 with two known blockers and a design defect. A fixed version that only records what it would do, off by default, is in review.
+
+**Coconut OS.** Still specification and prototype.
+
+**mlxd.** v0.1 is built, not released. The repo is still private.
 
 ## What is next
 
-- Decide whether to run the cache-pressure experiment that never ran in May. If it runs, we publish the result, also if it shows nothing.
-- We would like to repeat the vLLM and SGLang comparisons with more than one run per arm.
-- mlxd: repeat the Mac runs several times, with the machine written into the result files, before any release.
-- Finish Ironwright's team version until our own QA says it is ready.
+Decide whether to run the cache-pressure experiment that never ran in May. If it runs, we publish the result, also if it shows nothing.
+
+We would like to repeat the vLLM and SGLang comparisons with more than one run per arm.
+
+mlxd: repeat the Mac runs several times, with the machine written into the result files, before any release.
+
+Finish Ironwright's team version until our own QA says it is ready.

@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "The gallery · Coconut Labs",
   description:
-    "Every card is a thing that silently breaks in real data systems. Every demo runs in your browser: flip the failure on, watch the checks disagree.",
+    "Every card is a thing that silently breaks in real data systems. Eight of the nine run in your browser: flip the failure on, watch the checks disagree.",
   path: "/projects/gallery",
 });
 
@@ -197,8 +197,8 @@ export default function GalleryPage() {
         <p className="font-mono text-xs uppercase text-ink-2">the gallery</p>
         <h1 className="mt-5 text-[clamp(3rem,9vw,7.5rem)] leading-[0.95]">Hall of demos</h1>
         <p className="mt-8 max-w-2xl text-xl leading-8 text-ink-0">
-          Every card is a thing that silently breaks in real data systems. Every demo runs in your
-          browser.
+          Every card is a thing that silently breaks in real data systems. Eight of the
+          nine run in your browser. CareScribe calls a model on Cloudflare&rsquo;s GPUs.
         </p>
         <p className="mt-4 max-w-2xl text-base leading-7 text-ink-1">
           One method at two scales: a deep case study (an agentic MLOps platform, built and
