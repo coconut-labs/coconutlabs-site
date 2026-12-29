@@ -36,6 +36,7 @@ const ROUTES = [
   "/about",
   "/contact",
   "/colophon",
+  "/evidence/2026-in-review",
 ];
 
 const NIGHTLY_COUNTS = { "commits this week": 15, "repos tracked": 10 };

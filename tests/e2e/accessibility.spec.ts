@@ -10,6 +10,7 @@ const routes = [
   "/work",
   "/papers",
   "/podcasts",
+  "/evidence/2026-in-review",
   "/projects/kvwarden",
   "/projects/mlxd",
   "/projects/coconut-os",

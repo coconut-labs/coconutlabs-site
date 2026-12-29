@@ -9,10 +9,10 @@ export const metadata = buildMetadata({
 });
 
 // Every figure on this page comes from committed artifacts in
-// coconut-labs/kvwarden. Regime: 1x A100 SXM4, Llama-3.1-8B-Instruct,
+// coconut-labs/kvwarden. Regime of the vLLM runs (the SGLang block carries its own): 1x A100 SXM4, Llama-3.1-8B-Instruct,
 // vLLM 0.19.1, 300 s sustained, flooder 32 RPS + quiet tenant 1 RPS.
 // Every percentile here leaves out the first 10 s of its run, the same rule for
-// all three arms. Until this correction only the gated arm was trimmed, which
+// every arm. Until this correction only the gated arm was trimmed, which
 // produced a 26x that the raw data does not support.
 const REGIME = "1× A100 SXM4 · Llama-3.1-8B · vLLM 0.19.1 · 300 s · flooder 32 RPS / quiet 1 RPS · run 19 April 2026, before the rename from InferGrid";
 
@@ -96,6 +96,23 @@ export default function BenchmarksPage() {
           </p>
         </div>
 
+        {/* second engine: its own regime, never merged into the bars above */}
+        <div className="mt-10 rounded-sm border border-rule bg-bg-1 p-6">
+          <h2 className="text-[22px] font-semibold tracking-[-0.03em]">The same load on SGLang</h2>
+          <p className="mt-4 max-w-3xl text-sm leading-6 text-ink-1">
+            Quiet-tenant p99 was 287 ms with no limit and 69 ms with a limit of 10 requests a second
+            per tenant, burst 10. That is about 4.1 times, and a rough figure: with 311 requests, p99
+            is the fourth slowest one. The medians were 55.4 ms and 43.0 ms. The limit refused 68% of
+            the flooder&rsquo;s requests. Both arms ran on one machine, one after the other. There is
+            no quiet-only run on SGLang, so we cannot say how close 69 ms is to an idle engine. The
+            settings differ from the vLLM runs, so do not compare the two engines.
+          </p>
+          <p className="mt-4 border-t border-[var(--hair)] pt-3 font-mono text-[11px] leading-5 text-ink-2">
+            1× A100-SXM4 80GB · Llama-3.1-8B · SGLang 0.5.9 · 300 s · flooder 32 RPS / quiet 1 RPS ·
+            n=311 per arm, first 10 s left out · one run per arm · 21 April 2026
+          </p>
+        </div>
+
         {/* correction: stays on the page, the old number was public for months */}
         <div className="mt-10 rounded-sm border border-danger/40 bg-bg-1 p-6">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-danger">correction, December 2026</h2>
@@ -119,7 +136,7 @@ export default function BenchmarksPage() {
         {/* honesty panel */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-sm border border-danger/40 bg-bg-1 p-6">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-danger">what this does not show</h2>
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-danger">what the vLLM runs do not show</h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-ink-1">
               <li>Starvation. After the first 10 s, FIFO is slower for the quiet tenant but does not starve it: the longest wait for a first token was 87.9 ms. Our runbook set 2× of solo as the line below which there is no starvation to fix, and this run is at 1.56×. A separate run on 1× H100 with seven quiet tenants (Llama-3.1-8B, vLLM 0.19.1, 300 s, first 10 s left out) did not starve them either: its report gives a worst p99 of 59.0 ms on FIFO and 48.1 ms without a flooder.</li>
               <li>How much of the gap is the machine. This is one run per arm on separate machines, and two solo runs on two machines already gave a p99 of 52.4 and 57.8 ms. The second is shown only for that spread.</li>
@@ -148,6 +165,12 @@ export default function BenchmarksPage() {
                   results/gate2_preprint_pod1_evidence/
                 </a>
                 <span className="ml-2 text-ink-2">second solo run, for the spread between machines</span>
+              </li>
+              <li>
+                <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/tree/main/results/sglang_parity_20260421">
+                  results/sglang_parity_20260421/
+                </a>
+                <span className="ml-2 text-ink-2">the SGLang runs. The solo folder there is the flooder alone, not a quiet baseline. The report prints 283 ms, from a different percentile rule</span>
               </li>
               <li>
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/tree/main/results/gate21_n8_20260421">
