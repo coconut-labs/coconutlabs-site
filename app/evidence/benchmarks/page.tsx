@@ -14,6 +14,8 @@ export const metadata = buildMetadata({
 // Every percentile here leaves out the first 10 s of its run, the same rule for
 // every arm. Until this correction only the gated arm was trimmed, which
 // produced a 26x that the raw data does not support.
+// The older queue-order pair (vLLM 0.8.5, 120 s) is in results/gate2_fairness_20260419:
+// gate2f_arm5b is DRR with the limit, gate2f_arm6 is FIFO with the limit. Same rule, n=103.
 const REGIME = "1× A100 SXM4 · Llama-3.1-8B · vLLM 0.19.1 · 300 s · flooder 32 RPS / quiet 1 RPS · run 19 April 2026, before the rename from InferGrid";
 
 const STATS = [
