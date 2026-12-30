@@ -53,10 +53,10 @@ export default function IronwrightPage() {
             className="focus-ring inline-block rounded-sm bg-ink-0 px-5 py-3 text-sm font-semibold text-bg-0 transition hover:bg-accent"
             href="/projects/ironwright/demo"
           >
-            Try it in your browser
+            Click through a recorded run
           </Link>
           <span className="mt-3 block text-sm leading-6 text-ink-1">
-            A recorded run you can click through. No install, no account.
+            Five made-up companies, in your browser. No install, no account.
           </span>
         </p>
 

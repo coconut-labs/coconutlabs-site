@@ -1,13 +1,24 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
+import Commands from "./Commands";
 import Replay from "./Replay";
+import data from "./runs.json";
 
 export const metadata = buildMetadata({
-  title: "Try Ironwright · Coconut Labs",
+  title: "Ironwright, a recorded run · Coconut Labs",
   description:
     "Five made-up companies, one recorded run. Open a case and see what the agent found, what policy refused, and what waited for a person. No install, no account.",
   path: "/projects/ironwright/demo",
 });
+
+const COMMANDS = `git clone https://github.com/ShreyPatel4/ironwright
+cd ironwright
+uv sync
+uv run ironwright run --pack all
+uv run python -m http.server 8001 --bind 127.0.0.1 -d web`;
+
+const delivered = data.packs.reduce((n, p) => n + p.delivered, 0);
+const failed = data.packs.reduce((n, p) => n + p.failed, 0);
 
 const LINK = "focus-ring text-accent underline decoration-1 underline-offset-2";
 
@@ -27,7 +38,7 @@ export default function IronwrightDemoPage() {
         <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-1">
           Five made-up companies run on old files and old databases. Ironwright cleans up the data,
           then an agent works through business decisions on it. Open a case. Where policy says no, you
-          see which rule said it.
+          see why.
         </p>
         <p className="mt-3 max-w-2xl text-base leading-7 text-ink-1">
           This page plays back one run of the engine. Nothing runs on a server, and nothing you
@@ -38,20 +49,27 @@ export default function IronwrightDemoPage() {
           <Replay />
         </div>
 
-        <h2 className="mt-14 text-2xl">What this does not show</h2>
-        <ul className="mt-4 grid max-w-2xl list-disc gap-3 pl-5 text-base leading-7 text-ink-1">
-          <li>
-            The companies and their data are generated, and we planted the problems. The answer key
-            comes from the same generator, so a full score says the engine works on the cases it was
-            built for. It says nothing about your data.
-          </li>
-          <li>
-            No language model was called. Rules make the diagnosis, and a template writes the text.
-            That is the default setup, and it needs no key.
-          </li>
-          <li>The reviewers are simulated. In this run no person approved anything. The old
-            systems are stand-ins too.</li>
-        </ul>
+        <div className="mt-12 rounded-sm border border-danger/40 bg-bg-1 p-6">
+          <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-danger">what this does not show</h2>
+          <ul className="mt-4 max-w-3xl space-y-3 text-sm leading-6 text-ink-1">
+            <li>
+              Your data. The companies are generated, and we planted the problems. The answer key comes
+              from the same generator, so a full score says the engine works on the cases it was built
+              for.
+            </li>
+            <li>
+              A language model. None was called. Rules make the diagnosis, and a template writes the
+              text. That is the default setup, and it needs no key.
+            </li>
+            <li>A person approving anything. The reviewers are simulated, and so are the old systems.</li>
+            <li>
+              Clean recovery when an old system says no. After this run, {delivered} messages were
+              delivered and {failed} failed. Another run can differ, because some timeouts are random.
+              When a message fails, the engine reverses its edits, but a record it created stays open.
+              That is a gap we still have to close.
+            </li>
+          </ul>
+        </div>
 
         <h2 className="mt-14 text-2xl">Run it yourself</h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-ink-1">
@@ -61,20 +79,12 @@ export default function IronwrightDemoPage() {
           </a>
           . This makes the same five companies on your machine. It is free and needs no keys.
         </p>
-        <pre
-          aria-label="Commands to run Ironwright"
-          className="focus-ring mt-4 max-w-2xl overflow-x-auto rounded-sm border border-rule bg-bg-2 p-4 font-mono text-[12.5px] leading-6 text-ink-0"
-          role="region"
-          tabIndex={0}
-        >
-          {`git clone https://github.com/ShreyPatel4/ironwright
-cd ironwright
-uv sync
-uv run ironwright run --pack all
-uv run python -m http.server 8001 --bind 127.0.0.1 -d web`}
-        </pre>
+        <div className="mt-4 max-w-2xl">
+          <Commands text={COMMANDS} />
+        </div>
         <p className="mt-3 max-w-2xl text-base leading-7 text-ink-1">
-          Then open http://localhost:8001 for the full view: every table, check, rule and trace.
+          Then open http://localhost:8001 for a longer view: every case, the tables, the policy rules,
+          and one trace for each kind of diagnosis.
         </p>
       </div>
     </section>

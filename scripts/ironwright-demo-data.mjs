@@ -10,7 +10,8 @@
    (same diagnosis, same attempts, same answers, same end) are grouped, and the
    first one by key stands for its group. The sort matters: the engine may list
    cases in a different order from run to run. Timings are left out, because
-   they belong to the machine that made the export. */
+   they belong to the machine that made the export. Delivery counts can change
+   between runs, because the engine draws its simulated timeouts at random. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -59,7 +60,7 @@ const packs = PACKS.map((id) => {
     systems: d.legacy.length,
     cases: uc.runs.length,
     delivered: uc.outbox.delivered,
-    undone: uc.outbox.failed_compensated,
+    failed: uc.outbox.failed_compensated,
     correct: Math.round(score.accuracy * score.decisions),
     paths: [...groups.values()],
   };

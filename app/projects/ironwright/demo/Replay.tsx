@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PresetButton from "@/components/demos/PresetButton";
 import data from "./runs.json";
 
@@ -28,8 +28,6 @@ type Pack = {
   systems: number;
   cases: number;
   correct: number;
-  delivered: number;
-  undone: number;
   paths: Path[];
 };
 
@@ -38,15 +36,15 @@ const PACKS = (data as { packs: Pack[] }).packs;
 const words = (code: string) => code.replaceAll("_", " ");
 const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 
-const DONE = { glyph: "✓", tone: "text-success", text: "allowed and done" };
+const DONE = { glyph: "✓", tone: "text-success", text: "allowed and recorded" };
 const ATTEMPT: Record<string, typeof DONE> = {
   denied: { glyph: "✕", tone: "text-danger", text: "refused by policy" },
   needs_approval: { glyph: "●", tone: "text-accent", text: "stopped, needs a person" },
 };
 
 const END: Record<string, string> = {
-  applied: "Recorded in the new platform. Nothing is sent to an old system.",
-  applied_pending_sync: "Recorded, and a message to the old system is queued. The old system can still refuse it.",
+  applied: "Recorded in the new platform. Nothing was sent to an old system.",
+  applied_pending_sync: "Recorded, and a message to the old system was queued. Delivery came later and can fail.",
   no_action: "Nothing to do. The agent took no action.",
 };
 
@@ -67,10 +65,19 @@ const LABEL = "font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-2";
 
 export default function Replay() {
   const [pack, setPack] = useState(PACKS[0]);
+  const detail = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState<Path>();
   if (!pack) return null;
   const path = picked ?? opening(pack);
   if (!path) return null;
+
+  /* Below md the case sits under the list, out of sight after a tap. */
+  function open(next: Path) {
+    setPicked(next);
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      detail.current?.scrollIntoView({ block: "start" });
+    }
+  }
 
   function pick(next: Pack) {
     setPack(next);
@@ -91,7 +98,7 @@ export default function Replay() {
         <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-0">{pack.question}</p>
         <details className="mt-3">
           <summary className="focus-ring cursor-pointer rounded-sm font-mono text-[12px] text-ink-1 hover:text-accent">
-            The old files it started from ({pack.sources.length} of {pack.systems} sources shown)
+            First lines of the old files ({pack.sources.length} of {pack.systems} sources{pack.systems > pack.sources.length ? ", the rest are databases" : ""})
           </summary>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {pack.sources.map((s) => (
@@ -116,7 +123,7 @@ export default function Replay() {
           <h2 className={LABEL}>2 · open a case</h2>
           <p className="mt-2 text-sm leading-6 text-ink-1">
             {plural(pack.cases, "case")}, {pack.paths.length} different ways through. One case stands
-            for each.
+            for each. Grouped by what the agent found and did.
           </p>
           <ul className="mt-4 grid gap-2">
             {pack.paths.map((p) => (
@@ -126,7 +133,7 @@ export default function Replay() {
                   className={`focus-ring w-full rounded-sm border px-3 py-2.5 text-left transition hover:border-accent ${
                     p === path ? "border-accent bg-accent/10" : "border-rule"
                   }`}
-                  onClick={() => setPicked(p)}
+                  onClick={() => open(p)}
                   type="button"
                 >
                   <span className="block text-sm font-semibold text-ink-0">{words(p.diagnosis)}</span>
@@ -139,7 +146,10 @@ export default function Replay() {
           </ul>
         </div>
 
-        <div aria-live="polite" className="min-w-0 p-5 md:p-7" data-testid="case">
+        <div className="min-w-0 scroll-mt-20 p-5 md:p-7" data-testid="case" ref={detail}>
+          <p className="sr-only" role="status">
+            Showing {words(path.diagnosis)}, {turn(path)}
+          </p>
           <h2 className={LABEL}>3 · what the agent did</h2>
           <p className="mt-2 font-mono text-[12px] leading-5 text-ink-1">{path.subject}</p>
 
@@ -164,7 +174,7 @@ export default function Replay() {
                         </span>
                       </p>
                       {a.status === "denied" ? (
-                        <p className="mt-1 font-mono text-[11px] leading-5 text-ink-2">rule: {a.reason}</p>
+                        <p className="mt-1 font-mono text-[11px] leading-5 text-ink-2">policy: {a.reason}</p>
                       ) : null}
                     </li>
                   );
@@ -189,9 +199,8 @@ export default function Replay() {
       </div>
 
       <p className="border-t border-rule px-5 py-4 font-mono text-[11px] leading-5 text-ink-2 md:px-7">
-        {pack.company}: {pack.correct} of {pack.cases} diagnoses match the answer key ·{" "}
-        {plural(pack.delivered, "message")} delivered to old systems, {pack.undone} refused and undone · one
-        run, {data.recorded}, commit {data.commit} · no model called
+        {pack.company}: {pack.correct} of {pack.cases} diagnoses match the answer key · one run,{" "}
+        {data.recorded}, commit {data.commit} · no model called
       </p>
     </section>
   );

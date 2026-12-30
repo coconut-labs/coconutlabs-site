@@ -35,7 +35,7 @@
    "systems": 10,
    "cases": 27,
    "delivered": 16,
-   "undone": 1,
+   "failed": 1,
    "correct": 27,
    "paths": [
     {
@@ -159,7 +159,7 @@
    "systems": 8,
    "cases": 30,
    "delivered": 24,
-   "undone": 0,
+   "failed": 0,
    "correct": 30,
    "paths": [
     {
@@ -321,7 +321,7 @@
    "systems": 6,
    "cases": 19,
    "delivered": 19,
-   "undone": 0,
+   "failed": 0,
    "correct": 19,
    "paths": [
     {
@@ -470,7 +470,7 @@
    "systems": 6,
    "cases": 40,
    "delivered": 34,
-   "undone": 0,
+   "failed": 0,
    "correct": 40,
    "paths": [
     {
@@ -599,7 +599,7 @@
    "systems": 6,
    "cases": 55,
    "delivered": 0,
-   "undone": 0,
+   "failed": 0,
    "correct": 55,
    "paths": [
     {
