@@ -65,7 +65,7 @@ export default function IronwrightDemoPage() {
             <li>
               Clean recovery when an old system says no. After this run, {delivered} messages were
               delivered and {failed} failed. Another run can differ, because some timeouts are random.
-              When a message fails, the engine reverses its edits, but a record it created stays open.
+              When a message fails, the engine reverses its edits, but a record it created stays in place.
               That is a gap we still have to close.
             </li>
           </ul>
