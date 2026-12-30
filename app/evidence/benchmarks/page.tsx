@@ -107,7 +107,9 @@ export default function BenchmarksPage() {
             times, and a rough figure: with 311 requests, p99 is the fourth slowest one. The medians
             were 55.4 ms and 43.0 ms. The limit refused 68% of
             the flooder&rsquo;s requests. Both arms ran on one machine, one after the other. There is
-            no quiet-only run on SGLang, so we cannot say how close 69 ms is to an idle engine. The
+            no quiet-only run on SGLang, so we cannot say how close 69 ms is to an idle engine. No
+            config was saved with these runs, so we cannot say if the limited one also changed the
+            queue. The
             settings differ from the vLLM runs, so do not compare the two engines.
           </p>
           <p className="mt-4 border-t border-[var(--hair)] pt-3 font-mono text-[11px] leading-5 text-ink-2">
