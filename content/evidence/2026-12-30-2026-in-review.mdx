@@ -1,0 +1,59 @@
+---
+title: "2026, in review"
+dek: "What the lab shipped, what it measured, what is not finished, and what comes next."
+date: "2026-12-30"
+type: "lab note"
+authors:
+  - "Shrey Patel"
+slug: "2026-in-review"
+status: "published"
+---
+
+## What shipped
+
+**KVWarden** limits how many requests each tenant on a shared GPU can send, so that a noisy tenant takes less from the rest. The first commit is from 2026-02-22. It was first published under the name InferGrid in April. The first release under the KVWarden name, after a 0.0.1 placeholder, was 0.1.3 on 2026-04-22. The latest, 0.1.6, was tagged on 2026-08-08 and reached PyPI on 2026-08-10 (UTC).
+
+**Ironwright** is public. Its first commit is from 2026-10-13. It takes a company that runs on old files to the point where an agent can make a decision under a written policy, and a person approves the actions marked for approval. Five mock companies run end to end. You can [click through one recorded run](/projects/ironwright/demo) with no install and no account. On 2026-12-28, CI on main (commit 5bf16d5) passed 3,702 tests and skipped 148. Four more are marked as known failures. The version for teams is not deployed, and our own QA says it is not ready to launch.
+
+**The gallery** on this site has nine units you can try. Eight run in your browser. CareScribe calls a model on Cloudflare's GPUs. The Ironwright one checks the audit log of a past run and does not run a company on the page.
+
+## What we measured
+
+We sent a flood of 32 requests a second and one quiet tenant at 1 request a second through KVWarden, with and without a limit of 10 requests a second per tenant. The number is the quiet tenant's p99 time to first token, with the first 10 s left out of every run.
+
+| Engine | p99, no limit | p99, with a limit | Ratio |
+| --- | --- | --- | --- |
+| vLLM 0.19.1, 19 April 2026 | 81.5 ms | 61.5 ms | 1.3× |
+| SGLang 0.5.9, 21 April 2026 | 287 ms | 69 ms | 4.1× |
+
+Every run was 300 s on 1x A100-SXM4 80GB with Llama-3.1-8B, n=311 quiet requests, one run per arm. The two engines ran on different days with different settings, so do not compare the rows. With 311 requests, p99 is the fourth slowest one, so the ratios are rough. The two vLLM runs were also on separate machines, which may explain part of that gap. The limited one used a fair queue as well as the limit, and the benchmarks page says what we know about its share. Alone on vLLM, the quiet tenant's p99 was 52.4 ms (n=310, same setup). We have no such run on SGLang. The flooder paid for it: 68% of its requests were refused in both limited runs. The figures and their raw files are on the [benchmarks page](/evidence/benchmarks).
+
+On a Mac, mlxd's fair scheduler cut a light tenant's median request from 43.3 s sent direct to 9.4 s. The heavy tenant next to it paid: its median rose from 45.2 s to 54.3 s. The waits are long because we overloaded the server on purpose. The heavy tenant sent 2 requests a second, the light one sent one every 5 s, and the server finished about 0.9 a second. The times are for the full request, not time to first token. Setup: `google/gemma-3-12b` on LM Studio, mlxd 0.1.0, 60 s, at most 16 output tokens, 12 light and 120 heavy requests, one run per arm, 19 May 2026. The files do not record the chip, and the repo is private, so you cannot check them yet. [The note](/evidence/one-noisy-tenant-on-a-mac) has the control run and the older runs that disagree.
+
+## What did not work
+
+From 17 to 20 May we tried to rent a GPU for the next KVWarden experiment. Tries on 2 May had already cost about $5. We created about 510 machines, and none showed us a network address before our script gave up on it. Our side had a fault too: the script froze 33 times, we think because the laptop suspended it, and the machines kept billing. It cost about $47 by our estimate, until the balance ran out. The experiment never ran, so there is no result.
+
+## Corrections
+
+**KVWarden.** We published that it cut a quiet tenant's p99 time to first token 26 times, from 1,585 ms to 61.5 ms. That was wrong. It left the first 10 s out of the KVWarden run and kept them in the other one. With the same rule for both, the gap is about 1.3 times, as in the vLLM row above. The pages on this site are corrected. The KVWarden README and PyPI page still show the old comparison.
+
+**mlxd.** Our page described an mlx-lm bug that mixed content between requests as still open. It was fixed upstream in [PR #976](https://github.com/ml-explore/mlx-lm/pull/976), merged on 10 March. The fix is not ours, and the page now says so.
+
+## What is not finished
+
+**Cache-pressure admission in KVWarden.** The code was parked on 2026-09-04 with two known blockers and a design defect. A fixed version that only records what it would do, off by default, is in review.
+
+**Coconut OS.** Still specification and prototype.
+
+**mlxd.** v0.1 is built, not released. The repo is still private.
+
+## What is next
+
+Decide whether to run the cache-pressure experiment that never ran in May. If it runs, we publish the result, also if it shows nothing.
+
+We would like to repeat the vLLM and SGLang comparisons with more than one run per arm.
+
+mlxd: repeat the Mac runs several times, with the machine written into the result files, before any release.
+
+Finish Ironwright's team version until our own QA says it is ready.
