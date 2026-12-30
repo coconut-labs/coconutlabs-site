@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Disclosure from "@/components/demos/Disclosure";
 import Steps from "@/components/demos/Steps";
 import { buildMetadata } from "@/lib/seo";
@@ -45,6 +46,18 @@ export default function IronwrightPage() {
           drops. Ironwright takes it, end to end, to the point where an AI agent can make a real
           business decision on top of that data, safely. Not one demo: one engine and five mock
           businesses, each with its own legacy mess, its own ontology, and its own agent.
+        </p>
+
+        <p className="mt-8">
+          <Link
+            className="focus-ring inline-block rounded-sm bg-ink-0 px-5 py-3 text-sm font-semibold text-bg-0 transition hover:bg-accent"
+            href="/projects/ironwright/demo"
+          >
+            Click through a recorded run
+          </Link>
+          <span className="mt-3 block text-sm leading-6 text-ink-1">
+            Five made-up companies, in your browser. No install, no account.
+          </span>
         </p>
 
         <figure className="mt-10">

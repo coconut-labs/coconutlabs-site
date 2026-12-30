@@ -23,6 +23,7 @@ const routes = [
   "/projects/latent-diffusion",
   "/projects/carescribe",
   "/projects/ironwright",
+  "/projects/ironwright/demo",
   "/projects/gallery",
   "/projects/agentic-mlops",
   "/about",

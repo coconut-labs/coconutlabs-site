@@ -32,6 +32,7 @@ const ROUTES = [
   "/projects/latent-diffusion",
   "/projects/carescribe",
   "/projects/ironwright",
+  "/projects/ironwright/demo",
   "/drawings",
   "/about",
   "/contact",
