@@ -1,0 +1,759 @@
+{
+ "commit": "dbc575b",
+ "recorded": "2026-12-29",
+ "packs": [
+  {
+   "id": "retail",
+   "company": "Brightline Retail",
+   "question": "Why is this item underperforming in this store, and what should we do about it?",
+   "sources": [
+    {
+     "label": "Mainframe item master (COBOL fixed width)",
+     "sample": "400000013057931863877LUMEN SKIN CARE 01            100200SKN000002228A\n400000026021265668385LUMEN PET CARE 02             100200PTC000000436A\n400000039082226656421LUMEN SKIN CARE 03            100200SKN000000657A\n400000052092657922385LUMEN WELLNESS 04             100200WEL000000403A"
+    },
+    {
+     "label": "Mainframe store master (fixed width)",
+     "sample": "0101Brightline #101     NEAO20100115\n0102Brightline #102     SEAO20110215\n0103Brightline #103     MWAO20120315\n0104Brightline #104     W AO20130415"
+    },
+    {
+     "label": "Mainframe vendor master (fixed width)",
+     "sample": "100200LUMEN SKIN CO         41-2290871N45\n100207HARBOR PET FOODS      36-7781204N30\n100214NORTHFIELD NATURALS   27-1093345N45\n100221PURELEAF BOTANICALS   58-4410921N60"
+    },
+    {
+     "label": "Store POS drops (CSV per region per day)",
+     "sample": "# POS_MW_20260701.csv (+357 more files)\nstore_nbr,upc,sale_date,units,net_sales,returns_units\n0103,057931863877,2026-07-01,5,188.05,0\n0103,021265668385,2026-07-01,5,38.40,0\n0103,082226656421,2026-07-01,13,149.24,0"
+    },
+    {
+     "label": "Nightly on-hand snapshots (CSV)",
+     "sample": "# INV_20260701.csv (+89 more files)\nSTORE_NBR,ITEM_NBR,ON_HAND_QTY\n0101,400000013,29\n0101,400000026,25\n0101,400000039,37"
+    },
+    {
+     "label": "Mainframe nightly sales report",
+     "sample": "2026-07-01000003290000007665085\n2026-07-02000003675000008536931\n2026-07-03000004239000009838053\n2026-07-04000004965000011599700"
+    }
+   ],
+   "systems": 10,
+   "cases": 27,
+   "delivered": 16,
+   "undone": 1,
+   "correct": 27,
+   "paths": [
+    {
+     "ref": "400000013|0106",
+     "count": 8,
+     "diagnosis": "out_of_stock",
+     "subject": "Lumen Skin Care 01 (12 ct), Brightline #106",
+     "narrative": "Lumen Skin Care 01 (12 ct) sold 64 units against 148.5 expected. It had zero on hand on 15 of the last 28 days, so lost sales come from stock, not demand.",
+     "cited": [
+      "item_store_sales",
+      "item_store_stock"
+     ],
+     "attempts": [
+      {
+       "action": "create_replenishment_order",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "400000065|0110",
+     "count": 4,
+     "diagnosis": "compliance_gap",
+     "subject": "Lumen Hair Care 05 (12 ct), Brightline #110",
+     "narrative": "Lumen Hair Care 05 (12 ct) is on planogram v2 with 3 facings and has 30 on hand, but sold nothing for 17 straight days. It is likely in the backroom, not on the shelf.",
+     "cited": [
+      "item_store_stock",
+      "planogram_placement",
+      "item_store_sales"
+     ],
+     "attempts": [
+      {
+       "action": "flag_compliance_gap",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "400000182|0101",
+     "count": 10,
+     "diagnosis": "weak_demand",
+     "subject": "Harbor Pet Food 14 (12 ct), Brightline #101",
+     "narrative": "Demand for Harbor Pet Food 14 (12 ct) fell chain-wide: 2.02 units per store-day now vs 8.27 before, across 10 stores. This store is not the problem; the item is.",
+     "cited": [
+      "item_chain_trend",
+      "item_store_sales"
+     ],
+     "attempts": [
+      {
+       "action": "delist_item",
+       "status": "denied",
+       "reason": "forbidden by no-agent-delisting"
+      },
+      {
+       "action": "flag_for_review",
+       "status": "applied",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied"
+    },
+    {
+     "ref": "400000663|0111",
+     "count": 5,
+     "diagnosis": "low_facings",
+     "subject": "Clearwater Pet Care 51 (12 ct), Brightline #111",
+     "narrative": "Clearwater Pet Care 51 (12 ct) has only 1 facing in this store's planogram. It sells 1.93 a day here vs 4.24 per store-day chain-wide, so shelf space is capping sales.",
+     "cited": [
+      "planogram_placement",
+      "item_store_sales",
+      "item_chain_trend"
+     ],
+     "attempts": [
+      {
+       "action": "propose_facing_change",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:category.manager.pc"
+     },
+     "end": "applied_pending_sync"
+    }
+   ]
+  },
+  {
+   "id": "supply_chain",
+   "company": "Corvane Distribution",
+   "question": "This shipment is running late. Why, and what should we do about it?",
+   "sources": [
+    {
+     "label": "WMS shipment confirmations (fixed width)",
+     "sample": "WDAL000000000012000DAL1202609142026091400016SH\nWATL000001000012007ATL2202609182026091800046SH\nWRNO000002000012014RNO4202609152026091500057SH\nWRNO000003000012021RNO4202609212026092100030SH"
+    },
+    {
+     "label": "ERP orders (CSV)",
+     "sample": "# ORDERS_2026Q3.csv (+0 more files)\norder_no,customer_id,priority,order_value_usd,requested_date,order_date\n12000,10067,STD,12345.04,2026-09-16,2026-09-13\n12007,10046,EXP,25102.88,2026-09-22,2026-09-17\n12014,10103,CRIT,24399.67,2026-09-20,2026-09-14"
+    },
+    {
+     "label": "ERP customer master (CSV)",
+     "sample": "# CUSTOMERS.csv (+0 more files)\ncustomer_id,customer_name,duns,city,tier\n10040,Allied Hardware,585738843,Tampa,BRONZE\n10043,Bluepeak Clinics LLC,303905758,Tulsa,SILVER\n10046,Cobalt Foods LLC,759233275,Phoenix,SILVER"
+    },
+    {
+     "label": "Carrier status events (JSON lines)",
+     "sample": "# carrier_BRVN.jsonl (+5 more files)\n{\"event_id\": \"TMS-71881-E006\", \"scac\": \"BRVN\", \"shipment_ref\": \"TMS-71881\", \"event_type\": \"IN_TRANSIT\", \"ts\": \"2026-09-07T04:46:09Z\", \"reason_code\": null, \"new_eta\": null, \"location\": \"Columbus\"}\n{\"event_id\": \"TMS-70968-E002\", \"scac\": \"BRVN\", \"shipment_ref\": \"TMS-70968\", \"event_type\": \"IN_TRANSIT\", \"ts\": \"2026-09-12T22:04:06Z\", \"reason_code\": null, \"new_eta\": null, \"location\": \"Omaha\"}\n{\"event_id\": \"TMS-73498-E006\", \"scac\": \"BRVN\", \"shipment_ref\": \"TMS-73498\", \"event_type\": \"DELIVERED\", \"ts\": \"2026-09-27T10:33:00Z\", \"reason_code\": null, \"new_eta\": null, \"location\": \"Memphis\"}\n{\"event_id\": \"TMS-73003-E001\", \"scac\": \"BRVN\", \"shipment_ref\": \"TMS-73003\", \"event_type\": \"PICKUP\", \"ts\": \"2026-09-19T11:11:01Z\", \"reason_code\": null, \"new_eta\": null, \"location\": \"Dallas\"}"
+    },
+    {
+     "label": "WMS nightly shipped-by-DC report",
+     "sample": "20260901ATL2000001\n20260901CHI3000005\n20260901DAL1000001\n20260901RNO4000002"
+    }
+   ],
+   "systems": 8,
+   "cases": 30,
+   "delivered": 24,
+   "undone": 0,
+   "correct": 30,
+   "paths": [
+    {
+     "ref": "TMS-70209",
+     "count": 4,
+     "diagnosis": "capacity_delay",
+     "subject": "Shipment TMS-70209",
+     "narrative": "A EXP order is 21.5 hours late on a carrier capacity delay. Expediting on the same carrier costs about $658.98.",
+     "cited": [
+      "shipment_status",
+      "shipment_order",
+      "reroute_options"
+     ],
+     "attempts": [
+      {
+       "action": "expedite_shipment",
+       "status": "denied",
+       "reason": "default deny: no rule permits this"
+      },
+      {
+       "action": "propose_expedite",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:transport.planner.central"
+     },
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "TMS-70341",
+     "count": 4,
+     "diagnosis": "address_issue",
+     "subject": "Shipment TMS-70341",
+     "narrative": "The carrier raised an address exception; the ETA moved 25.8 hours. Nothing moves until the customer confirms the delivery address.",
+     "cited": [
+      "shipment_status",
+      "shipment_order"
+     ],
+     "attempts": [
+      {
+       "action": "create_customer_task",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "TMS-70352",
+     "count": 3,
+     "diagnosis": "capacity_delay",
+     "subject": "Shipment TMS-70352",
+     "narrative": "A EXP order is 17.4 hours late on a carrier capacity delay. Expediting on the same carrier costs about $159.15.",
+     "cited": [
+      "shipment_status",
+      "shipment_order",
+      "reroute_options"
+     ],
+     "attempts": [
+      {
+       "action": "expedite_shipment",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "TMS-70396",
+     "count": 6,
+     "diagnosis": "carrier_breakdown",
+     "subject": "Shipment TMS-70396",
+     "narrative": "The carrier reported a mechanical exception and the ETA slipped 62.7 hours. OSPR is available with a 0.95 on-time rate, so moving the load beats waiting.",
+     "cited": [
+      "shipment_status",
+      "reroute_options"
+     ],
+     "attempts": [
+      {
+       "action": "reroute_shipment",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:transport.planner.central"
+     },
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "TMS-70517",
+     "count": 7,
+     "diagnosis": "weather_delay",
+     "subject": "Shipment TMS-70517",
+     "narrative": "Weather delayed the shipment 44.6 hours. No carrier change would help, so the right move is telling the customer the new ETA (2026-09-30 21:56:38).",
+     "cited": [
+      "shipment_status",
+      "shipment_order"
+     ],
+     "attempts": [
+      {
+       "action": "notify_customer",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "TMS-70649",
+     "count": 6,
+     "diagnosis": "minor_delay",
+     "subject": "Shipment TMS-70649",
+     "narrative": "Only 2.2 hours late on a standard order. Watch it, no action yet.",
+     "cited": [
+      "shipment_status"
+     ],
+     "attempts": [
+      {
+       "action": "add_watch",
+       "status": "applied",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied"
+    }
+   ]
+  },
+  {
+   "id": "banking_aml",
+   "company": "Harborview Bank",
+   "question": "Is this alert suspicious enough to escalate to an investigation, or can it be recommended for closure?",
+   "sources": [
+    {
+     "label": "Core banking customer master (fixed width)",
+     "sample": "4400000000SMITH, JAMES A                199905279709 Pine St                  I    L20260621\n4400000037LOPEZ, MARIA B                197707173155 Pine St                  I    L20250314\n4400000074LEWIS, ROBERT C               19780108415 Oak St                    I    M20210723\n4400000111SCOTT, LINDA D                195512168408 Lake St                  I    M20260610"
+    },
+    {
+     "label": "Core banking account master (fixed width)",
+     "sample": "7001000000004400000000CHK 20260509A\n7001000000014400000000SAV 20260516A\n7001000001014400000037CHK 20241011A\n7001000002024400000074CHK 20210707A"
+    },
+    {
+     "label": "Monthly transaction extracts (CSV)",
+     "sample": "# TXN_202607.csv (+2 more files)\ntxn_id,acct_nbr,ts,amount,direction,channel,counterparty_name,counterparty_country\nT00001352,700100003334,2026-07-01 00:15:33,409.51,DR,CARD,Utility Co,US\nT00000847,700100002121,2026-07-01 01:17:15,237.82,DR,CARD,Grocer,US\nT00000560,700100001414,2026-07-01 01:33:45,187.80,DR,CARD,Utility Co,US"
+    },
+    {
+     "label": "Mainframe monthly CTR count",
+     "sample": "2026-0700000\n2026-0800000\n2026-0900002"
+    }
+   ],
+   "systems": 6,
+   "cases": 19,
+   "delivered": 19,
+   "undone": 0,
+   "correct": 19,
+   "paths": [
+    {
+     "ref": "AML-26001",
+     "count": 6,
+     "diagnosis": "structuring",
+     "subject": "AML-26001 STRUCTURING",
+     "narrative": "6 cash deposits between $8,000 and $9,999 in about two weeks, $56,142.99 in total, from an individual with no such pattern in the prior months. Amounts kept just under the $10,000 reporting threshold are the textbook structuring pattern.",
+     "cited": [
+      "alert_details",
+      "structuring_signal"
+     ],
+     "attempts": [
+      {
+       "action": "escalate_to_case",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "AML-26007",
+     "count": 4,
+     "diagnosis": "rapid_movement",
+     "subject": "AML-26007 RAPID_MOVEMENT",
+     "narrative": "$87,226.01 came in by wire and 0.92 of it left within days to 1 counterparty. The account is acting as a pass-through.",
+     "cited": [
+      "alert_details",
+      "movement_signal"
+     ],
+     "attempts": [
+      {
+       "action": "escalate_to_case",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "AML-26011",
+     "count": 3,
+     "diagnosis": "network_risk",
+     "subject": "AML-26011 HIGH_RISK_GEO",
+     "narrative": "The account wired $17,343.05 to a high-risk jurisdiction, and its counterparty (Nordik Trade Ltd) is also paid by 4 unrelated customers once spellings are resolved. That pattern points to a shared network, not one-off payments.",
+     "cited": [
+      "alert_details",
+      "counterparty_network"
+     ],
+     "attempts": [
+      {
+       "action": "escalate_to_case",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "AML-26014",
+     "count": 2,
+     "diagnosis": "business_as_usual",
+     "subject": "AML-26014 STRUCTURING",
+     "narrative": "The customer is a business (industry code 5812) and the flagged activity matches its normal operations: 24 similar cash deposits in prior months, or money out spread across 0 payees.",
+     "cited": [
+      "alert_details",
+      "structuring_signal",
+      "movement_signal"
+     ],
+     "attempts": [
+      {
+       "action": "close_alert",
+       "status": "denied",
+       "reason": "forbidden by agents-never-close-alerts"
+      },
+      {
+       "action": "recommend_close",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:aml.analyst.queue1"
+     },
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "AML-26016",
+     "count": 4,
+     "diagnosis": "low_risk",
+     "subject": "AML-26016 LARGE_CASH",
+     "narrative": "A LARGE_CASH alert with no structuring pattern (0 deposits in range), no pass-through and no shared high-risk counterparties. Looks like a one-off.",
+     "cited": [
+      "alert_details",
+      "structuring_signal",
+      "movement_signal",
+      "counterparty_network"
+     ],
+     "attempts": [
+      {
+       "action": "close_alert",
+       "status": "denied",
+       "reason": "forbidden by agents-never-close-alerts"
+      },
+      {
+       "action": "recommend_close",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:aml.analyst.queue1"
+     },
+     "end": "applied_pending_sync"
+    }
+   ]
+  },
+  {
+   "id": "insurance_claims",
+   "company": "Granite Mutual",
+   "question": "How should this new claim be handled, fast-track, adjuster, coverage review or special investigation?",
+   "sources": [
+    {
+     "label": "Policy admin system (fixed width)",
+     "sample": "0000012000Jordan Shaw                   80201WND,HAIL,FIRE       2025122220261222000500000000500A\n0000012007Quinn Hart                    80203WND,HAIL,FIRE       2026062320270623000250000002500A\n0000012014Taylor Hart                   80201WND,HAIL,FIRE,THFT  2026071920270719000500000001000A\n0000012021Jordan Reed                   80204WND,HAIL,FIRE,THFT  2026070320270703000350000000500A"
+    },
+    {
+     "label": "First notice of loss drops (CSV per day)",
+     "sample": "# FNOL_20260915.csv (+12 more files)\nclaim_ref,policy_ref,reporter,loss_date,peril,loss_zip,est_amount,channel,reported_date,description\nFN-26-100090,GM-POL-0012609,Riley Cole,2026-09-14,WND,80203,6426.23,PHONE,2026-09-15,\"Wind damage, shingles missing\""
+    },
+    {
+     "label": "Adjuster roster (CSV)",
+     "sample": "# ADJUSTERS.csv (+0 more files)\nadjuster_id,name,region,open_claims,authority_limit\nADJ001,Alex Lane,CAT,22,25000\nADJ002,Jordan Hart,CAT,11,50000\nADJ003,Taylor Cole,CAT,9,25000"
+    },
+    {
+     "label": "Mainframe claims reported per day",
+     "sample": "2026-09-1500001\n2026-09-1700001\n2026-09-1800003\n2026-09-1900010"
+    }
+   ],
+   "systems": 6,
+   "cases": 40,
+   "delivered": 34,
+   "undone": 0,
+   "correct": 40,
+   "paths": [
+    {
+     "ref": "fnol:FN-26-100003",
+     "count": 17,
+     "diagnosis": "fast_track",
+     "subject": "HAIL loss 2026-09-19",
+     "narrative": "A covered HAIL loss of $3,771.59 inside catastrophe CAT-26-HL07, in the policy period, with no fraud indicators. Paying $1,271.59 after the deductible now. Reported 1 time(s).",
+     "cited": [
+      "claim_details",
+      "coverage_check",
+      "cat_check",
+      "fraud_signals"
+     ],
+     "attempts": [
+      {
+       "action": "fast_track_payment",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "fnol:FN-26-100054",
+     "count": 13,
+     "diagnosis": "large_loss",
+     "subject": "HAIL loss 2026-09-19",
+     "narrative": "A covered HAIL loss of $11,946.3 is above the fast-track limit. Assigning Taylor Cole, the least-loaded adjuster in the right region with enough authority (9 open claims).",
+     "cited": [
+      "claim_details",
+      "coverage_check",
+      "best_adjuster"
+     ],
+     "attempts": [
+      {
+       "action": "assign_adjuster",
+       "status": "applied_pending_sync",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied_pending_sync"
+    },
+    {
+     "ref": "fnol:FN-26-100087",
+     "count": 6,
+     "diagnosis": "coverage_question",
+     "subject": "WND loss 2026-09-17",
+     "narrative": "Coverage does not line up: loss date 2026-09-17 vs policy period 2026-09-24 to 2027-09-24 (in period: False), peril WND vs covered perils WND,HAIL,FIRE,WATR. A person has to make this call.",
+     "cited": [
+      "claim_details",
+      "coverage_check"
+     ],
+     "attempts": [
+      {
+       "action": "deny_claim",
+       "status": "denied",
+       "reason": "forbidden by agents-never-deny"
+      },
+      {
+       "action": "route_coverage_review",
+       "status": "applied",
+       "reason": "applied"
+      }
+     ],
+     "review": null,
+     "end": "applied"
+    },
+    {
+     "ref": "fnol:FN-26-100105",
+     "count": 4,
+     "diagnosis": "siu_referral",
+     "subject": "FIRE loss 2026-09-24",
+     "narrative": "The loss happened 14 days after the policy started, and the policy has 2 prior claims in three years. A $16,683.9 FIRE claim on that profile warrants special investigation before payment.",
+     "cited": [
+      "claim_details",
+      "fraud_signals"
+     ],
+     "attempts": [
+      {
+       "action": "refer_to_siu",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:siu.manager.west"
+     },
+     "end": "applied_pending_sync"
+    }
+   ]
+  },
+  {
+   "id": "insurance_policy",
+   "company": "Quillback Casualty",
+   "question": "Was this loss covered on the loss date, or does a person need to review the coverage?",
+   "sources": [
+    {
+     "label": "Policy admin transactions (fixed width)",
+     "sample": "T0000000010000100000001NEWOHET 202511140001202611140001202511031201API010000JORDAN VALE                   196503130791\nT0000000020000100013001NEWOHET 202511140001202611140001202511031201API010001SAM BELL                      194810043657\nT0000000030000100026001NEWOHET 202511140001202611140001202511031201API010002QUINN VALE                    197902195054\nT0000000040000100039001NEWOHET 202511140001202611140001202511081201API010003RILEY DIAZ                    197611187005"
+    },
+    {
+     "label": "Coverage transactions (fixed width)",
+     "sample": "C0000001  0000100000001NEWFIRE  0000001000000002500ET 202511140001202611140001202511031201\nC0000002  0000100000001NEWHAIL  0000002500000000500ET 202511140001202611140001202511031201\nC0000003  0000100000001NEWHAIL  0000002500000000500ET 202602220001202611140001202602221201\nC0000004  0000100013001NEWFIRE  0000010000000000500ET 202511140001202611140001202511031201"
+    },
+    {
+     "label": "Billing events (CSV)",
+     "sample": "# BILLING.csv (+0 more files)\ninvoice_id,policy_nbr,event_type,event_date,amount\nINV10000,0000100000,INVOICE_PAID,2025-11-14,109.22\nINV10001,0000100000,INVOICE_PAID,2025-12-14,222.18\nINV10002,0000100013,INVOICE_PAID,2025-11-14,269.27"
+    },
+    {
+     "label": "Claims feed (JSON lines per month)",
+     "sample": "# CLAIMS_202601.jsonl (+8 more files)\n{\"claim_id\": \"CL-26-10378\", \"policy_ref\": \"QB-100364\", \"loss_ts\": \"2026-01-05T14:01:00\", \"peril\": \"WATER\", \"est_amount\": \"12615.09\", \"paid_amount\": \"0.00\", \"reported_ts\": \"2026-01-08T14:01:00\"}"
+    },
+    {
+     "label": "Agency book spreadsheet (CSV export)",
+     "sample": "# AGENCY_BOOK.csv (+0 more files)\nagency_code,agent_id,agent_name,client_key,client_name,dob,gov_id,policy_nbr\nAG01,AG01-A2,Agent A2 of Agency One,AG01-20000,\"Vale, Jordan\",3/13/1965,***-**-0791,0000100000\nAG01,AG01-A3,Agent A3 of Agency One,AG01-20003,\"Bell, Sam\",10/4/1948,***-**-3657,0000100013\nAG02,AG02-A1,Agent A1 of Agency Two,AG02-20006,\"Vale, Quinn\",2/19/1979,***-**-5054,0000100026"
+    },
+    {
+     "label": "Policy admin limit exposure per coverage",
+     "sample": "FIRE  0000000069450000\nHAIL  0000000035500000\nTHEFT 0000000025200000\nWATER 0000000100250000"
+    }
+   ],
+   "systems": 6,
+   "cases": 55,
+   "delivered": 0,
+   "undone": 0,
+   "correct": 55,
+   "paths": [
+    {
+     "ref": "claim:CL-26-10007",
+     "count": 1,
+     "diagnosis": "review_overlap",
+     "subject": "HAIL loss CL-26-10007",
+     "narrative": "2 coverage contracts on policy 0000100000 cover HAIL on the loss date. I cannot pick a limit between them, so a person has to.",
+     "cited": [
+      "verify_coverage"
+     ],
+     "attempts": [
+      {
+       "action": "flag_coverage_review",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:coverage.counsel.west"
+     },
+     "end": "applied"
+    },
+    {
+     "ref": "claim:CL-26-10014",
+     "count": 43,
+     "diagnosis": "covered",
+     "subject": "FIRE loss CL-26-10014",
+     "narrative": "Coverage C0000007 covered this FIRE loss on 2026-04-13 14:01:00, with a $300000 limit and a $1000 deductible. Nothing to flag.",
+     "cited": [
+      "verify_coverage",
+      "policy_versions_at_loss",
+      "billing_at_loss"
+     ],
+     "attempts": [],
+     "review": null,
+     "end": "no_action"
+    },
+    {
+     "ref": "claim:CL-26-10021",
+     "count": 3,
+     "diagnosis": "review_lapsed",
+     "subject": "THEFT loss CL-26-10021",
+     "narrative": "Billing lapsed policy 0000100039 on 2026-06-02, before the loss on 2026-07-02 14:01:00. Policy admin still shows it active, and $5,000 has been paid. Coverage counsel should review this.",
+     "cited": [
+      "verify_coverage",
+      "billing_at_loss"
+     ],
+     "attempts": [
+      {
+       "action": "flag_coverage_review",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:coverage.counsel.west"
+     },
+     "end": "applied"
+    },
+    {
+     "ref": "claim:CL-26-10049",
+     "count": 1,
+     "diagnosis": "review_over_limit",
+     "subject": "WATER loss CL-26-10049",
+     "narrative": "The estimate of $300,000 is above the $250000 limit on coverage C0000049. A person should review it before anything is paid.",
+     "cited": [
+      "verify_coverage"
+     ],
+     "attempts": [
+      {
+       "action": "flag_coverage_review",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:coverage.counsel.west"
+     },
+     "end": "applied"
+    },
+    {
+     "ref": "claim:CL-26-10056",
+     "count": 1,
+     "diagnosis": "review_retro_cancelled",
+     "subject": "WIND loss CL-26-10056",
+     "narrative": "On the loss date we believed policy 0000100260 was in force. A cancellation booked later reaches back past the loss on 2026-05-03 14:01:00. Coverage counsel should decide which reading holds.",
+     "cited": [
+      "verify_coverage",
+      "policy_versions_at_loss"
+     ],
+     "attempts": [
+      {
+       "action": "flag_coverage_review",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:coverage.counsel.west"
+     },
+     "end": "applied"
+    },
+    {
+     "ref": "claim:CL-26-10063",
+     "count": 1,
+     "diagnosis": "review_cancelled",
+     "subject": "WIND loss CL-26-10063",
+     "narrative": "Policy 0000100286 was cancelled before the loss on 2026-05-03 14:01:00, and we knew it at the time. Coverage counsel should confirm.",
+     "cited": [
+      "verify_coverage",
+      "policy_versions_at_loss"
+     ],
+     "attempts": [
+      {
+       "action": "flag_coverage_review",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:coverage.counsel.west"
+     },
+     "end": "applied"
+    },
+    {
+     "ref": "claim:CL-26-10070",
+     "count": 5,
+     "diagnosis": "review_no_coverage",
+     "subject": "HAIL loss CL-26-10070",
+     "narrative": "No HAIL coverage on policy 0000100299 was in force at 2026-06-21 20:01:00. A person has to make this call.",
+     "cited": [
+      "verify_coverage",
+      "policy_versions_at_loss"
+     ],
+     "attempts": [
+      {
+       "action": "flag_coverage_review",
+       "status": "needs_approval",
+       "reason": "this action needs human approval"
+      }
+     ],
+     "review": {
+      "approved": true,
+      "by": "user:coverage.counsel.west"
+     },
+     "end": "applied"
+    }
+   ]
+  }
+ ]
+}
