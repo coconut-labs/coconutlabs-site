@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /* Ironwright ships films, not an in-browser demo, so the page's contract is
-   honesty about that: five lazy videos (intro + four packs), the fifth pack
+   honesty about that (the replay lives on /demo, with its own spec): five lazy videos (intro + four packs), the fifth pack
    named as having no film, the two spec-only films named as ideation, and the
    team version named as not deployed and not ready. */
 
