@@ -65,8 +65,15 @@ export default function IronwrightDemoPage() {
             <li>
               Clean recovery when an old system says no. After this run, {delivered} messages were
               delivered and {failed} failed. Another run can differ, because some timeouts are random.
-              When a message fails, the engine reverses its edits, but a record it created stays in place.
-              That is a gap we still have to close.
+              When a message failed in this version, the engine reversed the edits, but a record the
+              action had created stayed in place. The engine now takes it back too, since{" "}
+              <a
+                className={LINK}
+                href="https://github.com/ShreyPatel4/ironwright/commit/08960839f0fbcbd8d9581dc8bad18dfaabe24040"
+              >
+                commit 0896083
+              </a>
+              . This run is older than that.
             </li>
           </ul>
         </div>

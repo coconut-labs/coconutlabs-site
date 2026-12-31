@@ -79,7 +79,7 @@ test("it gives the delivery result and the gap", async ({ page }) => {
   const sum = (k: "delivered" | "failed") => data.packs.reduce((n, p) => n + p[k], 0);
   await expect(
     page.getByText(`${sum("delivered")} messages were delivered and ${sum("failed")} failed`, { exact: false }),
-  ).toContainText("a record it created stays in place");
+  ).toContainText("a record the action had created stayed in place. The engine now takes it back");
 });
 
 test("on a phone a tapped case comes into view", async ({ page }) => {
