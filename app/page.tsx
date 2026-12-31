@@ -1,25 +1,23 @@
-import { ContactStrip } from "@/components/home/ContactStrip";
-import { EvidenceStrip } from "@/components/home/EvidenceStrip";
-import { Hero } from "@/components/home/Hero";
-import { ManifestoStrip } from "@/components/home/ManifestoStrip";
-import { PeopleStrip } from "@/components/home/PeopleStrip";
-import { ProjectsStrip } from "@/components/home/ProjectsStrip";
-import { StatusStrip } from "@/components/home/StatusStrip";
-import { SurfacesStrip } from "@/components/home/SurfacesStrip";
+import { BenchScene } from "@/components/home/BenchScene";
+import { HeroScene } from "@/components/home/HeroScene";
+import { IronwrightScene } from "@/components/home/IronwrightScene";
+import { KvwardenScene } from "@/components/home/KvwardenScene";
+import { RecentResults, Surfaces, TheLab } from "@/components/home/LabSections";
+import { MlxdScene } from "@/components/home/MlxdScene";
 
+/* Five scenes with one ring held still behind them, then the plain part.
+   Order is priority: Ironwright is the thing we most want a stranger to run. */
 export default function HomePage() {
   return (
     <>
-      <StatusStrip />
-      <Hero />
-      {/* Demos sit directly under the hero. They are the thing worth seeing
-          first and they used to sit fourth, below two strips of prose. */}
-      <ProjectsStrip />
-      <EvidenceStrip />
-      <ManifestoStrip />
-      <SurfacesStrip />
-      <PeopleStrip />
-      <ContactStrip />
+      <HeroScene />
+      <IronwrightScene />
+      <KvwardenScene />
+      <MlxdScene />
+      <BenchScene />
+      <RecentResults />
+      <Surfaces />
+      <TheLab />
     </>
   );
 }

@@ -66,7 +66,7 @@ export function CadenceSignup() {
         </label>
         <input
           autoComplete="email"
-          className="focus-ring min-h-[44px] w-[min(260px,70vw)] rounded-sm border border-rule bg-bg-1 px-3 font-mono text-[12px] text-ink-0 placeholder:text-ink-2"
+          className="focus-ring min-h-[44px] w-[min(260px,70vw)] rounded-sm border border-rule bg-bg-1 px-3 text-[15px] text-ink-0 placeholder:text-ink-2"
           disabled={phase === "submitting"}
           id="cadence-email"
           name="email"
@@ -80,17 +80,17 @@ export function CadenceSignup() {
           value={email}
         />
         <button
-          className="focus-ring min-h-[44px] cursor-pointer rounded-sm border border-ink-0 bg-ink-0 px-4 font-mono text-[11px] tracking-[0.14em] text-bg-1 transition hover:opacity-85 disabled:cursor-default disabled:opacity-60"
+          className="focus-ring min-h-[44px] cursor-pointer rounded-sm border border-ink-0 bg-ink-0 px-5 text-[15px] font-medium text-bg-0 transition hover:opacity-85 disabled:cursor-default disabled:opacity-60"
           disabled={phase === "submitting"}
           type="submit"
         >
-          {phase === "submitting" ? "SENDING" : "SUBSCRIBE"}
+          {phase === "submitting" ? "Sending" : "Subscribe"}
         </button>
       </form>
       {/* Always mounted so the live region announces phase changes. */}
       <p
         aria-live="polite"
-        className={`min-h-[1.2em] font-mono text-[11px] ${
+        className={`min-h-[1.4em] text-[14px] ${
           phase === "error" ? "text-danger" : phase === "success" ? "text-success" : "text-ink-2"
         }`}
         data-testid="cadence-status"

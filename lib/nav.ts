@@ -28,9 +28,10 @@ export type NavColumn = {
 
 export const NAV_COLUMNS: NavColumn[] = [
   {
-    label: "WORK",
+    label: "Work",
     links: [
       { label: "Projects", href: "/projects" },
+      { label: "Ironwright", href: "/projects/ironwright" },
       { label: "Hall of demos", href: "/projects/gallery" },
       { label: "KVWarden", href: "/projects/kvwarden" },
       { label: "mlxd", href: "/projects/mlxd" },
@@ -38,7 +39,7 @@ export const NAV_COLUMNS: NavColumn[] = [
     ],
   },
   {
-    label: "EVIDENCE",
+    label: "Evidence",
     links: [
       { label: "All evidence", href: "/evidence" },
       { label: "Benchmarks", href: "/evidence/benchmarks" },
@@ -49,7 +50,7 @@ export const NAV_COLUMNS: NavColumn[] = [
     ],
   },
   {
-    label: "LEARN",
+    label: "Learn",
     links: [
       { label: "Masterclass", href: "https://masterclass.coconutlabs.org", external: true },
       // learn.coconutos.org does not resolve yet. Point at the Pages host that
@@ -61,7 +62,7 @@ export const NAV_COLUMNS: NavColumn[] = [
     ],
   },
   {
-    label: "LAB",
+    label: "Lab",
     links: [
       { label: "About", href: "/about" },
       { label: "Working drawings", href: "/drawings" },

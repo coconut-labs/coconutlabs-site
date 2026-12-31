@@ -50,7 +50,7 @@ export function EmailLink({
       </a>
       <button
         aria-label={`Copy ${email}`}
-        className={`focus-ring inline-flex h-9 items-center gap-2 rounded border px-3 font-mono text-[0.7rem] uppercase tracking-wide transition ${
+        className={`focus-ring inline-flex h-9 items-center gap-2 rounded border px-3 text-[14px] transition ${
           copied
             ? "border-success/40 bg-success/10 text-success"
             : "border-rule bg-bg-1 text-ink-1 hover:border-accent hover:text-accent"

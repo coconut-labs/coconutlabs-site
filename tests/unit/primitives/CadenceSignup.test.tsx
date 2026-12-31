@@ -18,7 +18,7 @@ async function fillAndSubmit(email: string) {
   const user = userEvent.setup();
   await user.clear(screen.getByLabelText("Email address"));
   await user.type(screen.getByLabelText("Email address"), email);
-  await user.click(screen.getByRole("button", { name: "SUBSCRIBE" }));
+  await user.click(screen.getByRole("button", { name: "Subscribe" }));
 }
 
 afterEach(() => {

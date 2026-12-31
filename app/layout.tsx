@@ -1,41 +1,33 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
-import { FieldGround } from "@/components/shell/FieldGround";
-import { FirstLoadReveal } from "@/components/shell/FirstLoadReveal";
 import { Footer } from "@/components/shell/Footer";
 import { Header } from "@/components/shell/Header";
-import { PageNumber } from "@/components/shell/PageNumber";
-import { RouteTransition } from "@/components/shell/RouteTransition";
 import { buildMetadata } from "@/lib/seo";
-import { geistMono, geistSans } from "./fonts";
+import { archivo, plexMono } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://coconutlabs.org"),
   ...buildMetadata({
     title: "Coconut Labs",
-    description: "Shrey Patel: systems engineering and applied AI. Schedulers, measured results, demos that run, and the benches behind them.",
+    description: "Tools for old data, shared GPUs and small machines, with their insides showing: how each one works, what we measured, and what failed.",
   }),
   icons: {
     icon: "/favicon.svg",
   },
 };
 
-/* colorScheme was pinned "light" and themeColor was the retired warm paper
-   #ECE6D6, the viewport meta was fighting the token layer's dark scheme and
-   painting old-brand chrome on mobile. Both now follow the scheme. */
+/* The header is the same warm black in both schemes, so the browser chrome
+   above it is too. */
 export const viewport: Viewport = {
   colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F7F5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0C0C0E" },
-  ],
+  themeColor: "#130E0A",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${archivo.variable} ${plexMono.variable}`}
       lang="en"
       suppressHydrationWarning
     >
@@ -55,16 +47,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <div className="page-shell paper-texture">
-          <FieldGround />
+        <div className="page-shell">
           <Header />
-          <RouteTransition>
-            <main id="main">{children}</main>
-          </RouteTransition>
+          <main id="main">{children}</main>
           <Footer />
-          <PageNumber />
-          <FirstLoadReveal />
-          <Analytics />
+          {/* Vercel serves the script this loads, so it 404s anywhere else. */}
+          {process.env.STATIC_PREVIEW === "1" ? null : <Analytics />}
         </div>
       </body>
     </html>

@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 
 /* Three-state theme control, header chrome. Cycles system → light → dark on
-   one 44px button: glyph + visible mono label, styled to sit beside MENU.
+   one 44px button: glyph + visible label, styled to sit beside Menu.
    "light"/"dark" set data-theme on <html> (tokens.css overrides key off it)
    and persist to localStorage("theme"); "system" removes both so the
    prefers-color-scheme media block takes over again. The inline script in
    app/layout.tsx replays the stored choice before first paint, so this
    component only has to keep the attribute and the label in sync after
-   hydration. First render always says SYSTEM; the mount effect adopts the
+   hydration. First render always says System; the mount effect adopts the
    stored value, which matches what the no-flash script already painted. */
 
 type Theme = "system" | "light" | "dark";
@@ -18,7 +18,7 @@ const ORDER: Theme[] = ["system", "light", "dark"];
 
 const GLYPH: Record<Theme, string> = { system: "◐", light: "○", dark: "●" };
 
-const LABEL: Record<Theme, string> = { system: "SYSTEM", light: "LIGHT", dark: "DARK" };
+const LABEL: Record<Theme, string> = { system: "System", light: "Light", dark: "Dark" };
 
 function apply(theme: Theme) {
   const root = document.documentElement;
@@ -61,7 +61,7 @@ export function ThemeToggle() {
   return (
     <button
       aria-label={`Theme: ${LABEL[theme].toLowerCase()}. Switch theme`}
-      className="focus-ring flex min-h-[44px] cursor-pointer items-center gap-[8px] rounded-sm px-[2px] py-[6px] font-mono text-[11px] tracking-[0.14em] text-ink-1"
+      className="focus-ring flex min-h-[44px] cursor-pointer items-center gap-[8px] rounded-sm px-[2px] py-[6px] text-[15px] text-ink-1"
       data-testid="theme-toggle"
       onClick={cycle}
       type="button"
