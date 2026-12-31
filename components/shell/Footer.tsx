@@ -30,7 +30,15 @@ export function Footer() {
             One measured letter: what I shipped and what I got wrong.
           </p>
         </div>
-        <CadenceSignup />
+        {/* The signup endpoint only answers coconutlabs.org, so on the preview
+            host the form could only fail. */}
+        {process.env.STATIC_PREVIEW === "1" ? (
+          <a className="btn btn-line focus-ring" href="https://coconutlabs.org/#cadence">
+            Sign up on coconutlabs.org
+          </a>
+        ) : (
+          <CadenceSignup />
+        )}
       </div>
 
       <nav
