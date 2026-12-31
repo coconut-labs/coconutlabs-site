@@ -12,6 +12,8 @@ export type TrackFile = {
   wheel2: Wheel;
   tubes: { x: number[]; z: number; low: number };
   bin: number[];
+  /** The axles of the parts that turn, by name. */
+  pivots: Record<string, [number, number, number]>;
 };
 type Wheel = { at: number[]; n: number; from: number; to: number };
 

@@ -20,13 +20,15 @@ export async function stills(page: Page, steps: string[], least: number) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     await expect(page.locator(`#${id}`)).toBeVisible();
   }
-  const shown = await page.locator(".step-still").evaluateAll(
-    (all) =>
-      (all as HTMLImageElement[]).filter((i) => {
-        const css = getComputedStyle(i);
-        return css.visibility === "visible" && css.display !== "none" && i.naturalWidth > 0;
-      }).length,
-  );
-  expect(shown).toBeGreaterThanOrEqual(least);
+  // They load as they come into view, so give the last one time to arrive.
+  const shown = () =>
+    page.locator(".step-still").evaluateAll(
+      (all) =>
+        (all as HTMLImageElement[]).filter((i) => {
+          const css = getComputedStyle(i);
+          return css.visibility === "visible" && css.display !== "none" && i.naturalWidth > 0;
+        }).length,
+    );
+  await expect.poll(shown).toBeGreaterThanOrEqual(least);
   await expect(stage(page)).not.toHaveAttribute("data-live");
 }

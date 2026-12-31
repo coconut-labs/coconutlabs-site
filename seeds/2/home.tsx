@@ -16,8 +16,7 @@ import { HEADLINE } from "./headline";
    Each layer is one of our projects, in the order you meet them on the way in. */
 
 const GROUNDS = ["ink", "ink", "red", "bench", "copper", "white"];
-const IDLE = [0.005, 0.105] as const;
-const still = (n: string) => `/seeds/2/still/${n}.avif`;
+const still = (n: string) => `/seeds/2/still/${n}`;
 
 const LAYERS = [
   { id: "husk", layer: "Husk", name: "Ironwright" },
@@ -28,7 +27,7 @@ const LAYERS = [
 
 export function Home() {
   return (
-    <FilmStage film={FILM} grounds={GROUNDS} idle={IDLE}>
+    <FilmStage film={FILM} grounds={GROUNDS}>
       <Step ground="ink" labelledBy="hero-title" still={still("whole")}>
         <h1 className="display" id="hero-title">
           {HEADLINE}

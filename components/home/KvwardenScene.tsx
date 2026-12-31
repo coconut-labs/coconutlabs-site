@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { RingGauge } from "@/components/brand/RingGauge";
 import { Scene } from "@/components/brand/Scene";
+import { Turned } from "@/components/brand/Turned";
 import { Specs } from "@/components/brand/Specs";
 import { KVWARDEN } from "@/lib/claims";
 import { STATE } from "@/lib/estate";
@@ -55,13 +56,15 @@ export function KvwardenScene() {
       ground="bench"
       labelledBy="kvwarden-title"
       ring={
-        <RingGauge
-          label="ms to first token, p99"
-          live={arm === "on"}
-          marker={{ ms: SOLO, label: `alone ${SOLO}` }}
-          ms={target}
-          shown={shown}
-        />
+        <Turned deep>
+          <RingGauge
+            label="ms to first token, p99"
+            live={arm === "on"}
+            marker={{ ms: SOLO, label: `alone ${SOLO}` }}
+            ms={target}
+            shown={shown}
+          />
+        </Turned>
       }
     >
       <div className="scene-copy">

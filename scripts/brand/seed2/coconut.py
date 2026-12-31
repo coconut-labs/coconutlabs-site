@@ -6,6 +6,13 @@
 Everything is made here: no downloaded model, no texture files. The long axis is X. Each
 layer is two half shells that share one crack line, so they close without a gap. Frame n of
 TOTAL is a point on the story in pose(): closed, cracked, apart, then one stop per layer.
+
+    ... -- turn OUT_DIR SIZE SAMPLES FRAMES [NAME[:FIRST-LAST] ...]
+
+is one of the stills with the camera taken round it, 30 degrees either way, for a picture that
+can be turned, and with `depth` in place of `turn` how near each part of those pictures is, from
+which the page makes the turns in between (lib/spin.ts). It prints what the page has to know
+about the camera.
 Rendered in Cycles on a transparent film, so one set of frames works on any ground.
 """
 import math
@@ -17,9 +24,19 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector, noise
 
-OUT, W, H, SPP, FIRST, LAST, TOTAL = (sys.argv[sys.argv.index("--") + 1:] + [None] * 7)[:7]
-STEP = int((sys.argv[sys.argv.index("--") + 8:] or [1])[0])
-W, H, SPP, FIRST, LAST, TOTAL = int(W), int(H), int(SPP), int(FIRST), int(LAST), int(TOTAL)
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+DEPTH = ARGS[0] == "depth"
+TURN = ARGS[0] == "turn" or DEPTH
+NEAR = 1.6  # depth is kept from this far behind the middle of the thing to this far before it
+# The moments encode.cjs cuts the stills from, in frames of 96.
+STILLS = {"whole": 7, "cracked": 19, "husk": 58, "shell": 72, "flesh": 84, "water": 95}
+if TURN:
+    OUT, SIZE, SPP, FRAMES = ARGS[1], int(ARGS[2]), int(ARGS[3]), int(ARGS[4])
+    W, H = SIZE * 1440 // 900, SIZE
+    NAMES = ARGS[5:] or list(STILLS)
+else:
+    OUT, W, H, SPP, FIRST, LAST, TOTAL = ARGS[0], *map(int, ARGS[1:7])
+    STEP = int((ARGS[7:] or [1])[0])
 LONG = 1.07
 LAYERS = {"husk": (1.00, 0.845), "shell": (0.83, 0.765), "flesh": (0.758, 0.60)}
 
@@ -40,7 +57,7 @@ def crack(ph):
 
 
 def half(name, ro, ri, side, mats):
-    nt, np_, nr = 56, 176, 5
+    nt, np_, nr = 150, 640, 14
     verts, faces, mat = [], [], []
 
     def ring(r, th):
@@ -97,9 +114,10 @@ def fibres(name, side, count, mat, seed):
         swirl = (rnd.random() - 0.5) * 0.55 + clump * 0.5
         bend = (rnd.random() - 0.5) * 0.7
         over = math.pi / 2 + 0.16 * rnd.random() ** 2  # some reach past the crack and hide it
+        length = min(length, over - th0)
         for k in range(pts):
             u = k / (pts - 1)
-            th = min(th0 + length * u, over)
+            th = th0 + length * u
             p2 = ph + (swirl * u + bend * u * u) * length / max(0.25, math.sin(th))
             v = surface(1.0 + lift * u ** 1.4 + 0.004, th, p2)
             c = max(0.0, (th - 1.1) / (math.pi / 2 - 1.1)) ** 2 * crack(p2)
@@ -174,6 +192,7 @@ def m_shell(nt, b):
     no, rp = ramp_noise(nt, 7, (0.6, 6, 6), [(0.3, "#1E0F07"), (0.55, "#4A2A15"), (0.8, "#7B4D28")], bump=0.35, dist=0.012, bsdf=b)
     b.inputs["Roughness"].default_value = 0.42
     b.inputs["Coat Weight"].default_value = 0.25
+    b.inputs["Coat Roughness"].default_value = 0.24
     # The three eyes, on the +X pole.
     tc = nt.nodes.new("ShaderNodeTexCoord")
     last = rp.outputs["Color"]
@@ -207,11 +226,14 @@ def m_testa(nt, b):
 
 
 def m_flesh(nt, b):
-    ramp_noise(nt, 5, (1, 1, 1), [(0.3, "#F1EFE4"), (0.7, "#FFFFFA")], bump=0.06, bsdf=b)
+    ramp_noise(nt, 30, (0.45, 1.4, 1.4), [(0.25, "#EDE8DA"), (0.6, "#FFFFFC")], detail=10, bump=0.45, dist=0.012, bsdf=b)
     b.inputs["Roughness"].default_value = 0.3
     b.inputs["Subsurface Weight"].default_value = 0.35
     b.inputs["Subsurface Radius"].default_value = (0.12, 0.1, 0.07)
     b.inputs["Coat Weight"].default_value = 0.35
+    b.inputs["Coat Roughness"].default_value = 0.2
+    b.inputs["Emission Color"].default_value = (1, 0.985, 0.95, 1)
+    b.inputs["Emission Strength"].default_value = 0.15  # it is white in its own shade too
 
 
 def m_water(nt, b):
@@ -246,8 +268,9 @@ for layer, (ro, ri) in LAYERS.items():
 for side in (-1, 1):
     f = fibres(f"fibre{side}", side, 26000, M["fibre"], 7 + side)
     f.parent = obs["husk", side]
+    f.visible_transmission = False  # in the water they are only scribbles
 
-bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=96, radius=1)
+bpy.ops.mesh.primitive_uv_sphere_add(segments=320, ring_count=160, radius=1)
 water = bpy.context.object
 water.data.materials.append(M["water"])
 bpy.ops.object.shade_smooth()
@@ -305,11 +328,11 @@ def seg(t, a, b):
 # Where each piece sits when apart, along X. The water stays in the middle.
 APART = {("husk", -1): -2.55, ("shell", -1): -1.62, ("flesh", -1): -0.86, "water": 0.0,
          ("flesh", 1): 0.86, ("shell", 1): 1.62, ("husk", 1): 2.55}
-PUSH = 9.0  # how far the rest back off when one piece is being talked about
+PUSH = 15.0  # how far the rest back off when one piece is being talked about
 # (time, piece in focus, distance, azimuth from the front, height angle, screen shift)
 STOPS = [
     (0.00, None, 8.6, -14, 14, -0.17),
-    (0.14, None, 8.6, 4, 15, -0.17),
+    (0.14, None, 8.6, 14, 15, -0.17),
     (0.40, None, 15.4, 34, 17, 0.0),
     (0.48, None, 15.4, 37, 17, 0.0),
     (0.59, ("husk", -1), 7.3, 48, 16, -0.17),
@@ -337,7 +360,7 @@ def between(t):
     return STOPS[-1], STOPS[-1], 0
 
 
-def pose(t):
+def pose(t, turn=0.0):
     a, b, k = between(t)
     mix = lambda x, y: x + (y - x) * k
     split, apart = seg(t, 0.11, 0.28), seg(t, 0.22, 0.42)
@@ -355,7 +378,7 @@ def pose(t):
     water.hide_render = t < 0.12
     aim = mix(APART[a[1]] if a[1] else 0, APART[b[1]] if b[1] else 0)
     dist, az, el, shift = (mix(a[i], b[i]) for i in range(2, 6))
-    az, el = math.radians(az), math.radians(el)
+    az, el = math.radians(az - turn), math.radians(el)
     d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     cam.location = Vector((aim, 0, 0)) + d * dist
     cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
@@ -365,10 +388,11 @@ def pose(t):
 r = scene.render
 r.engine = "CYCLES"
 p = bpy.context.preferences.addons["cycles"].preferences
-p.compute_device_type = "METAL"
+KIND = "METAL" if sys.platform == "darwin" else "OPTIX"
+p.compute_device_type = KIND
 p.get_devices()
 for d in p.devices:
-    d.use = d.type == "METAL"
+    d.use = d.type == KIND
 scene.cycles.device = "GPU"
 scene.cycles.samples = SPP
 scene.cycles.use_denoising = True
@@ -382,9 +406,52 @@ r.image_settings.file_format = "PNG"
 r.image_settings.color_mode = "RGBA"
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
-for n in range(FIRST, LAST + 1, STEP):
-    t0 = time.time()
-    pose(n / max(1, TOTAL - 1))
-    r.filepath = f"{OUT}/{n:03d}.png"
-    bpy.ops.render.render(write_still=True)
-    print("FRAME", n, round(time.time() - t0, 1), "s", flush=True)
+if TURN:
+    # The object is two thirds of the way across the film: keep the square around it.
+    r.use_border = r.use_crop_to_border = True
+    r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = 516 / 1440, 1416 / 1440, 0, 1
+    if DEPTH:
+        m = bpy.data.materials.new("depth")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        cd, em, mo, away = (nt.nodes.new(f"ShaderNode{k}") for k in ("CameraData", "Emission", "OutputMaterial", "MapRange"))
+        nt.links.new(cd.outputs["View Z Depth"], away.inputs["Value"])
+        away.inputs["To Min"].default_value, away.inputs["To Max"].default_value = 1, 0
+        nt.links.new(away.outputs["Result"], em.inputs["Color"])
+        nt.links.new(em.outputs["Emission"], mo.inputs["Surface"])
+        scene.view_layers[0].material_override = m
+        scene.view_settings.view_transform, scene.view_settings.look = "Raw", "None"
+        scene.cycles.use_denoising = False
+        scene.cycles.device = "CPU"
+        r.dither_intensity = 0
+        r.image_settings.color_depth = "16"
+    alone = {"husk": ("husk", -1), "shell": ("shell", 1), "flesh": ("flesh", -1), "water": "water"}
+    for job in NAMES:
+        t0 = time.time()
+        name, _, part = job.partition(":")
+        first, last = map(int, part.split("-")) if part else (0, FRAMES - 1)
+        # From the side the pieces that backed off would come into the picture.
+        for piece, ob in obs.items():
+            for o in (ob, *ob.children):
+                o.hide_render = name in alone and piece != alone[name]
+        for i in range(first, last + 1):
+            pose(STILLS[name] / 95, (2 * i / (FRAMES - 1) - 1) * 30)
+            water.hide_render = alone.get(name, "water") != "water"
+            if DEPTH:
+                far = cam.location.length if name in ("whole", "cracked") else (cam.location - Vector((APART[alone[name]], 0, 0))).length
+                away.inputs["From Min"].default_value, away.inputs["From Max"].default_value = far - NEAR, far + NEAR
+                if i == first:
+                    lens = cam.data.lens / 36 * W / (SIZE / 2)
+                    height = math.degrees(math.asin((cam.location.z) / far))
+                    print("VIEW", name, f"up: {height:.2f}, k: {lens / far:.4f}, inv: {1 / far:.4f}", flush=True)
+            r.filepath = f"{OUT}/{name}/{i:02d}.png"
+            bpy.ops.render.render(write_still=True)
+        print("TURN", name, round(time.time() - t0, 1), "s", flush=True)
+else:
+    for n in range(FIRST, LAST + 1, STEP):
+        t0 = time.time()
+        pose(n / max(1, TOTAL - 1))
+        r.filepath = f"{OUT}/{n:03d}.png"
+        bpy.ops.render.render(write_still=True)
+        print("FRAME", n, round(time.time() - t0, 1), "s", flush=True)

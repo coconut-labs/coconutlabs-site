@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RingConstruction } from "@/components/brand/RingConstruction";
 import { Scene } from "@/components/brand/Scene";
+import { Turned } from "@/components/brand/Turned";
 
 const ROWS = [
   { href: "/projects/risk-hotpath", name: "Pre-trade risk gate", what: "Checks an order before it leaves, in the hot path." },
@@ -12,7 +13,7 @@ const ROWS = [
 
 export function BenchScene() {
   return (
-    <Scene ground="white" labelledBy="bench-title" ring={<RingConstruction />}>
+    <Scene ground="white" labelledBy="bench-title" ring={<Turned deep><RingConstruction /></Turned>}>
       <div className="scene-copy">
         <h2 className="scene-title" id="bench-title">
           The smaller pieces run right here.

@@ -270,6 +270,26 @@
   border-radius: 50%;
 }
 
+.porthole {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.porthole > * {
+  display: block;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.porthole:not([data-turns]) > canvas,
+.porthole[data-turns] > :not(canvas) {
+  opacity: 0;
+}
+
 @media not ((min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1)) {
   :root[data-seed="3"] .step-still:not([src*="whole"]) {
     background-clip: padding-box;
@@ -277,23 +297,5 @@
     height: 46svh;
     padding: 0;
     width: auto;
-  }
-}
-
-/* The machine can be turned by hand. */
-@media (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1) {
-  :root[data-seed="3"] .stage[data-live] {
-    cursor: grab;
-  }
-
-  :root[data-seed="3"] .stage[data-live] .step-copy {
-    cursor: auto;
-  }
-}
-
-@media not ((min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1)) {
-  :root[data-seed="3"] .stage-hold {
-    pointer-events: auto;
-    touch-action: pan-y;
   }
 }

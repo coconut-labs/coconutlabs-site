@@ -10,7 +10,7 @@ const STEPS = ["hero-title", "layers-title", "husk-title", "shell-title", "flesh
 test("the film follows the page down and back up", async ({ page }) => {
   await live(page);
   const frame = async () => Number(await stage(page).getAttribute("data-film"));
-  const rest = [0, 42, 58, 72, 84, 95];
+  const rest = [7, 42, 58, 72, 84, 95];
   for (const i of [1, 2, 3, 4, 5, 3, 1]) {
     await toStep(page, i);
     await expect.poll(frame, { timeout: 15_000 }).toBe(rest[i]!);

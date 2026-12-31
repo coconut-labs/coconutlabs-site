@@ -31,6 +31,61 @@
   overflow: visible;
 }
 
+/* ---- things that turn (lib/turn.ts) ------------------------------------- */
+
+.turntable,
+.turned,
+.turned-face,
+.turned-far,
+.turntable-canvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+/* The resting picture is the sharper one, so it is back when the thing is. */
+.turntable-canvas {
+  opacity: 0;
+}
+
+.turntable[data-turns]:not([data-turn="0.000"]) > .turntable-canvas {
+  opacity: 1;
+}
+
+.turntable[data-turns]:not([data-turn="0.000"]) > :not(.turntable-canvas) {
+  visibility: hidden;
+}
+
+.turned-face {
+  transform: scaleX(var(--squeeze, 1));
+}
+
+/* The far side of a drawing: its lines, without its words. */
+.turned-far {
+  opacity: calc(var(--far, 0) * 0.34);
+  transform: translateX(calc(var(--slide, 0) * -17%)) scaleX(var(--squeeze, 1));
+}
+
+.turned-far :is(text, .notes, .handles, .gauge-marker) {
+  display: none;
+}
+
+/* A finger that goes sideways turns it. Up and down still scrolls the page. */
+[data-turns] {
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+}
+
+:root[data-holding],
+:root[data-holding] * {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .scene-body {
   display: flex;
   flex-direction: column;

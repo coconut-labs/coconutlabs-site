@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { RingConstruction } from "@/components/brand/RingConstruction";
+import { SeedObject } from "@seed/object";
 
-/* The mark with only its construction lines: the page that was not drawn. */
+/* A seed's picture of something that is not there. */
 export function PaperTear404() {
   return (
     <div className="room ground ground-white">
@@ -21,8 +21,8 @@ export function PaperTear404() {
             </Link>
           </div>
         </div>
-        <div aria-hidden="true" className="room-ring ring-unbuilt">
-          <RingConstruction />
+        <div aria-hidden="true" className="room-ring">
+          <SeedObject eager of="lost" />
         </div>
       </div>
     </div>

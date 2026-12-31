@@ -169,6 +169,21 @@
   visibility: hidden;
 }
 
+/* The picture can be dragged (lib/turn.ts). Up and down still scrolls. */
+.stage[data-live] {
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1) {
+  .stage[data-live] {
+    cursor: grab;
+  }
+
+  .stage[data-live] .step-copy {
+    cursor: auto;
+  }
+}
+
 /* On a phone the film is a panel at the top of the window, and the words pass
    under it. */
 @media not ((min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1)) {
@@ -176,6 +191,8 @@
     background: var(--bg-0);
     height: 46svh;
     margin-bottom: -46svh;
+    /* Or a tap on the picture lands on a link that has gone under it. */
+    pointer-events: auto;
     transition: background-color 700ms var(--ease-control);
     z-index: 3;
   }

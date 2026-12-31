@@ -18,7 +18,7 @@ export function Step({
 }: {
   ground: string;
   id?: string;
-  /** Path of the picture shown when the stage is not running. */
+  /** The picture shown when the stage is not running: its path up to `-WIDTH.avif`. */
   still?: string;
   labelledBy: string;
   className?: string;
@@ -29,7 +29,17 @@ export function Step({
       {still ? (
         // Already sized and encoded, and an export has no image optimiser.
         // eslint-disable-next-line @next/next/no-img-element
-        <img alt="" className="step-still" decoding="async" height={900} loading={id ? "lazy" : "eager"} src={still} width={900} />
+        <img
+          alt=""
+          className="step-still"
+          decoding="async"
+          height={900}
+          loading={id ? "lazy" : "eager"}
+          sizes="(max-width: 899px) 94vw, 46vw"
+          src={`${still}-900.avif`}
+          srcSet={[900, 1600, 2400].map((w) => `${still}-${w}.avif ${w}w`).join(", ")}
+          width={900}
+        />
       ) : null}
       <div className="step-copy">{children}</div>
     </section>

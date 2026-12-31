@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { live, stage, stills, toStep } from "./helpers";
 
 /* Seed 3's home page: a live 3D model, so it needs WebGL, which every browser
-   here has in software. */
+   here has. */
 test.skip(process.env.SEED !== "3", "seed 3 only");
 test.slow();
 
@@ -88,6 +88,16 @@ test("a browser without WebGL gets the stills", async ({ page }) => {
   await page.goto("/");
   await page.waitForTimeout(2500);
   await stills(page, STEPS, 5);
+});
+
+test("so does one that would draw it without a graphics card", async ({ browserName, playwright, baseURL }) => {
+  test.skip(browserName !== "chromium", "only Chromium can be started without one");
+  const browser = await playwright.chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+  const page = await browser.newPage({ baseURL, storageState: { cookies: [{ name: "seed", value: "3", domain: new URL(baseURL!).hostname, path: "/", expires: -1, httpOnly: false, secure: false, sameSite: "Lax" }], origins: [] } });
+  await page.goto("/");
+  await page.waitForTimeout(2500);
+  await stills(page, STEPS, 5);
+  await browser.close();
 });
 
 test("and so does one that cannot load the model", async ({ page }) => {

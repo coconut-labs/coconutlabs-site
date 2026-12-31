@@ -16,7 +16,7 @@ import { Machine } from "./Machine";
    in, keep one colour from taking the track, share a small wheel, count. */
 
 const GROUNDS = ["ink", "red", "bench", "copper", "white"];
-const still = (n: string) => `/seeds/3/still/${n}.avif`;
+const still = (n: string) => `/seeds/3/still/${n}`;
 
 export function Home() {
   return (

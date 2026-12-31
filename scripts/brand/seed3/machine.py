@@ -95,7 +95,7 @@ def add(bm, paint, name="part", moving=None, smooth=True):
     return ob
 
 
-def tube(points, radius, paint, sides=8, closed=False, **kw):
+def tube(points, radius, paint, sides=16, closed=False, **kw):
     """A round wire along a list of page points."""
     pts = [Vector(p) for p in points]
     if not closed:
@@ -134,7 +134,27 @@ def tube(points, radius, paint, sides=8, closed=False, **kw):
     return add(bm, paint, **kw)
 
 
-def lathe(profile, centre, axis, paint, sides=48, **kw):
+def soft(profile, radius, steps=8):
+    """A profile with its corners rounded. The two ends stay where they are."""
+    pts = [Vector(p) for p in profile]
+    out = [pts[0]]
+    for a, p, b in zip(pts, pts[1:], pts[2:]):
+        r = min(radius, (a - p).length * 0.48, (b - p).length * 0.48)
+        s, e = p + (a - p).normalized() * r, p + (b - p).normalized() * r
+        out += [s * (1 - t) ** 2 + p * 2 * t * (1 - t) + e * t * t for t in [k / steps for k in range(steps + 1)]]
+    return [tuple(p) for p in out + [pts[-1]]]
+
+
+def ball(r, squash=1.0, steps=32):
+    return [(r * math.sin(math.pi * k / steps) if 0 < k < steps else 0.0, r * squash * math.cos(math.pi * k / steps)) for k in range(steps + 1)]
+
+
+def dome(r, h, steps=10):
+    """Half a ball that stands on a flat thing."""
+    return [(r * math.sin(math.pi / 2 * k / steps) if k else 0.0, h * math.cos(math.pi / 2 * k / steps)) for k in range(steps + 1)]
+
+
+def lathe(profile, centre, axis, paint, sides=96, **kw):
     """Turn a list of (radius, along) round an axis through centre."""
     axis = Vector(axis).normalized()
     u = axis.cross(UP if abs(axis.dot(UP)) < 0.9 else Vector((1, 0, 0))).normalized()
@@ -164,7 +184,7 @@ def lathe(profile, centre, axis, paint, sides=48, **kw):
     return add(bm, paint, **kw)
 
 
-def rounded(points, radius, steps=6):
+def rounded(points, radius, steps=16):
     """Round the corners of a closed 2D outline."""
     out = []
     n = len(points)
@@ -178,34 +198,60 @@ def rounded(points, radius, steps=6):
     return out
 
 
-def plate(outline, depth, centre, paint, bevel=0.03, plane="xy", **kw):
-    """A flat shape with thickness, in the xy plane (facing the reader) or xz."""
+def inward(outline):
+    """Which way is in, at each point of a closed outline."""
+    n = len(outline)
+    pts = [Vector(p) for p in outline]
+    area = sum(a.x * b.y - b.x * a.y for a, b in zip(pts, pts[1:] + pts[:1]))
+    out = []
+    for k in range(n):
+        t = (pts[(k + 1) % n] - pts[k - 1]).normalized()
+        out.append(Vector((-t.y, t.x)) * (1 if area > 0 else -1))
+    return out
+
+
+def plate(outline, depth, centre, paint, bevel=0.03, plane="xy", core=(), **kw):
+    """A flat shape with thickness, in the xy plane (facing the reader) or xz.
+    Shading is baked per corner, so the flat sides carry rings of their own:
+    smaller copies of the outline, or for one with bites in it, circles (core)."""
     c = Vector(centre)
 
     def put(p, d):
         return P(c + (Vector((p[0], p[1], d)) if plane == "xy" else Vector((p[0], d, p[1]))))
 
     bm = bmesh.new()
-    cen = sum((Vector(p) for p in outline), Vector((0, 0))) / len(outline)
-    layers = [(-depth / 2, bevel), (-depth / 2 + bevel, 0), (depth / 2 - bevel, 0), (depth / 2, bevel)]
-    rings = []
-    for d, inset in layers:
-        ring = []
-        for p in outline:
-            q = Vector(p)
-            ring.append(bm.verts.new(put(q + (cen - q).normalized() * inset, d)))
-        rings.append(ring)
-    n = len(outline)
+    pts = [Vector(p) for p in outline]
+    n = len(pts)
+    cen = sum(pts, Vector((0, 0))) / n
+    way = inward(pts)
+    turn = [math.pi / 2 * k / 6 for k in range(7)]
+    edge = [(-depth / 2 + bevel * (1 - math.sin(t)), bevel * (1 - math.cos(t))) for t in reversed(turn)]
+    layers = edge + [(-d, i) for d, i in reversed(edge)]
+    rings = [[bm.verts.new(put(q + w * inset, d)) for q, w in zip(pts, way)] for d, inset in layers]
     for a, b in zip(rings, rings[1:]):
         for k in range(n):
             bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
-    bm.faces.new(rings[0])
-    bm.faces.new(rings[-1])
-    ob = add(bm, paint, **kw)
-    for poly in ob.data.polygons:
-        if len(poly.vertices) > 4:
-            poly.use_smooth = False
-    return ob
+    for ring, d in ((rings[0], -depth / 2), (rings[-1], depth / 2)):
+        if core:
+            last = ring
+            for r in core:
+                m = 72
+                loop = [bm.verts.new(put(cen + Vector((math.cos(k / m * math.tau), math.sin(k / m * math.tau))) * r, d)) for k in range(m)]
+                edges = [bm.edges.get((v[k], v[(k + 1) % len(v)])) or bm.edges.new((v[k], v[(k + 1) % len(v)])) for v in (last, loop) for k in range(len(v))]
+                bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=edges)
+                last = loop
+            # the fill also covers the hole it was given, on the last one only
+            if not any(set(last) <= set(f.verts) for f in last[0].link_faces):
+                bm.faces.new(last)
+        else:
+            last = ring
+            for f in (0.05, 0.12, 0.22) if max((cen - q).length for q in pts) < 1.2 else (0.2, 0.5, 0.9, 1.3):
+                loop = [bm.verts.new(put(q + w * bevel + (cen - q).normalized() * min(f, (cen - q).length * 0.75), d)) for q, w in zip(pts, way)]
+                for k in range(n):
+                    bm.faces.new((last[k], last[(k + 1) % n], loop[(k + 1) % n], loop[k]))
+                last = loop
+            bm.faces.new(last)
+    return add(bm, paint, **kw)
 
 
 # ---- the track -------------------------------------------------------------
@@ -327,10 +373,11 @@ def frame(pts, i):
     return t, side
 
 
-def rails(pts, start=0, end=None, gauge=0.108):
-    """Two wires under the marble."""
+def rails(pts, start=0, end=None, gauge=0.108, follow=False):
+    """Two wires under the marble. With follow they stay on the same side of it
+    all the way, which on a turn over the edge is the outside: a stop."""
     pts = pts[start:end]
-    left, right, last = [], [], None
+    left, right, last, under = [], [], None, None
     for i, p in enumerate(pts):
         t, side = frame(pts, i)
         side = side or last or Vector((0, 0, 1))
@@ -338,26 +385,26 @@ def rails(pts, start=0, end=None, gauge=0.108):
             side = -side
         last = side
         down = side.cross(t).normalized()
-        if down.y > 0:
+        if down.dot(under) < 0 if follow and under else down.y > 0:
             down = -down
+        under = down
         low = p + down * 0.15
         left.append(low + side * gauge)
         right.append(low - side * gauge)
-    # every other point is plenty for a wire
-    tube(left[::2] + [left[-1]], WIRE, "rail")
-    tube(right[::2] + [right[-1]], WIRE, "rail")
+    tube(left, WIRE, "rail")
+    tube(right, WIRE, "rail")
     for i in range(8, len(pts) - 4, 16):  # sleepers
         t, side = frame(pts, i)
         side = side or Vector((0, 0, 1))
-        down = side.cross(t).normalized()
-        down = -down if down.y > 0 else down
-        q = pts[i] + down * 0.178
-        tube([q + side * 0.135, q - side * 0.135], 0.018, "rail", sides=6)
+        q = (Vector(left[i]) + Vector(right[i])) / 2
+        q += (q - pts[i]).normalized() * 0.028
+        tube([q + side * 0.135, q - side * 0.135], 0.018, "rail", sides=12)
 
 
 def build():
     # odd shapes come down a tray into the drum
-    tray = TRACK["in"]
+    # it stops at the drum's shell: inside, its side would lie in the drum's front
+    tray = [p for p in TRACK["in"] if (p - DRUM).xy.length > 0.72]
     bm = bmesh.new()
     prof = [(-0.3, 0.16), (-0.3, -0.13), (-0.26, -0.17), (0.26, -0.17), (0.3, -0.13), (0.3, 0.16), (0.26, 0.16), (0.25, -0.12), (-0.25, -0.12), (-0.26, 0.16)]
     rings = []
@@ -374,9 +421,9 @@ def build():
     add(bm, "tomato", smooth=False)
 
     # the drum: a shell with a dark mouth, and a turning front with holes
-    lathe([(0.0, -0.5), (0.7, -0.5), (0.76, -0.44), (0.76, 0.3), (0.7, 0.36), (0.64, 0.36), (0.62, 0.3), (0.0, 0.3)], DRUM, (0, 0, 1), "cream", sides=64)
+    lathe(soft([(0.0, -0.5), (0.76, -0.5), (0.76, 0.36), (0.63, 0.36), (0.62, 0.28), (0.0, 0.28)], 0.07), DRUM, (0, 0, 1), "cream", sides=160)
     bm = bmesh.new()
-    seg = 72
+    seg = 180
     holes = [(0.36, k * 60 + 30, 0.115) for k in range(6)] + [(0.0, 0, 0.1)]
     # a disc with holes, as a grid cut by distance: simple, and the bake smooths it
     disc_y = 0.4
@@ -384,7 +431,7 @@ def build():
     loops = [outer]
     for r, a, h in holes:
         c = Vector((r * math.cos(math.radians(a)), r * math.sin(math.radians(a))))
-        loops.append([c + Vector((h * math.cos(-k / 24 * math.tau), h * math.sin(-k / 24 * math.tau))) for k in range(24)])
+        loops.append([c + Vector((h * math.cos(-k / 72 * math.tau), h * math.sin(-k / 72 * math.tau))) for k in range(72)])
     for z in (disc_y - 0.05, disc_y + 0.05):
         edges = []
         for loop in loops:
@@ -402,26 +449,30 @@ def build():
         i += n
     add(bm, "tomato", moving="drum", smooth=False)
     # a spout under the drum
-    tube([DRUM + Vector((0.42, -0.42, 0)), DRUM + Vector((0.6, -0.55, 0)), DRUM + Vector((0.78, -0.58, 0))], 0.2, "cream", sides=20)
+    tube(fillet([DRUM + Vector((0.42, -0.42, 0)), DRUM + Vector((0.6, -0.55, 0)), DRUM + Vector((0.78, -0.58, 0))], 0.2, 0.02), 0.2, "cream", sides=56)
 
     a = TRACK["a"]
     rails(a, 2)
     rails(TRACK["b"], 6, -3)
     rails(TRACK["r"], 8, 44)
     rails(TRACK["c"], 5)
-    rails(TRACK["y"], 0, -3)
-    rails(TRACK["q"], 3, -3)
+    for lane, start in (("y", 0), ("q", 3)):
+        # off the end of one pair, round a stop, and onto the pair below
+        pts = TRACK[lane]
+        steep = next(i for i in range(5, len(pts)) if frame(pts, i)[0].y < -0.45)
+        rails(pts, start, steep)
+        rails(pts[steep + 1 : -3][::-1], follow=True)
     rails(TRACK["dy"], 5, 26)
     rails(TRACK["dq"], 5, 26)
     rails(TRACK["dy"], 24)
 
     # the gate: a post with a paddle that swings across the track
-    tube([GATE + Vector((0.02, -0.2, -0.32)), GATE + Vector((0.02, 0.52, -0.32))], 0.05, "tomato", sides=16)
-    lathe([(0.0, 0.1), (0.1, 0.08), (0.12, 0.0), (0.1, -0.08), (0.0, -0.1)], GATE + Vector((0.02, 0.56, -0.32)), (0, 1, 0), "tomato", sides=24)
+    tube([GATE + Vector((0.02, -0.2, -0.32)), GATE + Vector((0.02, 0.52, -0.32))], 0.05, "tomato", sides=32)
+    lathe(ball(0.12, 0.92), GATE + Vector((0.02, 0.56, -0.32)), (0, 1, 0), "tomato", sides=64)
     plate(rounded([(-0.03, -0.12), (0.52, -0.12), (0.52, 0.12), (-0.03, 0.12)], 0.09), 0.06, GATE + Vector((0.02, 0.12, -0.32)), "tomato", bevel=0.015, moving="gate")
 
     # the bin the refused ones go to
-    lathe([(0.0, -0.86), (0.36, -0.86), (0.4, -0.82), (0.5, 0.08), (0.53, 0.1), (0.5, 0.12), (0.46, 0.08), (0.36, -0.78), (0.0, -0.78)], BIN, (0, 1, 0), "yellow", sides=40)
+    lathe(soft([(0.0, -0.86), (0.39, -0.86), (0.5, 0.07), (0.54, 0.08), (0.54, 0.12), (0.47, 0.12), (0.36, -0.78), (0.0, -0.78)], 0.04), BIN, (0, 1, 0), "yellow", sides=128)
 
     # the two wheels: a rim with a notch for each marble, spokes, a hub
     for name, c, r, n, paint, zs in (("wheel1", WHEEL1, W1R, 8, "mint", [0.0]), ("wheel2", WHEEL2, W2R, 6, "pink", [0.3, -0.3])):
@@ -431,63 +482,68 @@ def build():
             # out to the rim between notches, and a round bite at each one
             half_notch = math.asin(min(0.95, (R + 0.02) / r))
             gap = math.tau / n - 2 * half_notch
-            for j in range(9):
-                t = math.pi * j / 8
-                out.append(
-                    Vector((math.cos(mid), math.sin(mid))) * r
-                    + Vector((-math.sin(mid), math.cos(mid))) * (-(R + 0.02) * math.cos(t))
-                    - Vector((math.cos(mid), math.sin(mid))) * ((R + 0.02) * math.sin(t))
-                )
-            for j in range(1, 6):
-                ang = mid + half_notch + gap * j / 6
-                out.append(Vector((math.cos(ang), math.sin(ang))) * (r + 0.07 * math.sin(math.pi * j / 6)))
+            bite = R + 0.02
+            e, f = Vector((math.cos(mid), math.sin(mid))), Vector((-math.sin(mid), math.cos(mid)))
+            notch = lambda t: e * (r - bite * math.sin(t)) - f * (bite * math.cos(t))
+            rim = lambda u: Vector((math.cos(mid + half_notch + gap * u), math.sin(mid + half_notch + gap * u))) * (r + 0.07 * math.sin(math.pi * u))
+            cut_t, cut_u = 0.05 / bite, 0.05 / (r * gap)
+
+            def corner(a, p, b):
+                return [a * (1 - t) ** 2 + p * 2 * t * (1 - t) + b * t * t for t in [q / 8 for q in range(1, 8)]]
+
+            out += [notch(cut_t + (math.pi - 2 * cut_t) * q / 28) for q in range(29)]
+            out += corner(notch(math.pi - cut_t), notch(math.pi), rim(cut_u))
+            out += [rim(cut_u + (1 - 2 * cut_u) * q / 12) for q in range(13)]
+            turn_by = math.tau / n
+            nxt = lambda v: Vector((v.x * math.cos(turn_by) - v.y * math.sin(turn_by), v.x * math.sin(turn_by) + v.y * math.cos(turn_by)))
+            out += corner(rim(1 - cut_u), rim(1), nxt(notch(cut_t)))
         for z in zs:
-            plate(out, 0.2, c + Vector((0, 0, z)), paint, bevel=0.025, moving=name)
+            plate(out, 0.2, c + Vector((0, 0, z)), paint, bevel=0.025, core=(r - R - 0.09, (r - R) * 0.55), moving=name)
         front = max(zs) + 0.1
-        lathe([(0.0, 0.1), (0.13, 0.1), (0.16, 0.07), (0.16, 0.0)], c + Vector((0, 0, front)), (0, 0, 1), "cream", sides=32, moving=name)
+        lathe(soft([(0.0, 0.1), (0.16, 0.1), (0.16, 0.0)], 0.05), c + Vector((0, 0, front)), (0, 0, 1), "cream", sides=72, moving=name)
         for k in range(n):
             ang = (k + 0.5) / n * math.tau
-            lathe([(0.0, 0.035), (0.04, 0.03), (0.05, 0.0)], c + Vector((math.cos(ang) * r * 0.62, math.sin(ang) * r * 0.62, front)), (0, 0, 1), "cream", sides=16, moving=name)
-        tube([c + Vector((0, 0, front)), c + Vector((0, 0, -1.55))], 0.06, "steel", sides=16)
+            lathe(dome(0.05, 0.035), c + Vector((math.cos(ang) * r * 0.62, math.sin(ang) * r * 0.62, front)), (0, 0, 1), "cream", sides=40, moving=name)
+        tube([c + Vector((0, 0, front)), c + Vector((0, 0, -1.55))], 0.06, "steel", sides=32)
         # a guard keeps the marble in its notch
         zz = 0 if name == "wheel1" else 0.0
         a0, a1 = (128, -58) if name == "wheel1" else (118, -66)
         for z in ([-0.1, 0.1] if name == "wheel1" else [0.0, -0.6]):
-            tube([Vector((p.x, p.y, z + zz)) for p in arc(c, r + R + 0.05, a0, a1, 40)], WIRE, "rail")
+            tube([Vector((p.x, p.y, z + zz)) for p in arc(c, r + R + 0.05, a0, a1, 110)], WIRE, "rail")
 
     # the column inside the spiral
-    tube([Vector((hx, y, hz)) for y in (-1.0, 2.0, 5.2)], 0.09, "cream", sides=24)
-    lathe([(0.0, 0.16), (0.1, 0.13), (0.15, 0.04), (0.15, -0.04), (0.1, -0.1)], (hx, 5.22, hz), (0, 1, 0), "tomato", sides=28)
+    tube([Vector((hx, y, hz)) for y in (-1.0, 2.0, 5.2)], 0.09, "cream", sides=48)
+    lathe(ball(0.155), (hx, 5.22, hz), (0, 1, 0), "tomato", sides=72)
     for k in range(8, 111, 14):
         p = helix[k]
-        tube([Vector((hx, p.y - 0.18, hz)), Vector((p.x, p.y - 0.18, p.z))], 0.02, "rail", sides=6)
+        tube([Vector((hx, p.y - 0.18, hz)), Vector((p.x, p.y - 0.18, p.z))], 0.02, "rail", sides=12)
 
     # two posts and what hangs from them
     for x in (-1.35, 1.65):
-        tube([Vector((x, y, -1.6)) for y in (-1.0, 4.0, 9.3)], 0.075, "cream", sides=20)
-        lathe([(0.0, 0.14), (0.09, 0.11), (0.13, 0.03), (0.13, -0.04), (0.08, -0.09)], (x, 9.34, -1.6), (0, 1, 0), "tomato", sides=28)
+        tube([Vector((x, y, -1.6)) for y in (-1.0, 4.0, 9.3)], 0.075, "cream", sides=44)
+        lathe(ball(0.135), (x, 9.34, -1.6), (0, 1, 0), "tomato", sides=72)
 
     def arm(p, post):
         p = Vector(p)
-        tube([Vector((post, p.y, -1.6)), Vector((p.x, p.y, -1.6)), p] if abs(p.x - post) > 0.05 else [Vector((post, p.y, -1.6)), p], 0.03, "steel", sides=10)
+        tube(fillet([Vector((post, p.y, -1.6)), Vector((p.x, p.y, -1.6)), p], 0.22) if abs(p.x - post) > 0.05 else [Vector((post, p.y, -1.6)), p], 0.03, "steel", sides=18)
 
     arm(DRUM + Vector((0, 0, -0.5)), -1.35)
     for seg, i, post in (("a", 30, 1.65), ("a", 58, 1.65), ("a", 100, 1.65), ("a", 150, -1.35), ("b", 18, 1.65), ("c", 14, 1.65), ("y", 12, -1.35), ("q", 40, -1.35), ("dy", 40, -1.35)):
         q = TRACK[seg][min(i, len(TRACK[seg]) - 1)] - Vector((0, 0.19, 0))
         arm(q, post)
-    tube([Vector((-1.35, 9.05, -1.6)), Vector((1.65, 9.05, -1.6))], 0.04, "steel", sides=12)
-    tube([BIN + Vector((0, -0.86, 0)), BIN + Vector((0, -6.1, 0))], 0.05, "cream", sides=16)
+    tube([Vector((-1.35, 9.05, -1.6)), Vector((1.65, 9.05, -1.6))], 0.04, "steel", sides=24)
+    tube([BIN + Vector((0, -0.86, 0)), BIN + Vector((0, -6.1, 0))], 0.05, "cream", sides=32)
 
     # the counting tubes, as wire cages so the marbles can be seen and counted
     for x in TUBES:
         for k in range(4):
             a = math.radians(45 + 90 * k)
             o = Vector((x + 0.185 * math.cos(a), 0, -0.3 + 0.185 * math.sin(a)))
-            tube([o + Vector((0, TUBE_LOW - 0.2, 0)), o + Vector((0, TUBE_TOP, 0))], 0.016, "rail", sides=6)
+            tube([o + Vector((0, TUBE_LOW - 0.2, 0)), o + Vector((0, TUBE_TOP, 0))], 0.016, "rail", sides=12)
         for y in (TUBE_TOP, TUBE_LOW + 0.62, TUBE_LOW - 0.18):
-            tube([Vector((x + 0.2 * math.cos(k / 24 * math.tau), y, -0.3 + 0.2 * math.sin(k / 24 * math.tau))) for k in range(24)], 0.02, "rail", sides=6, closed=True)
+            tube([Vector((x + 0.2 * math.cos(k / 64 * math.tau), y, -0.3 + 0.2 * math.sin(k / 64 * math.tau))) for k in range(64)], 0.02, "rail", sides=12, closed=True)
     # the base
-    plate(rounded([(-3.1, -2.3), (3.3, -2.3), (3.3, 1.5), (-3.1, 1.5)], 0.7, 10), 0.24, (0, -1.1, 0), "tomato", bevel=0.05, plane="xz")
+    plate(rounded([(-3.1, -2.3), (3.3, -2.3), (3.3, 1.5), (-3.1, 1.5)], 0.7, 30), 0.24, (0, -1.1, 0), "tomato", bevel=0.05, plane="xz")
 
 
 def join(objs, name, pivot=None):
@@ -536,7 +592,7 @@ VIEWS = {  # what to look at, how much of it (height), turned by, from above
 def marble(p, paint, r=R):
     me = bpy.data.meshes.new("m")
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=r)
+    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=64, radius=r)
     bm.to_mesh(me)
     bm.free()
     for q in me.polygons:
@@ -664,6 +720,7 @@ else:
                 "wheel2": {"at": rnd(WHEEL2), "n": 6, "from": W2_IN, "to": W2_OUT},
                 "tubes": {"x": TUBES, "z": -0.3, "low": TUBE_LOW + 0.02, "track": 1.0},
                 "bin": rnd(BIN),
+                "pivots": {k: rnd(v) for k, v in pivots.items()},
             },
             separators=(",", ":"),
         )

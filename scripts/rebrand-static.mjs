@@ -26,6 +26,9 @@ if (existsSync(join(OUT, "seeds"))) {
   }
 }
 
+// The rings turn on seed 1's pages only.
+if ((process.env.SEED ?? "1") !== "1") rmSync(join(OUT, "brand", "turn"), { recursive: true, force: true });
+
 const jiti = createJiti(import.meta.url);
 const config = await jiti.import("../next.config.ts", { default: true });
 

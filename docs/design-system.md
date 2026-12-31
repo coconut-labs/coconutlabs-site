@@ -106,6 +106,13 @@ Do not put a photo in it, spin it, or use it as a bullet.
   the next. CSS only. An ancestor with a transform breaks it.
 - One entry per scene, and it is what that thing does: the specimen gets its
   labels, the dial takes its reading, the drawing is drawn. Up to 1400 ms, once.
+- Everything with a shape answers a hand (`lib/turn.ts`): it leans to the
+  pointer or the scroll, turns up to 30 degrees when dragged, and springs back.
+  Things in one run of scenes share one turn, so the cut between two materials
+  still lines up. Only the object moves, never the words. On a touch screen a
+  sideways swipe turns it and an upward one still scrolls.
+- No picture is shown larger than it was rendered, at rest or in the hand, up to
+  a 4K screen (`tests/seeds/sharp.spec.ts`).
 - Controls answer in under 200 ms. The dial's change of reading takes 900 ms.
 - Reduced motion: everything is complete on load, and the reading changes at
   once. Without script everything is visible.

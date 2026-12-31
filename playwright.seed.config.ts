@@ -12,6 +12,7 @@ const seed = process.env.SEED ?? "1";
 const live = process.env.BASE_URL;
 const port = 4300 + Number(seed);
 const base = live ?? `http://127.0.0.1:${port}`;
+const gpu = ["--enable-gpu", "--ignore-gpu-blocklist", ...(process.platform === "darwin" ? ["--use-angle=metal"] : [])];
 const reduced = { contextOptions: { reducedMotion: "reduce" as const } };
 
 export default defineConfig({
@@ -35,9 +36,20 @@ export default defineConfig({
     // What only the coconutlabs.org build has: seed 1's home page, and headers
     // and redirects that the preview's router answers for.
     { name: "chromium", testDir: "./tests/e2e", testIgnore: seed === "1" ? [] : ["home.spec.ts", "brand.spec.ts"], use: { ...devices["Desktop Chrome"], ...reduced } },
-    { name: "stage", testDir: "./tests/seeds", use: { ...devices["Desktop Chrome"] } },
+    // On the graphics card, as a visitor's is: seed 3 will not run without one.
+    { name: "stage", testDir: "./tests/seeds", testIgnore: "sharp.spec.ts", use: { ...devices["Desktop Chrome"], channel: "chromium", launchOptions: { args: gpu } } },
     { name: "stage-firefox", testDir: "./tests/seeds", use: { ...devices["Desktop Firefox"] } },
     { name: "stage-webkit", testDir: "./tests/seeds", use: { ...devices["Desktop Safari"] } },
+    // Last and one at a time: the live machine gives up pixels when the card is
+    // busy, and with six other browsers on it, it is.
+    {
+      name: "sharp",
+      testDir: "./tests/seeds",
+      testMatch: "sharp.spec.ts",
+      workers: 1,
+      dependencies: ["chromium", "stage", "stage-firefox", "stage-webkit"],
+      use: { ...devices["Desktop Chrome"], channel: "chromium", launchOptions: { args: gpu } },
+    },
   ],
   webServer: live
     ? undefined
