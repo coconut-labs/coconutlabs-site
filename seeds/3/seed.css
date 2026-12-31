@@ -272,8 +272,9 @@
 
 @media not ((min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1)) {
   :root[data-seed="3"] .step-still:not([src*="whole"]) {
-    height: 42svh;
-    margin-block: 2svh;
+    background-clip: padding-box;
+    border: 2svh solid transparent;
+    height: 46svh;
     padding: 0;
     width: auto;
   }
