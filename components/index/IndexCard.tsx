@@ -17,9 +17,9 @@ export function IndexCard({ entry }: IndexCardProps) {
 
   const content = (
     <Card className="grid gap-5 md:grid-cols-[13rem_minmax(0,1fr)_auto]">
-      <p className="font-mono text-xs uppercase text-ink-2">{meta}</p>
+      <p className="font-mono text-xs text-ink-2">{meta}</p>
       <div>
-        <h2 className="text-4xl leading-tight">{title}</h2>
+        <h2 className="text-[clamp(1.6rem,2.6vw,2.5rem)] leading-[1.1] tracking-[-0.028em]">{title}</h2>
         <p className="mt-3 max-w-3xl text-ink-1">{description}</p>
       </div>
       

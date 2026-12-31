@@ -166,7 +166,7 @@ export default function Demo() {
           );
         })}
       </div>
-      <p className="mt-2 font-mono text-[0.68rem] text-ink-2">
+      <p className="mt-2 font-mono text-[12px] text-ink-2">
         <span className="text-accent">needed by the query</span> ·{" "}
         <span className="text-danger">read but not needed</span> · <span className="text-ink-2">skipped</span>
       </p>
@@ -199,7 +199,7 @@ export default function Demo() {
             style={{ width: `${Math.min(100, (report.bytesRead / bytesReadRow()) * 100)}%` }}
           />
         </div>
-        <p className="mt-2 font-mono text-[0.7rem] text-ink-2">
+        <p className="mt-2 font-mono text-[12px] text-ink-2">
           projection needs {fmtBytes(report.budget)} · this read is {report.overRead.toFixed(1)}x that
         </p>
       </div>
@@ -212,7 +212,7 @@ export default function Demo() {
             <span aria-hidden="true">✓</span> right rows
           </span>
         </div>
-        <p className="mt-2 font-mono text-[0.68rem] leading-5 text-ink-2">
+        <p className="mt-2 font-mono text-[12px] leading-5 text-ink-2">
           the answer is identical whichever layout you pick, so this check passes even the full scan.
         </p>
       </div>

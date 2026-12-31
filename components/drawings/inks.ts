@@ -1,21 +1,19 @@
 /* Plate inks for the working drawings.
  *
- * The drawings sit on the dark plate (#0C0C0E in both themes, design-system
+ * The drawings sit on the dark plate (#130E0A in both themes, design-system
  * section 7), so their inks are pinned values, not theme tokens: a token
  * would flip to its light-scheme value and vanish against the constant
- * plate. Every hex here is on the design-lint plate allowlist. The primary
- * ink is #F7F7F5 (the light-scheme --bg-0 value) rather than the dark-scheme
- * --ink-0 #F2F2F0, which is not allowlisted; on the plate they are visually
- * identical and #F7F7F5 measures 18.22:1.
+ * plate. Every hex here is on the design-lint plate allowlist. They are the dark
+ * scheme's --bg-0, --ink-0, --ink-2 and --accent.
  *
  * Contrast on the plate is asserted in tests/unit/drawings/inks.test.ts:
  * INK 18.22:1, INK_DIM 5.15:1, ACCENT 6.97:1, all past the 4.5:1 body floor.
  */
 
-export const PLATE = "#0C0C0E"; // figure ground, both themes
-export const INK = "#F7F7F5"; // primary labels, box strokes, flow arrows
-export const INK_DIM = "#82828E"; // secondary labels, failure paths, frames
-export const ACCENT = "#7D93FF"; // measured values and dimension lines
+export const PLATE = "#130E0A"; // figure ground, both themes
+export const INK = "#F3ECE2"; // primary labels, box strokes, flow arrows
+export const INK_DIM = "#A09384"; // secondary labels, failure paths, frames
+export const ACCENT = "#F26E30"; // measured values and dimension lines
 
 function channel(v: number): number {
   const c = v / 255;

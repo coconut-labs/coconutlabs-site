@@ -29,11 +29,11 @@ const STATS = [
 const SCALE_MAX = 100; // ms, x-axis ceiling
 const BARS = [
   { label: "p50 · solo", ms: 34.4, cls: "bg-ink-2" },
-  { label: "p50 · kvwarden", ms: 37.3, cls: "bg-accent" },
-  { label: "p50 · FIFO", ms: 58.3, cls: "bg-danger/60" },
+  { label: "p50 · kvwarden", ms: 37.3, cls: "bg-accent-fill" },
+  { label: "p50 · FIFO", ms: 58.3, cls: "bg-ink-2" },
   { label: "p99 · solo", ms: 52.4, cls: "bg-ink-2" },
-  { label: "p99 · kvwarden", ms: 61.5, cls: "bg-accent" },
-  { label: "p99 · FIFO", ms: 81.5, cls: "bg-danger/60" },
+  { label: "p99 · kvwarden", ms: 61.5, cls: "bg-accent-fill" },
+  { label: "p99 · FIFO", ms: 81.5, cls: "bg-ink-2" },
 ] as const;
 
 export default function BenchmarksPage() {
@@ -42,10 +42,9 @@ export default function BenchmarksPage() {
       <div className="content-inner">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-xs uppercase text-ink-2">the proof page</p>
-            <h1 className="mt-5 text-[clamp(30px,4vw,46px)] leading-[1.05] tracking-[-0.03em]">Benchmarks</h1>
+            <h1 className="page-title">Benchmarks</h1>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-2">
+          <p className="font-mono text-[12px] text-ink-2">
             <span aria-hidden="true" className="text-success">●</span> published from committed artifacts · kvwarden v0.1.6
           </p>
         </div>
@@ -60,27 +59,27 @@ export default function BenchmarksPage() {
         <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((s) => (
             <div className="bg-bg-1 p-5" key={s.label}>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-2">{s.label}</p>
-              <p className="mt-3 text-[clamp(1.7rem,2.4vw,2.1rem)] font-semibold tracking-[-0.03em] text-ink-0">
+              <p className="font-mono text-[12px] text-ink-2">{s.label}</p>
+              <p className="mt-3 reading text-[clamp(3rem,4.6vw,4.5rem)] text-ink-0">
                 {s.value}
-                {s.unit ? <span className="ml-1 text-sm font-normal text-ink-2">{s.unit}</span> : null}
+                {s.unit ? <span className="ml-2 text-base tracking-normal text-ink-2">{s.unit}</span> : null}
               </p>
-              <p className={`mt-2 font-mono text-[11px] ${s.tone === "good" ? "text-success" : "text-ink-2"}`}>{s.note}</p>
+              <p className={`mt-2 font-mono text-[12px] ${s.tone === "good" ? "text-accent" : "text-ink-2"}`}>{s.note}</p>
             </div>
           ))}
         </div>
-        <p className="mt-3 font-mono text-[11px] text-ink-2">{REGIME}</p>
+        <p className="mt-3 font-mono text-[12px] text-ink-2">{REGIME}</p>
 
         {/* percentile bars */}
         <div className="mt-12 rounded-sm border border-rule bg-bg-1 p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-[22px] font-semibold tracking-[-0.03em]">Quiet-tenant TTFT under flood</h2>
-            <p className="font-mono text-[11px] text-ink-2">p50 and p99 per arm · 300 s runs</p>
+            <h2 className="text-[22px] font-medium tracking-[-0.02em]">Quiet-tenant TTFT under flood</h2>
+            <p className="font-mono text-[12px] text-ink-2">p50 and p99 per arm · 300 s runs</p>
           </div>
           <div className="mt-6 space-y-4">
             {BARS.map((b) => (
               <div className="grid grid-cols-[9rem_1fr_4.5rem] items-center gap-3" key={b.label}>
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-2">{b.label}</span>
+                <span className="font-mono text-[12px] text-ink-2">{b.label}</span>
                 <div className="h-4 rounded-sm bg-bg-2">
                   <div
                     className={`h-4 rounded-sm ${b.cls}`}
@@ -91,7 +90,7 @@ export default function BenchmarksPage() {
               </div>
             ))}
           </div>
-          <p className="mt-4 border-t border-[var(--hair)] pt-3 font-mono text-[11px] leading-5 text-ink-2">
+          <p className="mt-4 border-t border-[var(--hair)] pt-3 font-mono text-[12px] leading-5 text-ink-2">
             Every bar leaves out the first 10 s of its run. n=310 solo, n=311 KVWarden and FIFO. One run
             per arm, each on its own rented machine. The solo run had one warm-up request first, and
             one of its requests failed.
@@ -100,7 +99,7 @@ export default function BenchmarksPage() {
 
         {/* second engine: its own regime, never merged into the bars above */}
         <div className="mt-10 rounded-sm border border-rule bg-bg-1 p-6">
-          <h2 className="text-[22px] font-semibold tracking-[-0.03em]">The same load on SGLang</h2>
+          <h2 className="text-[22px] font-medium tracking-[-0.02em]">The same load on SGLang</h2>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-ink-1">
             Through KVWarden, the quiet tenant&rsquo;s p99 time to first token was 287 ms with no limit
             and 69 ms with a limit of 10 requests a second per tenant, burst 10. That is about 4.1
@@ -112,7 +111,7 @@ export default function BenchmarksPage() {
             queue. The
             settings differ from the vLLM runs, so do not compare the two engines.
           </p>
-          <p className="mt-4 border-t border-[var(--hair)] pt-3 font-mono text-[11px] leading-5 text-ink-2">
+          <p className="mt-4 border-t border-[var(--hair)] pt-3 font-mono text-[12px] leading-5 text-ink-2">
             1× A100-SXM4 80GB · Llama-3.1-8B · SGLang 0.5.9 · 300 s · flooder 32 RPS / quiet 1 RPS ·
             n=311 per arm, first 10 s left out · one run per arm · 21 April 2026
           </p>
@@ -120,7 +119,7 @@ export default function BenchmarksPage() {
 
         {/* correction: stays on the page, the old number was public for months */}
         <div className="mt-10 rounded-sm border border-danger/40 bg-bg-1 p-6">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-danger">correction, December 2026</h2>
+          <h2 className="font-mono text-[12px] text-danger">correction, December 2026</h2>
           <div className="mt-4 max-w-3xl space-y-3 text-sm leading-6 text-ink-1">
             <p>
               This page used to say KVWarden cut the FIFO tail 26 times, from 1,585 ms to 61.5 ms. That
@@ -141,7 +140,7 @@ export default function BenchmarksPage() {
         {/* honesty panel */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-sm border border-danger/40 bg-bg-1 p-6">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-danger">what the vLLM runs do not show</h2>
+            <h2 className="font-mono text-[12px] text-danger">what the vLLM runs do not show</h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-ink-1">
               <li>Starvation. After the first 10 s, FIFO is slower for the quiet tenant but does not starve it: the longest wait for a first token was 87.9 ms. Our runbook set 2× of solo as the line below which there is no starvation to fix, and this run is at 1.56×. A separate run on 1× H100 with seven quiet tenants (Llama-3.1-8B, vLLM 0.19.1, 300 s, first 10 s left out) did not starve them either: its report gives a worst p99 of 59.0 ms on FIFO and 48.1 ms without a flooder.</li>
               <li>How much of the gap is the machine. This is one run per arm on separate machines, and two solo runs on two machines already gave a p99 of 52.4 and 57.8 ms. The second is shown only for that spread.</li>
@@ -152,7 +151,7 @@ export default function BenchmarksPage() {
             </ul>
           </div>
           <div className="rounded-sm border border-rule bg-bg-1 p-6">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">raw artifacts</h2>
+            <h2 className="font-mono text-[12px] text-ink-2">raw artifacts</h2>
             <ul className="mt-4 space-y-3 break-words font-mono text-[13px] leading-6 [overflow-wrap:anywhere]">
               <li>
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/tree/main/results/gate2_preprint_v3">
@@ -194,7 +193,7 @@ export default function BenchmarksPage() {
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/blob/main/results/CORRECTIONS.md">
                   results/CORRECTIONS.md
                 </a>
-                <span className="ml-2 text-ink-2">caveats C1 to C7. C7 and the repo README still show the old comparison</span>
+                <span className="ml-2 text-ink-2">caveats C1 to C8. C8 is this correction</span>
               </li>
               <li>
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/blob/main/docs/launch/gate2_fairness_runbook.md">

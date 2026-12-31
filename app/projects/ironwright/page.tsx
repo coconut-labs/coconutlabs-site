@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { RingRender } from "@/components/brand/RingRender";
 import Disclosure from "@/components/demos/Disclosure";
 import Steps from "@/components/demos/Steps";
+import { ProjectHero } from "@/components/projects/ProjectHero";
+import { STATE } from "@/lib/estate";
 import { buildMetadata } from "@/lib/seo";
 import Demo from "./Demo";
 import Commands from "./demo/Commands";
@@ -39,28 +42,32 @@ const FILMS = [
 
 export default function IronwrightPage() {
   return (
+    <>
+      <ProjectHero
+        ground="red"
+        loud
+        name="Ironwright"
+        ring={<RingRender eager material="iron" />}
+        specs={[
+          { label: "state", value: STATE.ironwright },
+          { label: "try it on", value: "five made-up companies" },
+          { label: "costs", value: "$0, on your own machine, no API key" },
+        ]}
+        tagline="A company that runs on old iron: mainframe fixed-width files, aging databases, CSV drops. Ironwright takes it to the point where an AI agent can make a real business decision on top of that data, safely."
+      >
+        <Link className="btn btn-solid focus-ring" href="/projects/ironwright/demo">
+          Click through a recorded run
+        </Link>
+        <a className="btn btn-line focus-ring" href="https://github.com/ShreyPatel4/ironwright">
+          Read the source
+        </a>
+      </ProjectHero>
     <section className="content-band">
       <div className="content-inner max-w-4xl">
-        <p className="font-mono text-xs uppercase text-ink-2">gallery unit · legacy modernization</p>
-        <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">Ironwright</h1>
-
+        <h2 className="scene-title max-w-[20ch]">One engine, five businesses.</h2>
         <p className="mt-6 max-w-2xl text-xl leading-9 text-ink-1">
-          A company that runs on old iron: mainframe fixed-width files, aging databases, CSV
-          drops. Ironwright takes it, end to end, to the point where an AI agent can make a real
-          business decision on top of that data, safely. Not one demo: one engine and five mock
-          businesses, each with its own legacy mess, its own ontology, and its own agent.
-        </p>
-
-        <p className="mt-8">
-          <Link
-            className="focus-ring inline-block rounded-sm bg-ink-0 px-5 py-3 text-sm font-semibold text-bg-0 transition hover:bg-accent"
-            href="/projects/ironwright/demo"
-          >
-            Click through a recorded run
-          </Link>
-          <span className="mt-3 block text-sm leading-6 text-ink-1">
-            Five made-up companies, in your browser. No install, no account.
-          </span>
+          Each made-up company has its own legacy mess, its own ontology, and its own agent. The
+          recorded run needs no install and no account.
         </p>
 
         <p className="mt-8 max-w-2xl text-base leading-7 text-ink-1">
@@ -251,5 +258,6 @@ export default function IronwrightPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

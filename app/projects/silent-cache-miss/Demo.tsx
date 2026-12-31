@@ -108,10 +108,10 @@ export default function Demo() {
         </div>
       ) : null}
       {/* per-request trace */}
-      <div className="overflow-x-auto">
+      <div aria-label="Scrolls sideways on a small screen" className="focus-ring overflow-x-auto" role="group" tabIndex={0}>
         <table className="w-full min-w-[30rem] border-collapse font-mono text-xs">
           <thead>
-            <tr className="border-b border-rule text-left uppercase text-ink-2">
+            <tr className="border-b border-rule text-left text-ink-2">
               <th className="py-2 font-normal">req</th>
               <th className="py-2 font-normal">cache key</th>
               <th className="py-2 font-normal">result</th>

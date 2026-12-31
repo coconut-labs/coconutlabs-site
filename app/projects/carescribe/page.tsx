@@ -15,8 +15,8 @@ export default function CareScribePage() {
   return (
     <section className="content-band">
       <div className="content-inner max-w-4xl">
-        <p className="font-mono text-xs uppercase text-ink-2">gallery unit · applied ai</p>
-        <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">CareScribe</h1>
+        <p className="font-mono text-xs text-ink-2">gallery unit · applied ai</p>
+        <h1 className="mt-5 page-title">CareScribe</h1>
 
         <p className="mt-6 max-w-2xl text-xl leading-9 text-ink-1">
           A clinician talks for four minutes. The chart needs five headings, and every one of them
@@ -54,7 +54,7 @@ export default function CareScribePage() {
               The prompt is short and most of it is prohibition. It fixes the five headings, then
               spends its remaining words telling the model what not to do:
             </p>
-            <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-sm border border-rule bg-bg-0 p-4 font-mono text-[12.5px] leading-6 text-ink-0">
+            <pre className="focus-ring mt-4 overflow-x-auto whitespace-pre-wrap rounded-sm border border-rule bg-bg-0 p-4 font-mono text-[12.5px] leading-6 text-ink-0" tabIndex={0}>
 {`Write only what the transcript supports. If the transcript does not
 cover a heading, write 'not documented' under it. Never invent a vital
 sign, a dose, a lab value, or a diagnosis.`}

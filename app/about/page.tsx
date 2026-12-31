@@ -23,14 +23,13 @@ export default async function AboutPage() {
   return (
     <section className="content-band">
       <div className="content-inner">
-        <p className="font-mono text-xs uppercase text-ink-2">who i am and how i work</p>
-        <h1 className="mt-5 text-[clamp(30px,4vw,46px)] leading-[1.05] tracking-[-0.03em]">A small lab for shared inference.</h1>
+        <h1 className="page-title">A small lab that shows its work.</h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-ink-1">
-          The manifesto and the working principles of a two-person inference research lab.
+          The manifesto and the working principles.
         </p>
         <p className="mt-6">
           <Link
-            className="focus-ring inline-flex items-center gap-2 rounded-sm font-mono text-xs uppercase text-accent"
+            className="link focus-ring"
             href="/evidence/benchmarks"
           >
             See the proof page
@@ -49,7 +48,7 @@ export default async function AboutPage() {
         </div>
         */}
 
-        <h2 className="mt-20 text-[clamp(3rem,7vw,6rem)] leading-none">How I work</h2>
+        <h2 className="mt-20 scene-title">How I work</h2>
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           {principles.map((principle) => (
             <PrincipleCard body={principle.body} key={principle.title} title={principle.title} />
@@ -60,7 +59,7 @@ export default async function AboutPage() {
             library.coconutlabs.org host and described two wings of a shelf
             that has four. /library 301s to this anchor. */}
         <section className="mt-20 rounded-sm border border-rule bg-bg-1 p-6" id="the-library">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">the practice behind the lab</p>
+          <p className="font-mono text-[12px] text-ink-2">the practice behind the lab</p>
           <h2 className="mt-3 text-xl text-ink-0">The Library</h2>
           <p className="mt-3 max-w-[68ch] leading-7 text-ink-1">
             The Library is the private study shelf the public work is built on, and it holds four

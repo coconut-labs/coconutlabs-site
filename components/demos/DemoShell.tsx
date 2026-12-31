@@ -51,11 +51,11 @@ export default function DemoShell({
   return (
     <section data-testid="demo-shell" className="rounded-lg border border-rule bg-bg-1/60">
       <div className="border-b border-rule p-5 md:p-7">
-        <p className="font-mono text-xs uppercase text-ink-2">scenario sandbox</p>
+        <p className="font-mono text-xs text-ink-2">scenario sandbox</p>
         <p className="mt-2 max-w-2xl text-base leading-7 text-ink-1">{scenario}</p>
       </div>
       <div className="p-5 md:p-7">
-        <p className="font-mono text-xs uppercase text-ink-2">{controlsLabel}</p>
+        <p className="font-mono text-xs text-ink-2">{controlsLabel}</p>
         <div className="mt-3">{controls}</div>
 
         {/* outcome banner: always mounted so the live region announces changes */}
@@ -64,7 +64,7 @@ export default function DemoShell({
           aria-live="polite"
           className={`mt-6 rounded-sm border p-4 md:p-5 ${TONE_BOX[outcome.tone]}`}
         >
-          <p className={`font-mono text-xs uppercase tracking-wide ${TONE_TEXT[outcome.tone]}`}>
+          <p className={`font-mono text-xs ${TONE_TEXT[outcome.tone]}`}>
             <span aria-hidden="true">{GLYPH[outcome.tone]}</span> {outcome.label}
           </p>
           <p className="mt-2 max-w-2xl text-base leading-7 text-ink-0">{outcome.headline}</p>
@@ -74,7 +74,7 @@ export default function DemoShell({
         </div>
 
         {children ? <div className="mt-6">{children}</div> : null}
-        {footnote ? <p className="mt-5 font-mono text-[0.7rem] leading-5 text-ink-2">{footnote}</p> : null}
+        {footnote ? <p className="mt-5 font-mono text-[12px] leading-5 text-ink-2">{footnote}</p> : null}
       </div>
     </section>
   );

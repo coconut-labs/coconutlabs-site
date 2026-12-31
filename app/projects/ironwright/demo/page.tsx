@@ -26,13 +26,13 @@ export default function IronwrightDemoPage() {
   return (
     <section className="content-band">
       <div className="content-inner max-w-5xl">
-        <p className="font-mono text-xs uppercase text-ink-2">
+        <p className="font-mono text-xs text-ink-2">
           <Link className={LINK} href="/projects/ironwright">
             Ironwright
           </Link>{" "}
           · recorded run
         </p>
-        <h1 className="mt-5 text-[clamp(30px,4vw,46px)] leading-[1.05]">
+        <h1 className="mt-5 page-title">
           See what the agent may do, and what it may not
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-1">
@@ -50,7 +50,7 @@ export default function IronwrightDemoPage() {
         </div>
 
         <div className="mt-12 rounded-sm border border-danger/40 bg-bg-1 p-6">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-danger">what this does not show</h2>
+          <h2 className="font-mono text-[12px] text-danger">what this does not show</h2>
           <ul className="mt-4 max-w-3xl space-y-3 text-sm leading-6 text-ink-1">
             <li>
               Your data. The companies are generated, and we planted the problems. The answer key comes

@@ -213,7 +213,7 @@ export default function Demo() {
             {active ? (active.silent ? "no error · wrong number" : "out of range") : "baseline"}
           </span>
         </div>
-        <p className="mt-3 font-mono text-[0.72rem] leading-5 text-ink-2">{effect}</p>
+        <p className="mt-3 font-mono text-[12px] leading-5 text-ink-2">{effect}</p>
       </div>
     </DemoShell>
   );

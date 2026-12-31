@@ -41,7 +41,7 @@ function renderBody(body: string) {
   return blocks.map((block, i) => {
     if (block.startsWith("### ")) {
       return (
-        <h3 className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2" key={i}>
+        <h3 className="mt-6 font-mono text-[12px] text-ink-2" key={i}>
           {block.slice(4)}
         </h3>
       );
@@ -59,7 +59,7 @@ function renderBody(body: string) {
     }
     if (block.startsWith("*") && block.endsWith("*")) {
       return (
-        <p className="mt-6 border-t border-[var(--hair)] pt-3 font-mono text-[10.5px] text-ink-2" key={i}>
+        <p className="mt-6 border-t border-[var(--hair)] pt-3 font-mono text-[12px] text-ink-2" key={i}>
           {block.replaceAll("*", "")}
         </p>
       );
@@ -77,8 +77,8 @@ export default async function CadencePage() {
   return (
     <section className="content-band">
       <div className="content-inner">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-2">steady cadence</p>
-        <h1 className="mt-3 text-[clamp(30px,4vw,46px)] leading-[1.05] tracking-[-0.03em]">The nightly record</h1>
+        <p className="font-mono text-[12px] text-ink-2">steady cadence</p>
+        <h1 className="mt-3 page-title">The nightly record</h1>
         <p className="mt-6 max-w-[68ch] text-base leading-7 text-ink-1">
           Every night an engine reads the lab&rsquo;s public record and writes down what moved:
           commits, releases, new content. No hands involved, no model involved, no quiet-day
@@ -95,7 +95,7 @@ export default async function CadencePage() {
               <article className="rounded-sm border border-rule bg-bg-1 p-6" key={d.day}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="text-[19px] font-semibold tracking-[-0.01em]">{d.title}</h2>
-                  <p className="font-mono text-[11px] text-ink-2">{d.day}</p>
+                  <p className="font-mono text-[12px] text-ink-2">{d.day}</p>
                 </div>
                 {renderBody(d.body)}
               </article>

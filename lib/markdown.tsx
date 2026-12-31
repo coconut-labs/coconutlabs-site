@@ -197,7 +197,13 @@ export function Markdown({ content }: { content: string }): React.ReactElement {
 
         if (block.type === "table") {
           return (
-            <div className="post-table-wrap" key={index}>
+            <div
+              aria-label="Table, scrolls sideways on a small screen"
+              className="post-table-wrap focus-ring"
+              key={index}
+              role="group"
+              tabIndex={0}
+            >
               <table>
                 <thead>
                   <tr>

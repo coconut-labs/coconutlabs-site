@@ -72,7 +72,7 @@ function OrderTape({ tape }: { tape: TapeEntry[] }) {
 
   return (
     <div className="rounded-sm border border-rule bg-bg-2/60" data-testid="order-tape">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-hair px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-hair px-4 py-2 font-mono text-[12px] text-ink-2">
         <span>wire · session tape</span>
         <span aria-live="off">
           {pos}/{tape.length} orders · <span className="text-success">{accepted} accepted</span> ·{" "}
@@ -238,10 +238,10 @@ export default function Demo() {
       {result ? (
         <div className="space-y-6">
           <OrderTape tape={result.tape} />
-          <div className="overflow-x-auto">
+          <div aria-label="Scrolls sideways on a small screen" className="focus-ring overflow-x-auto" role="group" tabIndex={0}>
           <table className="w-full min-w-[26rem] border-collapse font-mono text-sm">
             <thead>
-              <tr className="border-b border-rule text-left text-xs uppercase text-ink-2">
+              <tr className="border-b border-rule text-left text-xs text-ink-2">
                 <th className="py-2 font-normal">outcome</th>
                 <th className="py-2 font-normal">orders</th>
                 <th className="py-2 font-normal">share</th>
@@ -262,7 +262,7 @@ export default function Demo() {
               ))}
             </tbody>
           </table>
-          <p className="mt-4 font-mono text-[10.5px] text-ink-2">
+          <p className="mt-4 font-mono text-[12px] text-ink-2">
             {STREAM_LEN} evaluations took {result.elapsedMs < 1 ? "under a millisecond" : `${result.elapsedMs.toFixed(1)} ms`} through
             the wasm boundary, measured just now. The tape replays those decisions at reading
             speed; the gate itself was already done.

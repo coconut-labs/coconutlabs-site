@@ -21,7 +21,7 @@ export default function VerdictCard({
           {flagged ? "flagged" : "passed"}
         </span>
       </div>
-      <p className="mt-3 font-mono text-[0.72rem] leading-5 text-ink-2">{detail}</p>
+      <p className="mt-3 font-mono text-[12px] leading-5 text-ink-2">{detail}</p>
     </div>
   );
 }

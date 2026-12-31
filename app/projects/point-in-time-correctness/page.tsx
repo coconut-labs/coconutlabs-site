@@ -22,8 +22,8 @@ export default function PointInTimePage() {
   return (
     <section className="content-band">
       <div className="content-inner max-w-4xl">
-        <p className="font-mono text-xs uppercase text-ink-2">gallery unit · data core</p>
-        <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">
+        <p className="font-mono text-xs text-ink-2">gallery unit · data core</p>
+        <h1 className="mt-5 page-title">
           Point-in-time correctness guardrail
         </h1>
 
@@ -64,7 +64,7 @@ export default function PointInTimePage() {
 
           <Disclosure summary="Watch the walkthrough (45 s, silent)">
             <video className="w-full rounded-sm" controls preload="none" src="/walkthroughs/point-in-time-walkthrough.webm" />
-            <p className="mt-2 font-mono text-[10.5px] text-ink-2">The leaky join scored against the as-of join · recorded from this page, unedited.</p>
+            <p className="mt-2 font-mono text-[12px] text-ink-2">The leaky join scored against the as-of join · recorded from this page, unedited.</p>
           </Disclosure>
 
           <Disclosure summary="The measured result: AUC 0.999 vs 0.771" defaultOpenDesktop>
@@ -77,10 +77,10 @@ export default function PointInTimePage() {
                 <h3 className="text-2xl text-ink-0">Same data, joined two ways</h3>
                 <p className="font-mono text-xs text-ink-2">1200/1200 rows leaked · guardrail ~0.1 ms</p>
               </div>
-              <div className="mt-6 overflow-x-auto">
+              <div aria-label="Scrolls sideways on a small screen" className="focus-ring mt-6 overflow-x-auto" role="group" tabIndex={0}>
                 <table className="w-full min-w-[34rem] border-collapse font-mono text-sm">
                   <thead>
-                    <tr className="border-b border-rule text-left text-xs uppercase text-ink-2">
+                    <tr className="border-b border-rule text-left text-xs text-ink-2">
                       <th className="py-2 font-normal">Check</th>
                       <th className="py-2 font-normal">Leaky join</th>
                       <th className="py-2 font-normal">Point-in-time</th>
@@ -142,7 +142,7 @@ export default function PointInTimePage() {
               most recent feature at or before its time. The guardrail is one line of intent: <b>no feature may be
               timestamped after its label</b>, checked independently of any score.
             </p>
-            <pre className="mt-8 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1">
+            <pre className="focus-ring mt-8 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1" tabIndex={0}>
 {`leaky join  : label at t=40  ─▶  feature at t=95   (35 units of future)  ✗
 as-of join  : label at t=40  ─▶  feature at t=40   (present)             ✓
 
@@ -156,7 +156,7 @@ guardrail: flag rows where feature_ts > label_ts`}
               offline AUC. The AUC line is the sharp part: the metric people trust to catch problems instead rewards this one.
               Synthetic data (leakage needs controlled feature timing); stated on the page, not hidden.
             </p>
-            <pre className="mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1">
+            <pre className="focus-ring mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1" tabIndex={0}>
 {`make setup && make test && make run   # $0, laptop, no GPU, no network`}
             </pre>
           </Disclosure>

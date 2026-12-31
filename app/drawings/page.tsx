@@ -16,8 +16,8 @@ export default function DrawingsPage() {
   return (
     <section className="content-band">
       <div className="content-inner">
-        <p className="font-mono text-xs uppercase text-ink-2">working drawings</p>
-        <h1 className="mt-5 text-[clamp(30px,4vw,46px)] leading-[1.05] tracking-[-0.03em]">
+        <p className="font-mono text-xs text-ink-2">working drawings</p>
+        <h1 className="mt-5 page-title">
           Diagrams you could build from.
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-ink-1">
@@ -49,7 +49,7 @@ export default function DrawingsPage() {
           >
             <AdmissionPath />
           </DrawingFigure>
-          <p className="mt-3 font-mono text-[11px] text-ink-2">
+          <p className="mt-3 font-mono text-[12px] text-ink-2">
             provenance for the dimensions:{" "}
             <Link
               className="focus-ring rounded-sm text-accent underline underline-offset-2"

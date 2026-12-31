@@ -36,8 +36,8 @@ export default function GuardrailUnitPage() {
   return (
     <section className="content-band">
       <div className="content-inner max-w-4xl">
-        <p className="font-mono text-xs uppercase text-ink-2">gallery unit · data core</p>
-        <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">
+        <p className="font-mono text-xs text-ink-2">gallery unit · data core</p>
+        <h1 className="mt-5 page-title">
           Silent data-regression guardrail
         </h1>
 
@@ -78,7 +78,7 @@ export default function GuardrailUnitPage() {
 
           <Disclosure summary="Watch the walkthrough (45 s, silent)">
             <video className="w-full rounded-sm" controls preload="none" src="/walkthroughs/silent-data-regression-walkthrough.webm" />
-            <p className="mt-2 font-mono text-[10.5px] text-ink-2">Three corruptions injected, one clean pass, verdicts live · recorded from this page, unedited.</p>
+            <p className="mt-2 font-mono text-[12px] text-ink-2">Three corruptions injected, one clean pass, verdicts live · recorded from this page, unedited.</p>
           </Disclosure>
 
           <Disclosure summary="The measured result: 6/6 vs 1/6" defaultOpenDesktop>
@@ -92,10 +92,10 @@ export default function GuardrailUnitPage() {
                 </h3>
                 <p className="font-mono text-xs text-ink-2">6 silent corruptions + 1 loud · zero false positives · 1.8 ms/check</p>
               </div>
-              <div className="mt-6 overflow-x-auto">
+              <div aria-label="Scrolls sideways on a small screen" className="focus-ring mt-6 overflow-x-auto" role="group" tabIndex={0}>
                 <table className="w-full min-w-[30rem] border-collapse font-mono text-sm">
                   <thead>
-                    <tr className="border-b border-rule text-left text-xs uppercase text-ink-2">
+                    <tr className="border-b border-rule text-left text-xs text-ink-2">
                       <th className="py-2 font-normal">Silent corruption</th>
                       <th className="py-2 font-normal">Guardrail</th>
                       <th className="py-2 font-normal">Type/presence contract</th>
@@ -163,7 +163,7 @@ export default function GuardrailUnitPage() {
               it&rsquo;s just brittle. So the guardrail profiles the <em>structure</em> a column check can&rsquo;t: array
               dimensionality, per-dimension stats, inter-frame period, per-episode start, and the episode-length floor.
             </p>
-            <pre className="mt-8 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1">
+            <pre className="focus-ring mt-8 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1" tabIndex={0}>
 {`clean baseline ──▶ profile ──▶ check(candidate)
                    • array dims           → dropped channel
                    • per-dim value stats  → unit / scale flip
@@ -180,7 +180,7 @@ export default function GuardrailUnitPage() {
               strict statistical config was <em>disqualified</em> for false positives on clean holdout; that&rsquo;s recorded,
               not hidden. Reproduce it yourself:
             </p>
-            <pre className="mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1">
+            <pre className="focus-ring mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1" tabIndex={0}>
 {`make setup && make test && make run   # $0, laptop, no GPU`}
             </pre>
           </Disclosure>

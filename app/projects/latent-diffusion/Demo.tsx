@@ -64,7 +64,7 @@ function Panel({
       </div>
       <figcaption className="mt-3">
         <p className="font-mono text-xs text-ink-0">{caption}</p>
-        <p className="mt-1 font-mono text-[0.68rem] leading-5 text-ink-2">{note}</p>
+        <p className="mt-1 font-mono text-[12px] leading-5 text-ink-2">{note}</p>
       </figcaption>
     </figure>
   );
@@ -213,7 +213,7 @@ export default function Demo() {
         />
       </div>
 
-      <p className="mt-3 font-mono text-[0.68rem] leading-5 text-ink-2">
+      <p className="mt-3 font-mono text-[12px] leading-5 text-ink-2">
         The right panel is handed the true noise, optionally spoiled. A trained U-Net&rsquo;s entire
         job is estimating that noise from the left panel alone. Nothing here estimates anything, so
         read the right panel as the schedule&rsquo;s arithmetic, never as model output.

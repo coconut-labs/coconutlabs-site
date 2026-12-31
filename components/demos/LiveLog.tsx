@@ -69,7 +69,7 @@ export default function LiveLog({
 
   return (
     <div className="rounded-sm border border-rule bg-bg-2/60" data-testid="live-log">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-hair px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-hair px-4 py-2 font-mono text-[12px] text-ink-2">
         <span>{title}</span>
         <span aria-live="off">
           {pos}/{lines.length} {counterNoun} ·{" "}

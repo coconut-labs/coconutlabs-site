@@ -1,22 +1,74 @@
 import Link from "next/link";
+import { RingConstruction } from "@/components/brand/RingConstruction";
+import { RingGauge } from "@/components/brand/RingGauge";
+import { RingRender } from "@/components/brand/RingRender";
+import type { Ground } from "@/components/brand/Scene";
 import { loadProject, loadWork } from "@/lib/content";
+import { STATE } from "@/lib/estate";
 import { leadOf, Markdown } from "@/lib/markdown";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Projects · Coconut Labs",
-  description: "The lab's projects: KVWarden, mlxd, Coconut OS, the hall of demos, and the smaller tools behind the public work. One lab, several surfaces.",
+  description: "The lab's projects: Ironwright, KVWarden, mlxd, Coconut OS, the hall of demos, and the smaller tools behind the public work. One lab, several surfaces.",
   path: "/projects",
 });
 
-// The cards carry the opening of each project page, up to its first heading.
+// The entries carry the opening of each project page, up to its first heading.
 // It goes through the renderer: printed as a plain string it shipped link
 // brackets and "##" as text.
 function ProjectLead({ content }: { content: string }) {
   return (
-    <div className="mt-7 max-w-3xl space-y-5 text-lg leading-8 text-ink-1 [&_a]:text-accent [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-2">
+    <div className="mt-5 max-w-[62ch] space-y-4 leading-7 text-ink-1 [&_a]:text-accent [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-2">
       <Markdown content={leadOf(content)} />
     </div>
+  );
+}
+
+/* One specimen per project: its ring on its ground, then what it is, then its
+   state. The tile is a link target for the eye only; the heading is the link. */
+function Specimen({
+  ground,
+  ring,
+  name,
+  tagline,
+  state,
+  href,
+  children,
+  links,
+}: {
+  ground: Ground;
+  ring: React.ReactNode;
+  name: string;
+  tagline: string;
+  state: string;
+  href: string;
+  children: React.ReactNode;
+  links: { label: string; href: string }[];
+}) {
+  return (
+    <article className="grid gap-x-14 gap-y-7 border-t border-rule py-10 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
+      <div aria-hidden="true" className={`specimen-tile ground ground-${ground} relative aspect-square max-md:max-w-[15rem]`}>
+        <div className="absolute inset-[15%]">{ring}</div>
+      </div>
+      <div>
+        <h2 className="scene-title">
+          <Link className="focus-ring rounded-sm decoration-accent decoration-2 underline-offset-[0.14em] hover:underline" href={href}>
+            {name}
+          </Link>
+        </h2>
+        <p className="mt-2 text-lg text-ink-0">{tagline}</p>
+        <p className="mt-2 font-mono text-[12px] text-ink-2">{state}</p>
+        {children}
+        <p className="mt-6 flex flex-wrap gap-x-7 gap-y-2">
+          {links.map((l) => (
+            <a className="link focus-ring" href={l.href} key={l.href}>
+              {l.label}
+            </a>
+          ))}
+        </p>
+      </div>
+    </article>
   );
 }
 
@@ -29,154 +81,122 @@ export default async function ProjectsPage() {
   ]);
 
   // Filter the tools list — flagships are projects, not tools.
-  const tools = work.filter((entry) => !["KVWarden", "mlxd", "Coconut OS"].includes(entry.name));
+  const tools = work.filter((entry) => !["KVWarden", "mlxd", "Coconut OS", "Ironwright"].includes(entry.name));
 
   return (
     <section className="content-band">
       <div className="content-inner">
-        <p className="font-mono text-xs uppercase text-ink-2">what the lab builds</p>
-        <h1 className="mt-5 text-[clamp(30px,4vw,46px)] leading-[1.05] tracking-[-0.03em]">Projects</h1>
-        <p className="mt-6 max-w-2xl text-base leading-7 text-ink-1">
-          Everything the lab builds, flagship first: KVWarden is live and measured, mlxd has
-          a first version that is not released, Coconut OS is in research, and the smaller tools
-          behind the public work sit at the end.
-        </p>
-        <p className="mt-4 max-w-2xl font-mono text-xs leading-6 text-ink-2">
-          One lab, several surfaces. kvwarden.org and coconutos.org are separate domains for now, but everything here is Coconut Labs.
+        <h1 className="page-title">Projects</h1>
+        <p className="lede mt-6 max-w-[56ch]">
+          One lab, several surfaces. Each project says what state it is in. kvwarden.org and
+          coconutos.org are separate domains for now, but everything here is Coconut Labs.
         </p>
 
-        {/* KVWarden, large card */}
-        <article className="mt-16 rounded-lg border border-rule bg-bg-1/70 p-8 transition hover:shadow-[var(--shadow-paper)] md:p-12">
-          <h2 className="text-[clamp(3rem,7vw,6rem)] leading-none">{kvwarden.name}</h2>
-          <p className="mt-3 font-mono text-xs uppercase text-ink-2">{kvwarden.tagline}</p>
-          <p className="mt-8 font-mono text-[clamp(1.6rem,3.5vw,3.2rem)] leading-tight text-ink-0">
-            {kvwarden.result}
-          </p>
-          <ProjectLead content={kvwarden.content} />
-          <div className="mt-8 flex flex-wrap gap-5 font-mono text-xs">
-            <Link
-              className="focus-ring inline-flex items-center gap-2 rounded-sm text-accent"
-              href="/evidence/tenant-fairness-on-shared-inference"
-            >
-              Read the launch
-            </Link>
-            <Link
-              className="focus-ring inline-flex items-center gap-2 rounded-sm text-ink-1 hover:text-accent"
-              href="/projects/kvwarden"
-            >
-              Project page
-            </Link>
-            <a
-              className="focus-ring inline-flex items-center gap-2 rounded-sm text-ink-1 hover:text-accent"
-              href="https://github.com/coconut-labs/kvwarden"
-            >
-              GitHub
-            </a>
-          </div>
-        </article>
+        <div className="mt-14">
+          <Specimen
+            ground="red"
+            href="/projects/ironwright"
+            links={[
+              { label: "Click through a recorded run", href: "/projects/ironwright/demo" },
+              { label: "GitHub", href: "https://github.com/ShreyPatel4/ironwright" },
+            ]}
+            name="Ironwright"
+            ring={<RingRender eager material="iron" />}
+            state={STATE.ironwright}
+            tagline="Old files go in. A decision you can audit comes out."
+          >
+            <p className="mt-5 max-w-[62ch] leading-7 text-ink-1">
+              Mainframe files, aging databases and CSV drops, taken to the point where an AI agent
+              can make a business decision on them. Five made-up companies to try it on, in your
+              browser or on your own machine, for $0.
+            </p>
+          </Specimen>
 
-        {/* mlxd, medium card */}
-        <article className="mt-10 rounded-lg border border-rule bg-bg-1/40 p-8">
-          <h2 className="text-[clamp(2.4rem,5vw,4.4rem)] leading-none">{mlxd.name}</h2>
-          <p className="mt-3 font-mono text-xs uppercase text-ink-2">{mlxd.tagline}</p>
-          <ProjectLead content={mlxd.content} />
-          {mlxd.probeWindow ? (
-            <p className="mt-5 font-mono text-xs text-ink-2">Probe window: {mlxd.probeWindow}.</p>
-          ) : null}
-          <div className="mt-7 flex flex-wrap gap-5 font-mono text-xs">
-            <Link
-              className="focus-ring inline-flex items-center gap-2 rounded-sm text-accent"
-              href="/projects/mlxd"
-            >
-              Project page
-            </Link>
-          </div>
-        </article>
+          <Specimen
+            ground="bench"
+            href="/projects/kvwarden"
+            links={[
+              { label: "Read the launch", href: "/evidence/tenant-fairness-on-shared-inference" },
+              { label: "GitHub", href: "https://github.com/coconut-labs/kvwarden" },
+            ]}
+            name={kvwarden.name}
+            ring={<RingGauge live ms={61.5} />}
+            state={`${STATE.kvwarden} · ${kvwarden.result}`}
+            tagline={kvwarden.tagline}
+          >
+            <ProjectLead content={kvwarden.content} />
+          </Specimen>
 
-        {/* Coconut OS, medium card */}
-        <article className="mt-10 rounded-lg border border-rule bg-bg-1/40 p-8">
-          <h2 className="text-[clamp(2.4rem,5vw,4.4rem)] leading-none">{coconutOs.name}</h2>
-          <p className="mt-3 font-mono text-xs uppercase text-ink-2">{coconutOs.tagline}</p>
-          <ProjectLead content={coconutOs.content} />
-          <div className="mt-7 flex flex-wrap gap-5 font-mono text-xs">
-            <Link
-              className="focus-ring inline-flex items-center gap-2 rounded-sm text-accent"
-              href="/projects/coconut-os"
-            >
-              Project page
-            </Link>
-            <a
-              className="focus-ring inline-flex items-center gap-2 rounded-sm text-ink-1 hover:text-accent"
-              href="https://coconutos.org"
-            >
-              coconutos.org
-            </a>
-          </div>
-        </article>
+          <Specimen
+            ground="copper"
+            href="/projects/mlxd"
+            links={[{ label: "Read the measurement", href: "/evidence/one-noisy-tenant-on-a-mac" }]}
+            name={mlxd.name}
+            ring={<RingRender material="copper" />}
+            state={STATE.mlxd}
+            tagline={mlxd.tagline}
+          >
+            <ProjectLead content={mlxd.content} />
+          </Specimen>
 
-        {/* Gallery, hall of demos */}
-        <article className="mt-10 rounded-lg border border-rule bg-bg-1/40 p-8">
-          <h2 className="text-[clamp(2.4rem,5vw,4.4rem)] leading-none">Hall of demos</h2>
-          <p className="mt-3 font-mono text-xs uppercase text-ink-2">an agentic MLOps atlas + measured prototypes</p>
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-ink-1">
-            One method at two scales: a deep agentic-MLOps platform case study, and seven small
-            free-standing prototypes, each solving one company&rsquo;s real data-systems bottleneck,
-            with a guardrail you can run in your browser.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-5 font-mono text-xs">
-            <Link
-              className="focus-ring inline-flex items-center gap-2 rounded-sm text-accent"
-              href="/projects/gallery"
-            >
-              Open the gallery
-            </Link>
-            <Link
-              className="focus-ring inline-flex items-center gap-2 rounded-sm text-ink-1 hover:text-accent"
-              href="/projects/agentic-mlops"
-            >
-              The atlas
-            </Link>
-          </div>
-        </article>
+          <Specimen
+            ground="ink"
+            href="/projects/coconut-os"
+            links={[{ label: "coconutos.org", href: "https://coconutos.org" }]}
+            name={coconutOs.name}
+            ring={<RingConstruction />}
+            state={`${STATE.coconutOs} · specs and kernel prototypes`}
+            tagline={coconutOs.tagline}
+          >
+            <ProjectLead content={coconutOs.content} />
+          </Specimen>
+
+          <Specimen
+            ground="white"
+            href="/projects/gallery"
+            links={[{ label: "The atlas", href: "/projects/agentic-mlops" }]}
+            name="Hall of demos"
+            ring={<RingConstruction />}
+            state="running in your browser"
+            tagline="An agentic MLOps atlas and a set of measured prototypes."
+          >
+            <p className="mt-5 max-w-[62ch] leading-7 text-ink-1">
+              One method at two scales: a deep platform case study, and small free-standing
+              prototypes, each solving one company&rsquo;s real data-systems bottleneck, with a
+              guardrail you can run.
+            </p>
+          </Specimen>
+        </div>
 
         {/* Tools & experiments */}
-        <div className="mt-16 border-t border-rule pt-10" id="tools">
-          <p className="font-mono text-xs uppercase text-ink-2">tools and experiments</p>
-          <p className="mt-4 max-w-2xl font-mono text-sm leading-7 text-ink-1">
+        <div className="border-t border-rule pt-10" id="tools">
+          <h2 className="text-2xl tracking-[-0.02em]">Tools and experiments</h2>
+          <p className="mt-3 max-w-2xl leading-7 text-ink-1">
             Smaller things, mostly the scaffolding behind the public work.
           </p>
           {tools.length === 0 ? (
-            <p className="mt-8 font-mono text-xs text-ink-2">
+            <p className="mt-8 text-ink-1">
               Nothing here yet. The repos live at{" "}
-              <a
-                className="focus-ring rounded-sm text-accent underline decoration-1 underline-offset-2"
-                href="https://github.com/coconut-labs"
-              >
+              <a className="link focus-ring" href="https://github.com/coconut-labs">
                 github.com/coconut-labs
               </a>
               .
             </p>
           ) : (
-            <ul className="mt-8 grid gap-5 md:grid-cols-2">
+            <ul className="mt-8 grid gap-x-14 md:grid-cols-2">
               {tools.map((tool) => (
-                <li className="border-l-2 border-rule pl-4" key={tool.name}>
-                  <a
-                    className="focus-ring inline-flex items-baseline gap-3 rounded-sm text-2xl text-ink-0 hover:text-accent"
-                    href={tool.repo_url}
-                  >
-                    {tool.name}
-                    <span className="font-mono text-xs uppercase text-ink-2">{tool.language}</span>
+                <li className="border-t border-rule py-5" key={tool.name}>
+                  <a className="row-link focus-ring inline-flex items-baseline gap-3 text-xl text-ink-0" href={tool.repo_url}>
+                    <span className="font-medium">{tool.name}</span>
+                    <span className="font-mono text-xs text-ink-2">{tool.language}</span>
                   </a>
-                  <p className="mt-2 max-w-prose text-sm leading-6 text-ink-1">{tool.description}</p>
+                  <p className="mt-1 max-w-prose text-[15px] leading-6 text-ink-1">{tool.description}</p>
                 </li>
               ))}
             </ul>
           )}
-          <p className="mt-10 font-mono text-xs text-ink-2">
-            <a
-              className="focus-ring rounded-sm text-accent underline decoration-1 underline-offset-2"
-              href="/rss.xml"
-            >
+          <p className="mt-10">
+            <a className="link focus-ring" href="/rss.xml">
               Subscribe by RSS
             </a>
           </p>

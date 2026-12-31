@@ -91,10 +91,10 @@ export default function PitDemo() {
           />
         </div>
       ) : null}
-      <div className="overflow-x-auto">
+      <div aria-label="Scrolls sideways on a small screen" className="focus-ring overflow-x-auto" role="group" tabIndex={0}>
         <table className="w-full min-w-[30rem] border-collapse font-mono text-xs">
           <thead>
-            <tr className="border-b border-rule text-left uppercase text-ink-2">
+            <tr className="border-b border-rule text-left text-ink-2">
               <th className="py-2 font-normal">label</th>
               <th className="py-2 font-normal">recorded at</th>
               <th className="py-2 font-normal">feature from</th>

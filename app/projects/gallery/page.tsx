@@ -194,9 +194,8 @@ export default function GalleryPage() {
   return (
     <section className="content-band">
       <div className="content-inner">
-        <p className="font-mono text-xs uppercase text-ink-2">the gallery</p>
-        <h1 className="mt-5 text-[clamp(3rem,9vw,7.5rem)] leading-[0.95]">Hall of demos</h1>
-        <p className="mt-8 max-w-2xl text-xl leading-8 text-ink-0">
+        <h1 className="page-title">Hall of demos</h1>
+        <p className="lede mt-6 max-w-[56ch]">
           Every card is a thing that silently breaks in real data systems. Eight of the
           nine run in your browser. CareScribe calls a model on Cloudflare&rsquo;s GPUs.
         </p>
@@ -209,18 +208,18 @@ export default function GalleryPage() {
         </p>
 
         {/* the story menu */}
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
+        <div className="mt-16 grid gap-x-14 gap-y-14 md:grid-cols-2">
           {UNIT_CARDS.map((card) => (
             <article
               key={card.href}
-              className="flex flex-col rounded-lg border border-rule bg-bg-1/70 p-8 transition hover:shadow-[var(--shadow-paper)]"
+              className="flex flex-col border-t border-rule pt-6"
             >
               <div className="mb-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-sm border border-rule px-3 py-1 font-mono text-xs uppercase text-ink-2">
+                <span className="font-mono text-xs text-ink-2">
                   {card.runs ?? "live in your browser"}
                 </span>
               </div>
-              <h2 className="text-3xl leading-tight text-ink-0">{card.title}</h2>
+              <h2 className="text-[clamp(1.6rem,2.4vw,2.2rem)] leading-tight tracking-[-0.026em] text-ink-0">{card.title}</h2>
               <p className="mt-5 text-base leading-7 text-ink-1">{card.hook}</p>
               <p className="mt-3 font-mono text-sm leading-6 text-ink-0">
                 <span aria-hidden="true">▸</span> {card.action}
@@ -229,10 +228,10 @@ export default function GalleryPage() {
                 {card.numbers}
                 {card.caveat ? <span className="mt-2 block">{card.caveat}</span> : null}
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-sm">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <Link
                   href={card.href}
-                  className="focus-ring inline-flex items-center gap-2 rounded-sm text-accent"
+                  className="link focus-ring"
                 >
                   {card.cta ?? "Run the demo"}
                 </Link>
@@ -245,15 +244,15 @@ export default function GalleryPage() {
                   </a>
                 ) : null}
               </div>
-              <p className="mt-4 border-t border-rule pt-3 font-mono text-xs uppercase text-ink-2">
+              <p className="mt-4 font-mono text-xs text-ink-2">
                 {card.meta}
               </p>
             </article>
           ))}
 
           {/* the flagship atlas */}
-          <article className="flex flex-col rounded-lg border border-rule bg-bg-1/40 p-8">
-            <h2 className="text-3xl leading-tight text-ink-0">Agentic MLOps platform</h2>
+          <article className="flex flex-col border-t border-rule pt-6">
+            <h2 className="text-[clamp(1.6rem,2.4vw,2.2rem)] leading-tight tracking-[-0.026em] text-ink-0">Agentic MLOps platform</h2>
             <p className="mt-5 text-base leading-7 text-ink-1">
               The deep one, still being built. One platform proving one claim: the classic MLOps
               loop still holds when the thing served is an LLM agent, once you add a token/cost axis
@@ -263,15 +262,15 @@ export default function GalleryPage() {
               <span aria-hidden="true">▸</span> Take the guided tour: three acts, seven stops, then
               explore all fourteen lifecycle stations.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-sm">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
               <Link
                 href="/projects/agentic-mlops"
-                className="focus-ring inline-flex items-center gap-2 rounded-sm text-accent"
+                className="link focus-ring"
               >
                 Open the atlas
               </Link>
             </div>
-            <p className="mt-4 border-t border-rule pt-3 font-mono text-xs uppercase text-ink-2">
+            <p className="mt-4 font-mono text-xs text-ink-2">
               the deep case study · ten units
             </p>
           </article>
@@ -279,7 +278,7 @@ export default function GalleryPage() {
 
         {/* the competency grid */}
         <div className="mt-16">
-          <p className="font-mono text-xs uppercase text-ink-2">coverage · one bottleneck class per row</p>
+          <p className="font-mono text-xs text-ink-2">coverage · one bottleneck class per row</p>
           <ul className="mt-6 divide-y divide-rule border-y border-rule">
             {CLASSES.map((c) => (
               <li key={c.key} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
@@ -287,12 +286,12 @@ export default function GalleryPage() {
                 {c.cover.href ? (
                   <Link
                     href={c.cover.href}
-                    className="focus-ring inline-flex items-center gap-2 rounded-sm border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs text-accent"
+                    className="link focus-ring text-[15px]"
                   >
                     {c.cover.label}
                   </Link>
                 ) : (
-                  <span className="rounded-sm border border-rule px-3 py-1 font-mono text-xs text-ink-1">{c.cover.label}</span>
+                  <span className="text-[15px] text-ink-1">{c.cover.label}</span>
                 )}
               </li>
             ))}

@@ -1,24 +1,38 @@
-import type { Project } from "@/lib/content";
+import type { ReactNode } from "react";
+import type { Ground } from "@/components/brand/Scene";
+import { Specs } from "@/components/brand/Specs";
 
-/* No state pill above the wordmark. The maturity of each project is already
-   in the result line below it: KVWarden carries its measured figures, mlxd
-   reads "v0.1 built, not released", Coconut OS reads "Spec phase, kernel prototypes". A
-   chip saying the same word twice was noise, not honesty. */
-export function ProjectHero({ project }: { project: Project }) {
+/* The top of a project page: the ground and the ring the project has on the
+   home page, so arriving here from there is arriving at the same thing. */
+export function ProjectHero({
+  name,
+  tagline,
+  ground,
+  ring,
+  specs,
+  loud = false,
+  children,
+}: {
+  name: string;
+  tagline: string;
+  ground: Ground;
+  ring: ReactNode;
+  specs: { label: string; value: string }[];
+  loud?: boolean;
+  children?: ReactNode;
+}) {
   return (
-    <header className="content-band pb-12">
-      <div className="content-inner">
-        <h1 className="text-[min(17vw,clamp(4.5rem,12vw,10rem))] leading-[0.9]">{project.name}</h1>
-        <p className="mt-7 max-w-2xl text-2xl leading-9 text-ink-1">{project.tagline}</p>
-        <p className="mt-12 max-w-5xl font-mono text-[clamp(2.3rem,7vw,7rem)] leading-none text-accent">{project.result}</p>
-        <a
-          className="focus-ring mt-10 inline-flex items-center gap-2 rounded border border-rule bg-bg-1 px-4 py-3 font-mono text-xs text-ink-0 hover:border-accent"
-          href={project.outbound}
-          rel="noreferrer"
-          target="_blank"
-        >
-          {project.outboundLabel ?? "Read the full project"}
-        </a>
+    <header className={`room ground ground-${ground}`}>
+      <div className="room-inner">
+        <div className="min-w-0">
+          <h1 className={loud ? "room-title loud" : "room-title"}>{name}</h1>
+          <p className="lede mt-7 max-w-[44ch]">{tagline}</p>
+          <Specs className="mt-8 max-w-[34rem]" items={specs} />
+          {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
+        </div>
+        <div aria-hidden="true" className="room-ring">
+          {ring}
+        </div>
       </div>
     </header>
   );

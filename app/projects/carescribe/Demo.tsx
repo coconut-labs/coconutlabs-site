@@ -129,7 +129,7 @@ export default function Demo() {
       }
     >
       <div className="mt-6">
-        <label className="font-mono text-xs uppercase text-ink-2" htmlFor="cs-transcript">
+        <label className="font-mono text-xs text-ink-2" htmlFor="cs-transcript">
           transcript
         </label>
         <textarea
@@ -141,20 +141,20 @@ export default function Demo() {
         />
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <button
-            className="focus-ring inline-flex min-h-[44px] items-center rounded-sm bg-ink-0 px-[18px] font-mono text-[11.5px] uppercase tracking-[0.1em] text-bg-0 transition hover:opacity-90 disabled:opacity-50"
+            className="focus-ring inline-flex min-h-[44px] items-center rounded-sm bg-ink-0 px-[18px] font-mono text-[12px] text-bg-0 transition hover:opacity-90 disabled:opacity-50"
             disabled={running || transcript.trim().length === 0}
             onClick={run}
             type="button"
           >
             {running ? "Running" : "Write the note"}
           </button>
-          <p className="font-mono text-[11px] text-ink-2">{transcript.length} chars · cap 4000</p>
+          <p className="font-mono text-[12px] text-ink-2">{transcript.length} chars · cap 4000</p>
         </div>
       </div>
 
       {result ? (
         <div className="mt-7">
-          <p className="font-mono text-xs uppercase text-ink-2">the note</p>
+          <p className="font-mono text-xs text-ink-2">the note</p>
           <pre
             className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-sm border border-rule bg-bg-0 p-4 font-mono text-[12.5px] leading-6 text-ink-0"
             data-testid="carescribe-note"

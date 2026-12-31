@@ -25,8 +25,8 @@ export default function RiskHotpathPage() {
   return (
     <section className="content-band">
       <div className="content-inner max-w-4xl">
-        <p className="font-mono text-xs uppercase text-ink-2">gallery unit · execution core</p>
-        <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">Pre-trade risk gate</h1>
+        <p className="font-mono text-xs text-ink-2">gallery unit · execution core</p>
+        <h1 className="mt-5 page-title">Pre-trade risk gate</h1>
 
         {/* hook */}
         <p className="mt-6 max-w-2xl text-xl leading-9 text-ink-1">
@@ -66,7 +66,7 @@ export default function RiskHotpathPage() {
 
           <Disclosure summary="Watch the walkthrough (35 s, silent)">
             <video className="w-full rounded-sm" controls preload="none" src="/walkthroughs/risk-hotpath-walkthrough.webm" />
-            <p className="mt-2 font-mono text-[10.5px] text-ink-2">
+            <p className="mt-2 font-mono text-[12px] text-ink-2">
               Four sessions streamed through the gate, then the hardware bench · recorded from this
               page, unedited.
             </p>
@@ -77,10 +77,10 @@ export default function RiskHotpathPage() {
               The full seven-check evaluation runs in 37 nanoseconds with zero heap allocation.
             </p>
             <div className="mt-6 rounded-lg border border-rule bg-bg-1/60 p-5 md:p-7">
-              <div className="overflow-x-auto">
+              <div aria-label="Scrolls sideways on a small screen" className="focus-ring overflow-x-auto" role="group" tabIndex={0}>
                 <table className="w-full min-w-[30rem] border-collapse font-mono text-sm">
                   <thead>
-                    <tr className="border-b border-rule text-left text-xs uppercase text-ink-2">
+                    <tr className="border-b border-rule text-left text-xs text-ink-2">
                       <th className="py-2 font-normal">claim</th>
                       <th className="py-2 font-normal">evidence</th>
                     </tr>
@@ -138,7 +138,7 @@ export default function RiskHotpathPage() {
               this page instantiates that 3.3KB module directly. Same source, same checks, same
               decisions as the native build: the property tests hold on both sides of the boundary.
             </p>
-            <pre className="mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1">
+            <pre className="focus-ring mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1" tabIndex={0}>
 {`risk-gate (no_std Rust crate)
    ├── native: cargo bench → 37ns/eval, 23M evals/sec
    └── wasm32-unknown-unknown → 3.3KB cdylib
@@ -151,7 +151,7 @@ export default function RiskHotpathPage() {
               Everything on this page traces to a command in the public repo. The bench, the
               property tests, the replay, and the wasm build are all reproducible on a laptop:
             </p>
-            <pre className="mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1">
+            <pre className="focus-ring mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1" tabIndex={0}>
 {`cargo bench -p risk-gate                       # the 37ns claim
 cargo test -p risk-gate                        # 8 proptest invariants
 cargo run --release -p risk_core -- replay \\

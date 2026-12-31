@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Card } from "@/components/primitives/Card";
 import { loadEvidenceFeed } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
@@ -21,49 +20,42 @@ export default async function EvidencePage() {
   return (
     <section className="content-band">
       <div className="content-inner">
-        <p className="font-mono text-xs uppercase text-ink-2">what we measured</p>
-        <h1 className="mt-5 text-[clamp(30px,4vw,46px)] leading-[1.05] tracking-[-0.03em]">Evidence</h1>
-        <p className="mt-6 max-w-2xl text-base leading-7 text-ink-1">
+        <h1 className="page-title">Evidence</h1>
+        <p className="lede mt-6 max-w-[56ch]">
           Every entry is a lab record: a claim, the bench that tested it, and what survived. A
           failed result is evidence too, so it gets an entry like any other. Newest first.
         </p>
-
-        <div className="mt-10 flex items-center justify-between border-y border-rule py-4 font-mono text-xs uppercase text-ink-2">
-          <p>
-            provenance for the KVWarden numbers lives on the{" "}
-            <Link className="focus-ring rounded-sm text-accent underline decoration-1 underline-offset-2" href="/evidence/benchmarks">
-              benchmarks page
-            </Link>
-          </p>
-          <a className="focus-ring rounded-sm hover:text-ink-0" href="/rss.xml">
-            rss
+        <p className="mt-6 flex flex-wrap gap-x-7 gap-y-2">
+          <Link className="link focus-ring" href="/evidence/benchmarks">
+            KVWarden benchmarks page
+          </Link>
+          <a className="link focus-ring" href="/rss.xml">
+            RSS
           </a>
-        </div>
+        </p>
 
         {feed.length === 0 ? (
           <p className="mt-14 max-w-3xl text-lg leading-8 text-ink-1">{EMPTY_COPY}</p>
         ) : (
-          <div className="mt-14 grid gap-5">
+          <div className="mt-14 border-t border-rule">
             {feed.map((entry) => (
               <Link
-                className="focus-ring rounded-lg"
+                className="row-link focus-ring grid gap-x-10 gap-y-3 border-b border-rule py-8 md:grid-cols-[10rem_minmax(0,1fr)]"
                 href={entry.href}
                 key={`${entry.type}-${entry.slug}`}
               >
-                <Card className="grid gap-6 md:grid-cols-[11rem_minmax(0,1fr)_auto]">
-                  <p className="font-mono text-xs uppercase text-ink-2">
-                    {entry.date}
-                    <br />
-                    {entry.type}
-                  </p>
-                  <div>
-                    <h2 className="text-4xl leading-tight">{entry.title}</h2>
-                    <p className="mt-3 max-w-3xl text-ink-1">{entry.dek}</p>
-                    {entry.authors.length > 0 ? (
-                      <p className="mt-4 font-mono text-xs text-ink-2">{entry.authors.join(", ")}</p>
-                    ) : null}
-                  </div>
-                </Card>
+                <p className="font-mono text-[12px] leading-6 text-ink-2">
+                  {entry.date}
+                  <br />
+                  {entry.type}
+                </p>
+                <div>
+                  <h2 className="max-w-[30ch] text-[clamp(1.6rem,2.6vw,2.5rem)] leading-[1.1] tracking-[-0.028em]">{entry.title}</h2>
+                  <p className="mt-3 max-w-[66ch] leading-7 text-ink-1">{entry.dek}</p>
+                  {entry.authors.length > 0 ? (
+                    <p className="mt-3 text-[14px] text-ink-2">{entry.authors.join(", ")}</p>
+                  ) : null}
+                </div>
               </Link>
             ))}
           </div>

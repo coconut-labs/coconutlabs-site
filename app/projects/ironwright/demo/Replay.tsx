@@ -61,7 +61,7 @@ function turn(path: Path): string {
 const opening = (pack: Pack) =>
   pack.paths.find((p) => p.attempts.some((a) => a.status === "denied")) ?? pack.paths[0];
 
-const LABEL = "font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-2";
+const LABEL = "font-mono text-[12px] text-ink-2";
 
 export default function Replay() {
   const [pack, setPack] = useState(PACKS[0]);
@@ -106,7 +106,7 @@ export default function Replay() {
                 <p className="text-sm text-ink-1">{s.label}</p>
                 <pre
                   aria-label={s.label}
-                  className="focus-ring mt-2 overflow-x-auto rounded-sm border border-rule bg-bg-2 p-3 font-mono text-[11px] leading-5 text-ink-1"
+                  className="focus-ring mt-2 overflow-x-auto rounded-sm border border-rule bg-bg-2 p-3 font-mono text-[12px] leading-5 text-ink-1"
                   role="region"
                   tabIndex={0}
                 >
@@ -137,7 +137,7 @@ export default function Replay() {
                   type="button"
                 >
                   <span className="block text-sm font-semibold text-ink-0">{words(p.diagnosis)}</span>
-                  <span className="mt-1 block font-mono text-[11px] leading-5 text-ink-1">
+                  <span className="mt-1 block font-mono text-[12px] leading-5 text-ink-1">
                     {plural(p.count, "case")} · {turn(p)}
                   </span>
                 </button>
@@ -155,7 +155,7 @@ export default function Replay() {
 
           <h3 className="mt-6 text-base">What it found</h3>
           <p className="mt-2 text-base leading-7 text-ink-1">{path.narrative}</p>
-          <p className="mt-2 font-mono text-[11px] leading-5 text-ink-2">
+          <p className="mt-2 font-mono text-[12px] leading-5 text-ink-2">
             evidence cited: {path.cited.map(words).join(" · ")}
           </p>
 
@@ -174,7 +174,7 @@ export default function Replay() {
                         </span>
                       </p>
                       {a.status === "denied" ? (
-                        <p className="mt-1 font-mono text-[11px] leading-5 text-ink-2">policy: {a.reason}</p>
+                        <p className="mt-1 font-mono text-[12px] leading-5 text-ink-2">policy: {a.reason}</p>
                       ) : null}
                     </li>
                   );
@@ -198,7 +198,7 @@ export default function Replay() {
         </div>
       </div>
 
-      <p className="border-t border-rule px-5 py-4 font-mono text-[11px] leading-5 text-ink-2 md:px-7">
+      <p className="border-t border-rule px-5 py-4 font-mono text-[12px] leading-5 text-ink-2 md:px-7">
         {pack.company}: {pack.correct} of {pack.cases} diagnoses match the answer key · one run,{" "}
         {data.recorded}, commit {data.commit} · no model called
       </p>

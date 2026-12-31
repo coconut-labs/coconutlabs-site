@@ -25,8 +25,8 @@ export default function IngestionDataContractPage() {
   return (
     <section className="content-band">
       <div className="content-inner max-w-4xl">
-        <p className="font-mono text-xs uppercase text-ink-2">gallery unit · data core</p>
-        <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">Schema-drift contract guardrail</h1>
+        <p className="font-mono text-xs text-ink-2">gallery unit · data core</p>
+        <h1 className="mt-5 page-title">Schema-drift contract guardrail</h1>
 
         {/* hook */}
         <p className="mt-6 max-w-2xl text-xl leading-9 text-ink-1">
@@ -65,7 +65,7 @@ export default function IngestionDataContractPage() {
 
           <Disclosure summary="Watch the walkthrough (45 s, silent)">
             <video className="w-full rounded-sm" controls preload="none" src="/walkthroughs/ingestion-contract-walkthrough.webm" />
-            <p className="mt-2 font-mono text-[10.5px] text-ink-2">Silent drifts at the door, caught before the warehouse · recorded from this page, unedited.</p>
+            <p className="mt-2 font-mono text-[12px] text-ink-2">Silent drifts at the door, caught before the warehouse · recorded from this page, unedited.</p>
           </Disclosure>
 
           <Disclosure summary="The measured result: 6/6 vs 1/6" defaultOpenDesktop>
@@ -78,10 +78,10 @@ export default function IngestionDataContractPage() {
                 <h3 className="text-2xl text-ink-0">Six drifts, one landing table</h3>
                 <p className="font-mono text-xs text-ink-2">guardrail 6/6 · standard check 1/6 · ~0.1 ms/check</p>
               </div>
-              <div className="mt-6 overflow-x-auto">
+              <div aria-label="Scrolls sideways on a small screen" className="focus-ring mt-6 overflow-x-auto" role="group" tabIndex={0}>
                 <table className="w-full min-w-[38rem] border-collapse font-mono text-sm">
                   <thead>
-                    <tr className="border-b border-rule text-left text-xs uppercase text-ink-2">
+                    <tr className="border-b border-rule text-left text-xs text-ink-2">
                       <th className="py-2 font-normal">Drift</th>
                       <th className="py-2 font-normal">What it does downstream</th>
                       <th className="py-2 font-normal">Std check</th>
@@ -150,7 +150,7 @@ export default function IngestionDataContractPage() {
               magnitude band for the money column, and a ceiling on how &ldquo;round&rdquo; those values may be. A drift that
               survives shape checks still has to survive the domain, the band, and the precision signature, and these don&rsquo;t.
             </p>
-            <pre className="mt-8 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1">
+            <pre className="focus-ring mt-8 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1" tabIndex={0}>
 {`standard check : present? non-null? same dtype? in [min,max]? same rowcount?   → all pass
 contract       : currency ∈ {USD,EUR,GBP}?  amount mean within ±20%?  ≤10% whole-dollar?
                  → new "CAD", or a mean off by 47%, or 30% suddenly round → FLAGGED`}
@@ -164,7 +164,7 @@ contract       : currency ∈ {USD,EUR,GBP}?  amount mean within ±20%?  ≤10% 
               strawman: it catches the one drift that leaves the observed range, and only that one. The rest it waves through,
               and the downstream number moves. Synthetic data (drift needs controlled before/after); stated, not hidden.
             </p>
-            <pre className="mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1">
+            <pre className="focus-ring mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1" tabIndex={0}>
 {`make setup && make test && make run   # $0, laptop, no GPU, no network`}
             </pre>
           </Disclosure>

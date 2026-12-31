@@ -21,8 +21,8 @@ export default function SilentCacheMissPage() {
   return (
     <section className="content-band">
       <div className="content-inner max-w-4xl">
-        <p className="font-mono text-xs uppercase text-ink-2">gallery unit · throughput &amp; caching</p>
-        <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">
+        <p className="font-mono text-xs text-ink-2">gallery unit · throughput &amp; caching</p>
+        <h1 className="mt-5 page-title">
           Silent cache-miss guardrail
         </h1>
 
@@ -63,7 +63,7 @@ export default function SilentCacheMissPage() {
 
           <Disclosure summary="Watch the walkthrough (45 s, silent)">
             <video className="w-full rounded-sm" controls preload="none" src="/walkthroughs/silent-cache-miss-walkthrough.webm" />
-            <p className="mt-2 font-mono text-[10.5px] text-ink-2">Four cache keys, one honest hit rate · recorded from this page, unedited.</p>
+            <p className="mt-2 font-mono text-[12px] text-ink-2">Four cache keys, one honest hit rate · recorded from this page, unedited.</p>
           </Disclosure>
 
           <Disclosure summary="The measured result: 95% vs 0% hits" defaultOpenDesktop>
@@ -76,10 +76,10 @@ export default function SilentCacheMissPage() {
                 <h3 className="text-2xl text-ink-0">Same warm workload, four key configs</h3>
                 <p className="font-mono text-xs text-ink-2">240 requests · 12 hot prompts · guardrail ~0.001 ms</p>
               </div>
-              <div className="mt-6 overflow-x-auto">
+              <div aria-label="Scrolls sideways on a small screen" className="focus-ring mt-6 overflow-x-auto" role="group" tabIndex={0}>
                 <table className="w-full min-w-[34rem] border-collapse font-mono text-sm">
                   <thead>
-                    <tr className="border-b border-rule text-left text-xs uppercase text-ink-2">
+                    <tr className="border-b border-rule text-left text-xs text-ink-2">
                       <th className="py-2 font-normal">Check</th>
                       <th className="py-2 font-normal">Silent-miss configs</th>
                       <th className="py-2 font-normal">Correct config</th>
@@ -144,7 +144,7 @@ export default function SilentCacheMissPage() {
               where requests are known to recur, the cache-hit ratio must clear a floor derived from the repetition
               structure. A cache that never hits reads 0.00 and is flagged, in about a microsecond.
             </p>
-            <pre className="mt-8 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1">
+            <pre className="focus-ring mt-8 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1" tabIndex={0}>
 {`bug: cache key = f"{timestamp}:{prompt}"   ->  key differs every request  ->  0% hits  ✗
 fix: cache key = canonical(prompt)         ->  same key for same prompt   ->  95% hits  ✓
 
@@ -162,7 +162,7 @@ guardrail: on a warm workload, assert hit_ratio >= floor`}
               (0 hits / 240 on the volatile key). Synthetic workload; the repetition is known by construction, stated on the
               page.
             </p>
-            <pre className="mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1">
+            <pre className="focus-ring mt-5 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-5 font-mono text-sm text-ink-1" tabIndex={0}>
 {`make setup && make test && make run   # $0, laptop, no GPU, no network`}
             </pre>
           </Disclosure>

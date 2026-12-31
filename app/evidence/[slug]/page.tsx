@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     title: `${post.title} · Coconut Labs`,
     description: post.dek,
     path: `/evidence/${post.slug}`,
-    image: `/api/og?title=${encodeURIComponent(post.title)}`,
+    image: `/og/${post.slug}.png`,
     type: "article",
   });
 }

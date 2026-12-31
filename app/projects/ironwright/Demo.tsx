@@ -99,7 +99,7 @@ export default function Demo() {
 
   return (
     <div className="rounded-sm border border-rule bg-bg-1 p-4" data-testid="demo-shell">
-      <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-2">
+      <p className="font-mono text-[12px] text-ink-2">
         the hash-chained audit log · retail pack · {ROWS.length} rows · verified here, in your browser
       </p>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-1">

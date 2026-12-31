@@ -26,10 +26,10 @@ export default function AgenticMlopsPage() {
       <section className="content-band">
         <div className="content-inner flex flex-wrap items-start justify-between gap-[clamp(2rem,6vw,5rem)]">
           <div className="min-w-[min(100%,22rem)] flex-[1_1_34rem]">
-            <p className="font-mono text-xs uppercase text-ink-2">
+            <p className="font-mono text-xs text-ink-2">
               the deep case study
             </p>
-            <h1 className="mt-4 max-w-[25ch] text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02] text-ink-0">
+            <h1 className="mt-4 max-w-[25ch] page-title">
               An agentic MLOps platform, built to be measured.
             </h1>
             <p className="mt-6 max-w-[var(--measure)] font-body text-lg leading-8 text-ink-1">
@@ -63,24 +63,24 @@ export default function AgenticMlopsPage() {
 
       <section className="content-band pt-0" aria-label="The story in three acts">
         <div className="content-inner">
-          <p className="font-mono text-xs uppercase text-ink-2">the story, in three acts</p>
+          <p className="font-mono text-xs text-ink-2">the story, in three acts</p>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
             <li className="rounded-lg border border-rule bg-bg-1/60 p-6">
-              <p className="font-mono text-xs uppercase text-ink-2">Act 1 · Ship</p>
+              <p className="font-mono text-xs text-ink-2">Act 1 · Ship</p>
               <p className="mt-2 text-base leading-7 text-ink-1">
                 An agent ships like any model: every version goes into a registry and must pass a
                 gate before it moves.
               </p>
             </li>
             <li className="rounded-lg border border-rule bg-bg-1/60 p-6">
-              <p className="font-mono text-xs uppercase text-ink-2">Act 2 · Drift</p>
+              <p className="font-mono text-xs text-ink-2">Act 2 · Drift</p>
               <p className="mt-2 text-base leading-7 text-ink-1">
                 Production drifts. A canary slice and monitoring on four axes, tokens and cost
                 included, catch it before users do.
               </p>
             </li>
             <li className="rounded-lg border border-rule bg-bg-1/60 p-6">
-              <p className="font-mono text-xs uppercase text-ink-2">Act 3 · Recover</p>
+              <p className="font-mono text-xs text-ink-2">Act 3 · Recover</p>
               <p className="mt-2 text-base leading-7 text-ink-1">
                 Rollback is a first-class path back to serving, and every run can be proved after
                 the fact from its traces.
@@ -99,12 +99,12 @@ export default function AgenticMlopsPage() {
       <section className="content-band pt-0">
         <div className="content-inner">
           <details className="group rounded-sm border border-rule bg-bg-1">
-            <summary className="focus-ring flex cursor-pointer items-center gap-2 p-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">
+            <summary className="focus-ring flex cursor-pointer items-center gap-2 p-4 font-mono text-[12px] text-ink-2">
               Watch the walkthrough (45 s, silent)
             </summary>
             <div className="border-t border-[var(--hair)] p-4">
               <video className="w-full rounded-sm" controls preload="none" src="/walkthroughs/atlas-tour-walkthrough.webm" />
-              <p className="mt-2 font-mono text-[10.5px] text-ink-2">The guided tour, seven stops through the lifecycle · recorded from this page, unedited.</p>
+              <p className="mt-2 font-mono text-[12px] text-ink-2">The guided tour, seven stops through the lifecycle · recorded from this page, unedited.</p>
             </div>
           </details>
         </div>

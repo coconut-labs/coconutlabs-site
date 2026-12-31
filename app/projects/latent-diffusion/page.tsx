@@ -48,10 +48,10 @@ export default function LatentDiffusionPage() {
   return (
     <section className="content-band">
       <div className="content-inner max-w-4xl">
-        <p className="font-mono text-xs uppercase text-ink-2">
+        <p className="font-mono text-xs text-ink-2">
           gallery unit · generative core
         </p>
-        <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">
+        <h1 className="mt-5 page-title">
           Latent diffusion mechanics
         </h1>
 
@@ -71,7 +71,7 @@ export default function LatentDiffusionPage() {
 
         {/* the squeeze, computed from the configs */}
         <div className="mt-10 rounded-lg border border-rule bg-bg-1/60 p-5 md:p-7">
-          <h2 className="font-mono text-xs uppercase text-ink-2">the squeeze, in arithmetic</h2>
+          <h2 className="font-mono text-xs text-ink-2">the squeeze, in arithmetic</h2>
           <p className="mt-3 max-w-2xl text-lg leading-8 text-ink-1">
             The autoencoder in <span className="font-mono text-base">{HEAD.name}.yaml</span> lists{" "}
             <span className="font-mono text-base">ch_mult: {HEAD.chMult}</span> and{" "}
@@ -81,16 +81,16 @@ export default function LatentDiffusionPage() {
             last, halving the side each time, so four entries means three halvings and a spatial
             factor of {HEAD.f}. Run a 512x512 RGB image through it:
           </p>
-          <pre className="mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1">
+          <pre className="focus-ring mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1" tabIndex={0}>
 {`image     512 x 512 x 3                     = ${n(HEAD.pixelValues).padStart(9)} numbers
 latent    ${HEAD.latentSide} x ${HEAD.latentSide} x ${HEAD.embedDim}   (512/${HEAD.f} = ${HEAD.latentSide})    = ${n(HEAD.latentValues).padStart(9)} numbers
                                             ${"-".repeat(9)}
 the U-Net denoises the second one, ${HEAD.ratio}x smaller, 1000 times`}
           </pre>
-          <div className="mt-6 overflow-x-auto">
+          <div aria-label="Scrolls sideways on a small screen" className="focus-ring mt-6 overflow-x-auto" role="group" tabIndex={0}>
             <table className="w-full min-w-[34rem] border-collapse font-mono text-sm">
               <thead>
-                <tr className="border-b border-rule text-left text-xs uppercase text-ink-2">
+                <tr className="border-b border-rule text-left text-xs text-ink-2">
                   <th className="py-2 font-normal">autoencoder config</th>
                   <th className="py-2 font-normal">f</th>
                   <th className="py-2 font-normal">latent, 512x512 in</th>
@@ -145,14 +145,14 @@ the U-Net denoises the second one, ${HEAD.ratio}x smaller, 1000 times`}
 
         {/* architecture */}
         <div className="mt-14">
-          <h2 className="font-mono text-xs uppercase text-ink-2">the pipeline, from the code</h2>
+          <h2 className="font-mono text-xs text-ink-2">the pipeline, from the code</h2>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-1">
             Three models, trained in two stages. The autoencoder learns the squeeze first and is
             frozen. The U-Net then learns to predict noise inside that squeezed space, with a text
             or class encoder feeding it context through cross-attention. Sampling walks the schedule
             backwards and decodes once at the end.
           </p>
-          <pre className="mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1">
+          <pre className="focus-ring mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1" tabIndex={0}>
 {`stage 1   AutoencoderKL                                ldm/models/autoencoder.py:278
           Encoder / Decoder                            ldm/modules/diffusionmodules/model.py:344
           image 256x256x3  ->  z 32x32x4  ->  image     f = 8 from ch_mult [1,2,4,4]
@@ -208,7 +208,7 @@ all shapes above are read from configs/latent-diffusion/txt2img-1p4B-eval.yaml`}
           data-testid="honesty-panel"
           className="mt-14 rounded-lg border border-rule bg-bg-1/60 p-5 md:p-7"
         >
-          <h2 className="font-mono text-xs uppercase text-ink-2">
+          <h2 className="font-mono text-xs text-ink-2">
             the claims with no artifact
           </h2>
           <p className="mt-4 max-w-2xl text-xl leading-9 text-ink-0">
@@ -224,10 +224,10 @@ all shapes above are read from configs/latent-diffusion/txt2img-1p4B-eval.yaml`}
             source. So none of the three numbers appear anywhere else on this page, in the gallery
             card, or in the page metadata.
           </p>
-          <div className="mt-7 overflow-x-auto">
+          <div aria-label="Scrolls sideways on a small screen" className="focus-ring mt-7 overflow-x-auto" role="group" tabIndex={0}>
             <table className="w-full min-w-[38rem] border-collapse text-sm">
               <thead>
-                <tr className="border-b border-rule text-left font-mono text-xs uppercase text-ink-2">
+                <tr className="border-b border-rule text-left font-mono text-xs text-ink-2">
                   <th className="py-2 font-normal">claimed, unverified</th>
                   <th className="py-2 font-normal">what the repo actually holds</th>
                   <th className="py-2 font-normal">what would verify it</th>
@@ -277,7 +277,7 @@ all shapes above are read from configs/latent-diffusion/txt2img-1p4B-eval.yaml`}
               ldm/models/diffusion/ddpm.py line 38. That name is misleading and worth flagging: the
               function it selects is linear in the square root of beta, not in beta.
             </p>
-            <pre className="mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1">
+            <pre className="focus-ring mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1" tabIndex={0}>
 {`# ldm/modules/diffusionmodules/util.py:14
 if schedule == "linear":
     betas = (
@@ -309,7 +309,7 @@ sqrt_recipm1_alphas_cumprod   = sqrt(1. / alphas_cumprod - 1)`}
               it. The trained U-Net supplies the second one, and that is the only part of a diffusion
               model the weights are for. Everything around it is fixed arithmetic:
             </p>
-            <pre className="mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1">
+            <pre className="focus-ring mt-6 overflow-x-auto rounded-lg border border-rule bg-bg-2/50 p-6 font-mono text-xs leading-6 text-ink-1" tabIndex={0}>
 {`# ldm/models/diffusion/ddpm.py:195
 def predict_start_from_noise(self, x_t, t, noise):
     return (sqrt_recip_alphas_cumprod[t]   * x_t -
