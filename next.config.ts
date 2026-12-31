@@ -27,7 +27,14 @@ const withMDX = createMDX({
   },
 });
 
+/* The rebrand preview is a plain static export served by a Cloudflare Worker
+   (see wrangler.rebrand.jsonc). Everything else, production included, builds
+   the normal way. Redirects and rewrites do not exist in an export, so
+   scripts/rebrand-static.mjs writes them into Cloudflare's own files. */
+const isStaticPreview = process.env.STATIC_PREVIEW === "1";
+
 const nextConfig: NextConfig = {
+  ...(isStaticPreview ? { output: "export" as const } : {}),
   /* /live is a Cloudflare Worker (the operations surface: uptime, gap
      ledger, the nightly loop). The coconutlabs.org zone is DNS-only and
      Vercel serves it, so a Worker route would never fire; a rewrite is the
@@ -45,6 +52,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    unoptimized: isStaticPreview,
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "motion"],
@@ -53,6 +61,8 @@ const nextConfig: NextConfig = {
      above /research/:slug or the wildcard swallows them. */
   async redirects() {
     return [
+      // Social cards are files now, one per page (app/og/[card]/route.tsx).
+      { source: "/api/og",        destination: "/og/home.png",             permanent: true },
       { source: "/work",          destination: "/projects#tools",          permanent: true },
       // /joinus is retired. It advertised hiring, and there is no hiring:
       // this is one engineer. Contact still takes anything real.
