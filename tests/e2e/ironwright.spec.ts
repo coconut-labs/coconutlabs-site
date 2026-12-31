@@ -18,6 +18,41 @@ test("the page carries the intro and exactly four pack films, all lazy", async (
   await expect(page.locator('video[src^="/ironwright/films/"]')).toHaveCount(4);
 });
 
+test("one command to run it sits above the films, and copies whole", async ({ page }) => {
+  // Clipboard permissions differ per browser, so the test stands in for it.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (t: string) => void ((window as unknown as { copied: string }).copied = t) },
+    });
+  });
+  await page.goto("/projects/ironwright");
+  const bar = page.getByRole("region", { name: "Commands to run Ironwright" });
+  await expect(bar).toHaveText("uvx --from git+https://github.com/ShreyPatel4/ironwright ironwright demo");
+  const top = (await bar.boundingBox())!.y;
+  expect(top).toBeLessThan((await page.locator("video").first().boundingBox())!.y);
+  await page.getByRole("button", { name: "copy", exact: true }).click();
+  await expect(page.getByRole("button", { name: "✓ copied" })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { copied: string }).copied)).toBe(
+    "uvx --from git+https://github.com/ShreyPatel4/ironwright ironwright demo",
+  );
+});
+
+test("on a phone the command scrolls inside its bar and the page fits", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/projects/ironwright");
+  // The page shell clips what sticks out, so the document width alone proves nothing.
+  const bar = page.getByRole("region", { name: "Commands to run Ironwright" });
+  const scrolled = await bar.evaluate((el) => {
+    el.scrollLeft = 9999;
+    return { left: el.scrollLeft, hidden: el.scrollWidth - el.clientWidth };
+  });
+  expect(scrolled.hidden).toBeGreaterThan(0);
+  expect(scrolled.left).toBeGreaterThanOrEqual(scrolled.hidden - 1);
+  const install = page.getByText("uv tool install git+https://github.com/ShreyPatel4/ironwright", { exact: true });
+  const box = (await install.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(375);
+});
+
 test("the honesty notes are present: film-only verticals and the source link", async ({ page }) => {
   await page.goto("/projects/ironwright");
   await page.getByText("Two more films, and why they do not count").click();

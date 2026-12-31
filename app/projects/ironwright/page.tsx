@@ -3,6 +3,7 @@ import Disclosure from "@/components/demos/Disclosure";
 import Steps from "@/components/demos/Steps";
 import { buildMetadata } from "@/lib/seo";
 import Demo from "./Demo";
+import Commands from "./demo/Commands";
 
 export const metadata = buildMetadata({
   title: "Ironwright · Coconut Labs",
@@ -10,6 +11,8 @@ export const metadata = buildMetadata({
     "A company that runs on mainframe files and CSV drops, taken to the point where an AI agent can make a business decision on it, safely. Five industry packs, $0, local.",
   path: "/projects/ironwright",
 });
+
+const RUN_IT = "uvx --from git+https://github.com/ShreyPatel4/ironwright ironwright demo";
 
 const FILMS = [
   {
@@ -58,6 +61,32 @@ export default function IronwrightPage() {
           <span className="mt-3 block text-sm leading-6 text-ink-1">
             Five made-up companies, in your browser. No install, no account.
           </span>
+        </p>
+
+        <p className="mt-8 max-w-2xl text-base leading-7 text-ink-1">
+          Or run one on your own machine. You need git and{" "}
+          <a
+            className="focus-ring text-accent underline decoration-1 underline-offset-2"
+            href="https://docs.astral.sh/uv/"
+          >
+            uv
+          </a>
+          . No clone, no API key, no account.
+        </p>
+        <div className="mt-4 max-w-2xl">
+          <Commands text={RUN_IT} />
+        </div>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-1">
+          It takes one made-up bank from its old files to decisions, and prints what policy refused.
+          No model is called. It writes a folder named{" "}
+          <span className="font-mono text-[13px]">data</span> where you run it, and about 700 MB of
+          packages into uv&rsquo;s cache (Linux, commit cd191f7, 2026-12-30). It does not install the{" "}
+          <span className="font-mono text-[13px]">ironwright</span> command. To get that one, for example
+          to follow a case step by step, run{" "}
+          <span className="font-mono text-[13px] [overflow-wrap:anywhere]">
+            uv tool install git+https://github.com/ShreyPatel4/ironwright
+          </span>
+          .
         </p>
 
         <figure className="mt-10">
@@ -147,14 +176,14 @@ export default function IronwrightPage() {
               Everything runs on a laptop for $0: no Docker, no API keys, no cloud account. The
               lakehouse is PyIceberg on SQLite with DuckDB reads. The agent runs offline by
               default; pointing it at a hosted model is a config change, not a code change. The
-              suite had 9 tests when this page first shipped on 2026-10-13. On 2026-12-28 the{" "}
+              suite had 9 tests when this page first shipped on 2026-10-13. On 2026-12-30 the{" "}
               <a
                 className="focus-ring text-accent underline decoration-1 underline-offset-2"
-                href="https://github.com/ShreyPatel4/ironwright/actions/runs/52334927214"
+                href="https://github.com/ShreyPatel4/ironwright/actions/runs/52851385042"
               >
                 CI run on main
               </a>{" "}
-              (commit 5bf16d5, GitHub-hosted Linux) passed 3,702 tests with 0 failures. It skipped 148,
+              (commit cd191f7, GitHub-hosted Linux) passed 3,797 tests with 0 failures. It skipped 154,
               and 4 more failed as expected.
               GitHub shows the test log only when you are signed in. CI also runs
               all five packs end to end and fails if any eval fails.
@@ -212,7 +241,7 @@ export default function IronwrightPage() {
                 github.com/ShreyPatel4/ironwright
               </a>
               : the engine, the five packs, the tests, and the scripts that rendered these very
-              films from the engine&rsquo;s own exports. Clone it, run{" "}
+              films from the engine&rsquo;s own exports. To run the tests, clone it, run{" "}
               <span className="font-mono text-[13px]">make install</span>, then{" "}
               <span className="font-mono text-[13px]">make test</span>. Tests that need Postgres, an
               object store or a browser are skipped if you do not have them, so your count can
