@@ -36,13 +36,13 @@ From 17 to 20 May we tried to rent a GPU for the next KVWarden experiment. Tries
 
 ## Corrections
 
-**KVWarden.** We published that it cut a quiet tenant's p99 time to first token 26 times, from 1,585 ms to 61.5 ms. That was wrong. It left the first 10 s out of the KVWarden run and kept them in the other one. With the same rule for both, the gap is about 1.3 times, as in the vLLM row above. The pages on this site are corrected. The KVWarden README and PyPI page still show the old comparison.
+**KVWarden.** We published that it cut a quiet tenant's p99 time to first token 26 times, from 1,585 ms to 61.5 ms. That was wrong. It left the first 10 s out of the KVWarden run and kept them in the other one. With the same rule for both, the gap is about 1.3 times, as in the vLLM row above. The pages on this site are corrected. The KVWarden README was corrected on 30 December, after this note went out. On 31 December the PyPI page of 0.1.6 still showed the old comparison.
 
 **mlxd.** Our page described an mlx-lm bug that mixed content between requests as still open. It was fixed upstream in [PR #976](https://github.com/ml-explore/mlx-lm/pull/976), merged on 10 March. The fix is not ours, and the page now says so.
 
 ## What is not finished
 
-**Cache-pressure admission in KVWarden.** The code was parked on 2026-09-04 with two known blockers and a design defect. A fixed version that only records what it would do, off by default, is in review.
+**Cache-pressure admission in KVWarden.** The code was parked on 2026-09-04 with two known blockers and a design defect. A fixed version that only records what it would do, off by default, landed on main on 30 December, after this note went out. On 31 December it was not in a release yet.
 
 **Coconut OS.** Still specification and prototype.
 

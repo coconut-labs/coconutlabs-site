@@ -194,7 +194,7 @@ export default function BenchmarksPage() {
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/blob/main/results/CORRECTIONS.md">
                   results/CORRECTIONS.md
                 </a>
-                <span className="ml-2 text-ink-2">caveats C1 to C7. C7 and the repo README still show the old comparison</span>
+                <span className="ml-2 text-ink-2">caveats C1 to C8. C8 is the correction above, C7 keeps the old table as it was</span>
               </li>
               <li>
                 <a className="focus-ring text-accent underline decoration-1 underline-offset-2" href="https://github.com/coconut-labs/kvwarden/blob/main/docs/launch/gate2_fairness_runbook.md">
