@@ -3,7 +3,7 @@
 This file is loaded automatically by any agent working in this repo. It is
 the operating contract. Deviations are defects.
 
-## Design system is LOCKED (v1.0)
+## Design system is LOCKED (v2.0)
 
 `docs/design-system.md` is the catalog; `styles/tokens.css` is the token
 source. Do not add colors, faces, radii, shadows, or icon libraries. The
@@ -11,7 +11,8 @@ mechanical gate is `npm run lint:design` and it FAILS THE BUILD. If your
 change needs a new token, stop and surface it; do not improvise one.
 
 Non-negotiables you will be linted or reviewed against:
-- Geist + Geist Mono only. One accent. 2px radius (--rad). Glyphs, not icons.
+- Archivo + IBM Plex Mono only. One orange, and it means measured, live or
+  press this. Five grounds, one per project. 2px radius (--rad). Glyphs, not icons.
 - No em dashes in prose. No AI cadence (delve/moreover/leverage-as-verb/
   unlock/paradigm/"not just X but Y"). Plain short sentences.
 - Every number travels with its regime (hardware, n, version, duration).

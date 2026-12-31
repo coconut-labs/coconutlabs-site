@@ -1,29 +1,29 @@
 import { expect, test } from "@playwright/test";
 
-test("header renders the wordmark and the MENU toggle", async ({ page }) => {
+test("header renders the mark, the name and the menu button", async ({ page }) => {
   await page.goto("/");
   const header = page.getByRole("banner");
   await expect(header).toBeVisible();
-  await expect(header.getByRole("link", { name: "coconutlabs" })).toBeVisible();
+  await expect(header.getByRole("link", { name: "Coconut Labs" })).toBeVisible();
 
-  const toggle = header.getByRole("button", { name: "MENU" });
+  const toggle = header.getByRole("button", { name: "Menu" });
   await expect(toggle).toBeVisible();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(toggle).toHaveAttribute("aria-controls", "site-menu");
 });
 
-test("MENU opens the panel with the four column labels and toggles to CLOSE", async ({ page }) => {
+test("Menu opens the panel with the four column labels and toggles to Close", async ({ page }) => {
   await page.goto("/");
   const header = page.getByRole("banner");
   const panel = page.locator("#site-menu");
   await expect(panel).toBeHidden();
 
-  await header.getByRole("button", { name: "MENU" }).click();
-  const closeButton = header.getByRole("button", { name: "CLOSE" });
+  await header.getByRole("button", { name: "Menu" }).click();
+  const closeButton = header.getByRole("button", { name: "Close" });
   await expect(closeButton).toHaveAttribute("aria-expanded", "true");
   await expect(panel).toBeVisible();
 
-  for (const label of ["WORK", "EVIDENCE", "LEARN", "LAB", "WRITE TO US"]) {
+  for (const label of ["Work", "Evidence", "Learn", "Lab", "Write to us"]) {
     await expect(panel.getByText(label, { exact: true })).toBeVisible();
   }
   await expect(panel.getByRole("link", { name: "KVWarden" })).toBeVisible();
@@ -44,17 +44,17 @@ test("MENU opens the panel with the four column labels and toggles to CLOSE", as
 test("Escape closes the panel and returns focus to the toggle", async ({ page }) => {
   await page.goto("/");
   const header = page.getByRole("banner");
-  await header.getByRole("button", { name: "MENU" }).click();
+  await header.getByRole("button", { name: "Menu" }).click();
   await expect(page.locator("#site-menu")).toBeVisible();
 
   await page.keyboard.press("Escape");
   await expect(page.locator("#site-menu")).toBeHidden();
-  await expect(header.getByRole("button", { name: "MENU" })).toBeFocused();
+  await expect(header.getByRole("button", { name: "Menu" })).toBeFocused();
 });
 
 test("menu closes on navigation", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "MENU" }).click();
+  await page.getByRole("button", { name: "Menu" }).click();
   await page.locator("#site-menu").getByRole("link", { name: "All evidence", exact: true }).click();
   await expect(page).toHaveURL(/\/evidence$/);
   await expect(page.locator("#site-menu")).toBeHidden();
@@ -68,16 +68,16 @@ test("footer carries the Steady Cadence row and the baseline row", async ({ page
 
   // Row 1: the letter pitch plus the live signup form.
   await expect(
-    footer.getByText("Steady Cadence · one measured letter: what I shipped and what I got wrong"),
+    footer.getByText("One measured letter: what I shipped and what I got wrong."),
   ).toBeVisible();
   await expect(footer.getByLabel("Email address")).toBeVisible();
-  await expect(footer.getByRole("button", { name: "SUBSCRIBE" })).toBeVisible();
+  await expect(footer.getByRole("button", { name: "Subscribe" })).toBeVisible();
 
   // Row 2: the sitemap. The SAME four columns the header menu renders, from
   // the same lib/nav.ts export; one representative link per kind is asserted.
   const sitemap = footer.getByRole("navigation", { name: "Site map" });
   await expect(sitemap).toBeVisible();
-  for (const col of ["WORK", "EVIDENCE", "LEARN", "LAB"]) {
+  for (const col of ["Work", "Evidence", "Learn", "Lab"]) {
     await expect(sitemap.getByText(col, { exact: true })).toBeVisible();
   }
   await expect(sitemap.getByRole("link", { name: "Working drawings" })).toHaveAttribute(
@@ -145,7 +145,7 @@ test("cadence signup maps the worker's three response shapes", async ({ page }) 
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
   const input = footer.getByLabel("Email address");
-  const submit = footer.getByRole("button", { name: "SUBSCRIBE" });
+  const submit = footer.getByRole("button", { name: "Subscribe" });
   const status = footer.getByTestId("cadence-status");
 
   await expect(status).toHaveAttribute("aria-live", "polite");
@@ -169,26 +169,26 @@ test("theme toggle cycles system, light, dark and persists across reload", async
   const toggle = page.getByTestId("theme-toggle");
   const html = page.locator("html");
 
-  await expect(toggle).toHaveText(/SYSTEM/);
+  await expect(toggle).toHaveText(/System/);
   await expect(html).not.toHaveAttribute("data-theme");
 
   await toggle.click();
-  await expect(toggle).toHaveText(/LIGHT/);
+  await expect(toggle).toHaveText(/Light/);
   await expect(html).toHaveAttribute("data-theme", "light");
 
   await toggle.click();
-  await expect(toggle).toHaveText(/DARK/);
+  await expect(toggle).toHaveText(/Dark/);
   await expect(html).toHaveAttribute("data-theme", "dark");
   expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("dark");
 
   // The no-flash script replays the stored choice before paint.
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "dark");
-  await expect(toggle).toHaveText(/DARK/);
+  await expect(toggle).toHaveText(/Dark/);
 
   // Full cycle: dark returns to system, attribute and storage cleared.
   await toggle.click();
-  await expect(toggle).toHaveText(/SYSTEM/);
+  await expect(toggle).toHaveText(/System/);
   await expect(html).not.toHaveAttribute("data-theme");
   expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe(null);
 });
@@ -204,10 +204,10 @@ test("explicit light theme wins over a dark OS preference", async ({ page }) => 
       getComputedStyle(document.documentElement).getPropertyValue("--bg-0").trim().toLowerCase(),
     );
 
-  expect(await bg()).toBe("#0c0c0e"); // system: follows the OS
+  expect(await bg()).toBe("#130e0a"); // system: follows the OS
   await toggle.click(); // system -> light
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  expect(await bg()).toBe("#f7f7f5"); // forced light despite dark OS
+  expect(await bg()).toBe("#f6f5f4"); // forced light despite dark OS
 });
 
 test("chrome does not overflow at 375px, closed or open", async ({ page }) => {
@@ -218,7 +218,7 @@ test("chrome does not overflow at 375px, closed or open", async ({ page }) => {
     page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
   expect(await noOverflow()).toBe(true);
-  await page.getByRole("button", { name: "MENU" }).click();
+  await page.getByRole("button", { name: "Menu" }).click();
   await expect(page.locator("#site-menu")).toBeVisible();
   expect(await noOverflow()).toBe(true);
 });

@@ -6,7 +6,7 @@ const routes = [
   ["/projects/mlxd", "mlxd"],
   ["/projects/coconut-os", "Coconut OS"],
   ["/evidence", "Evidence"],
-  ["/about", "A small lab for shared inference."],
+  ["/about", "A small lab that shows its work."],
   ["/contact", "Write the lab."],
   ["/colophon", "How this page is made."],
 ] as const;
@@ -58,7 +58,7 @@ test("/projects shows KVWarden + mlxd + Coconut OS + tools section", async ({ pa
   await expect(page.getByRole("heading", { name: "Coconut OS" })).toBeVisible();
   await expect(page.getByText(/tools and experiments/i)).toBeVisible();
   await expect(page.getByText(/Quiet-tenant p99 in a flood: 1\.17× of solo, 1\.56× on FIFO/i)).toBeVisible();
-  await expect(page.getByText(/In research/i).first()).toBeVisible();
+  await expect(page.getByText(/paused · specs and kernel prototypes/i)).toBeVisible();
 });
 
 test("/projects renders project copy, not raw markdown", async ({ page }) => {

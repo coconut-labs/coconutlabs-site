@@ -59,7 +59,7 @@ test("the honesty notes are present: film-only verticals and the source link", a
   await expect(page.getByText("ideation, not evidence", { exact: false })).toBeVisible();
   // The repo went public 2026-10-13; the page links it from the source
   // disclosure. The disclosure is open by default on desktop.
-  await expect(page.locator('a[href="https://github.com/ShreyPatel4/ironwright"]')).toHaveCount(1);
+  await expect(page.locator('details a[href="https://github.com/ShreyPatel4/ironwright"]')).toHaveCount(1);
 });
 
 test("the gallery card exists and routes here", async ({ page }) => {

@@ -1,46 +1,96 @@
 import { expect, test } from "@playwright/test";
 
-test("home renders the full composition in the new order", async ({ page }) => {
+test("home opens on the lab, then one scene per project", async ({ page }) => {
   await page.goto("/");
+  const main = page.getByRole("main");
 
-  // Status strip under the header, leading with the live dot
-  await expect(page.getByText(/commits this week/i)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Software, cut open." })).toBeVisible();
+  await expect(main.getByText(/Coconut Labs builds tools for old data/)).toBeVisible();
+  await expect(main.getByText(/commits this week/i)).toBeVisible();
+  await expect(main.getByRole("link", { name: "Read the latest result" })).toHaveAttribute("href", /^\/evidence\//);
 
-  // Hero: wordmark heading, the measurement claim, both CTAs
-  await expect(page.getByRole("heading", { name: "Coconut Labs" })).toBeVisible();
-  await expect(page.getByText(/quiet tenant keeps its latency/i)).toBeVisible();
-  await expect(page.getByRole("link", { name: /Read the latest result/i }).first()).toBeVisible();
-  await expect(page.getByRole("main").getByRole("link", { name: /The proof page/i })).toBeVisible();
+  const scenes = page.locator(".scene");
+  await expect(scenes).toHaveCount(5);
+  for (const name of ["Ironwright", /^KVWarden/, /^mlxd/, "The smaller pieces run right here."]) {
+    await expect(main.getByRole("heading", { level: 2, name })).toBeVisible();
+  }
+});
 
-  // Plot card carries provenance, not just numbers
-  await expect(page.getByText(/quiet-tenant p99 TTFT/i)).toBeVisible();
-  await expect(page.getByText(/one run per arm · first 10 s left out of all three · n=310 solo, 311 in each flood run/i)).toBeVisible();
+test("each measured scene carries its state and its regime", async ({ page }) => {
+  await page.goto("/");
+  const kv = page.locator(".scene", { hasText: "KVWarden limits" });
+  await expect(kv.getByText("released, v0.1.6 on PyPI")).toBeVisible();
+  await expect(kv.getByText("1× A100, Llama-3.1-8B, vLLM 0.19.1, 300 s, first 10 s left out")).toBeVisible();
+  await expect(kv.getByText("one run per arm, n=310 to 311")).toBeVisible();
 
-  // Stat rail
-  await expect(page.getByText("ratio to solo")).toBeVisible();
-  await expect(page.getByText("fifo vs kvwarden p99")).toBeVisible();
+  const mlxd = page.locator(".scene", { hasText: "mlxd decides" });
+  await expect(mlxd.getByText("v0.1 built, not released")).toBeVisible();
+  await expect(mlxd.getByText("one 60 s run per arm, n=12")).toBeVisible();
+  await expect(mlxd.getByText(/43\.3 seconds/)).toBeVisible();
+});
 
-  // Strips — Projects (three flagships) above Research (rows)
-  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Coconut OS" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Recent results" })).toBeVisible();
+test("the KVWarden switch changes the reading, the words and the colour", async ({ page }) => {
+  await page.goto("/");
+  const kv = page.locator(".scene", { hasText: "KVWarden limits" });
+  const gauge = kv.locator(".ring-gauge");
+  await expect(kv.getByRole("radio", { name: "Limit per user" })).toBeChecked();
+  await expect(gauge.locator(".tick[data-on]")).toHaveCount(62);
+  await expect(gauge).toHaveAttribute("data-live", "");
 
-  // SurfacesStrip: the estate map, every surface named with a real sentence.
-  await expect(page.getByRole("heading", { name: "One lab, several surfaces" })).toBeVisible();
-  await expect(page.getByText("Five doors. Here is what is behind each one.")).toBeVisible();
-  await expect(page.getByRole("main").getByRole("link", { name: /waterline\.coconutlabs\.org/ })).toHaveCount(0);
-  await expect(page.getByRole("main").getByRole("link", { name: /coconutlabs\.org\/live/ })).toHaveAttribute(
-    "href",
-    "/live",
-  );
+  await kv.getByText("No limit", { exact: true }).click();
+  await expect(kv.getByRole("radio", { name: "No limit" })).toBeChecked();
+  await expect(kv.locator(".gauge-value")).toHaveText("81.5");
+  await expect(gauge.locator(".tick[data-on]")).toHaveCount(82);
+  await expect(gauge).not.toHaveAttribute("data-live", "");
+  await expect(kv.getByText(/81\.5 ms at p99/)).toBeVisible();
 
-  // PeopleStrip — names hidden, generic copy used.
-  await expect(page.getByRole("heading", { name: "One engineer, close to the work." })).toBeVisible();
+  // Arrow keys work, because it is a real radio group.
+  await kv.getByRole("radio", { name: "No limit" }).press("ArrowRight");
+  await expect(kv.locator(".gauge-value")).toHaveText("61.5");
+});
 
-  // Contact strip
-  await expect(page.getByText("Building something at this layer?")).toBeVisible();
-  // Scoped to main: the Direction A footer carries its own mailto link.
-  await expect(page.getByRole("main").getByRole("link", { name: /info@coconutlabs.org/i })).toHaveAttribute(
+test("the ring holds still while the scenes move over it", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const box = (i: number) =>
+    page.locator(".scene-ring").nth(i).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return [r.left, r.top, r.width].map(Math.round);
+    });
+  const at0 = await box(0);
+  for (const y of [420, 1300, 2600]) {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+    for (const i of [0, 1, 2, 3, 4]) expect(await box(i), `ring ${i} at ${y}`).toEqual(at0);
+  }
+});
+
+test("on a phone the ring sits in the flow and nothing is wider than the screen", async ({ page }) => {
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(await page.locator(".scene-ring").first().evaluate((el) => getComputedStyle(el).position)).toBe("relative");
+    // Scenes clip themselves, so check the big word on its own.
+    const right = await page.locator(".scene-word").evaluate((h) => {
+      const range = document.createRange();
+      range.selectNodeContents(h);
+      return range.getBoundingClientRect().right;
+    });
+    expect(right).toBeLessThanOrEqual(width);
+  }
+});
+
+test("the plain half: results, surfaces, the lab, a way to write", async ({ page }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { name: "Recent results" })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "One lab, several surfaces" })).toBeVisible();
+  await expect(main.getByRole("link", { name: /waterline\.coconutlabs\.org/ })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: /coconutlabs\.org\/live/ })).toHaveAttribute("href", "/live");
+  // One state per project, everywhere (lib/estate.ts).
+  await expect(main.getByRole("link", { name: /coconutos\.org/ })).toContainText("paused");
+  await expect(main.getByRole("heading", { name: "One engineer, close to the work." })).toBeVisible();
+  await expect(main.getByRole("link", { name: /info@coconutlabs.org/i })).toHaveAttribute(
     "href",
     "mailto:info@coconutlabs.org",
   );

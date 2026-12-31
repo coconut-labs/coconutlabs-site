@@ -14,11 +14,8 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   // All projects force reduced motion. The e2e tier asserts function, not
-  // motion: with the DotField fabric grounding every route, a 60fps canvas
-  // loop on every page under 3-engine parallel load starved the main thread
-  // and made unrelated tests flake (risk-hotpath arm x2, research filter).
-  // Reduced motion stops the loop and lands LiveLog/tape replays on their
-  // final state instantly, which is the state the tests assert anyway.
+  // motion: it lands LiveLog and tape replays on their final state instantly,
+  // which is the state the tests assert anyway.
   projects: [
     {
       name: "chromium",

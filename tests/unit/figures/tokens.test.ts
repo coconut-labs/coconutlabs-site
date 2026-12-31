@@ -91,8 +91,9 @@ describe("the figure ink set", () => {
     // --fig-dim carries 10.5px mono labels, and the light well is the ground it
     // has least room against. Anything under 4.5 here is a legibility defect.
     const ratio = contrastOn(token("light", "ink-2"), token("light", "bg-2"));
+    // 5.45 on the v2 tokens. The ceiling is here so a token edit is noticed.
     expect(ratio).toBeGreaterThanOrEqual(4.5);
-    expect(ratio).toBeLessThan(5);
+    expect(ratio).toBeLessThan(5.5);
   });
 });
 

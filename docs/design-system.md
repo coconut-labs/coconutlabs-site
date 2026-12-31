@@ -1,77 +1,111 @@
-# Coconut Labs Design System — LOCKED v1.1
+# Coconut Labs Design System, v2.0
 
-Locked 2026-08-11, amended 2026-08-19 (v1.1: the figure ground narrowed, and
-the figure ink set, taxonomy, honesty rule and interaction grammar added; see
-section 7). This catalog is the single source of truth for every Coconut Labs
-surface: coconutlabs.org, masterclass, shreypatel, coconutos.org.
-Changes require a version bump here and a note in the commit that bumps it.
-`scripts/design-lint.mjs` enforces the mechanical rules; the visual suite
-(`tests/visual/`) enforces the rendered result.
+v2.0 (2026-12-30) replaces the v1 look. The voice rules, the figure rules and
+the honesty rules carry over unchanged. This catalog is the source of truth for
+coconutlabs.org; the other surfaces (masterclass, shreypatel, coconutos.org)
+are still on v1 until each one is moved. Changes need a version bump here and a
+note in the commit that bumps it. `scripts/design-lint.mjs` enforces the
+mechanical rules and `tests/visual/` the rendered result.
+
+## 0. The idea
+
+The lab opens a system up and labels what is inside. So the site does too. One
+object, a halved coconut seen from the cut side, is on every important screen,
+in the material of the project it stands for.
+
+Five design kits went into it. Each has one job, so the result is one theme and
+not five:
+
+| Kit | Job here |
+|---|---|
+| Origins Of | the base: warm black and cream, one closed ring, quiet type |
+| UX Surgery | the bench: a tick dial, thin readings, one orange that means live or measured |
+| Seguro | the specimen: Ironwright's red field, `label: value` data, one loud word |
+| Rose Petal | the drawing: construction guides and handles left visible, on white |
+| NullMotion | the stage: black, copper light, one large figure per screen, for mlxd |
+
+Left out on purpose: the soft raised surfaces, the page-long scroll effects,
+the custom cursors, and everything that is those studios' own (names, marks,
+copy, jokes).
 
 ## 1. Tokens (authoritative source: styles/tokens.css)
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| --bg-0 | #F7F7F5 | #0C0C0E | page ground |
-| --bg-1 | #FFFFFF | #141417 | card / panel |
-| --bg-2 | #F0F0EA | #101013 | recessed band, code, footer |
-| --bg-3 | #EDEDEA | #17171B | deepest recess |
-| --ink-0 | #0B0B0C | #F2F2F0 | primary text, solid buttons |
-| --ink-1 | #4A4A55 | #A8A8B2 | body text |
-| --ink-2 | #6A6A78 | #82828E | metadata, labels, axis text |
-| --rule | rgba(17,17,17,.12) | rgba(255,255,255,.16) | borders, dividers |
-| --hair | rgba(17,17,17,.06) | rgba(255,255,255,.07) | in-card dividers |
-| --accent | #2440CC | #7D93FF | links, measured series, wordmark second half |
-| --success | #4a7355 | #7fb894 | live/passing status only |
-| --danger | #8f3d2f | #e0836f | failing/baseline-FIFO only |
-| --rad | 2px | 2px | every radius except genuine circles |
-| --measure | 68ch | 68ch | reading column |
-| --space-page-x | clamp(20px,4vw,64px) | same | page gutter |
+| --bg-0 | #F6F5F4 | #130E0A | page ground |
+| --bg-1 | #FFFFFF | #1E1812 | panel |
+| --bg-2 | #ECEAE8 | #18120D | recess, code |
+| --bg-3 | #E3E0DD | #261E17 | deepest recess |
+| --ink-0 | #130E0A | #F3ECE2 | primary text, solid buttons |
+| --ink-1 | #463E37 | #C8BDAF | body text |
+| --ink-2 | #655C54 | #A09384 | metadata |
+| --accent | #AE3D0B | #F26E30 | orange as text or underline |
+| --accent-fill | #D94A10 | #F26E30 | orange as a mark: ticks, bars |
+| --success | #3A6549 | #93B98F | passing status only |
+| --danger | #A3122A | #F28B95 | failing status and corrections only |
+| --rad | 2px | 2px | every radius except the ring |
 
-Both ink-2 values are contrast-corrected (light 4.96:1 on bg-0, dark 4.84:1
-on bg-1 floor). Do not lighten either. There is no accent-2 or accent-3.
+Orange means a measurement of ours, something live, or something to press. A
+baseline (FIFO, solo) is ink, never orange and never red.
 
-## 2. Type
+### Grounds
 
-- Faces: Geist (display + body), Geist Mono (labels, numbers, code). Nothing else.
-- Headings: weight 600, letter-spacing -0.03em, line-height 1.02-1.10.
-- H1 page scale: clamp(30px,4vw,46px). Hero H1 may reach clamp(32px,5vw,54px).
-- Section h2: clamp(1.6rem,3vw,2.4rem). Card h3: 16-19px weight 600.
-- Body: 16.5px / 1.65 in --ink-1 (post prose) or --ink-0 (short UI copy).
-- Labels: mono 10.5-11px uppercase, tracking 0.1-0.16em, --ink-2.
-- Large numbers: 24-34px weight 600, tracking -0.03em; unit suffix 12-14px --ink-2.
+`.ground.ground-<name>` re-scopes the same token names for its subtree, in both
+schemes. A component does not know which ground it is on.
 
-## 3. Spacing and shape
+| Ground | Page colour | Whose |
+|---|---|---|
+| ink | #130E0A | the lab: header, footer, hero, Coconut OS |
+| red | #B90B1B | Ironwright |
+| bench | #E3E4E8 | KVWarden |
+| copper | #0B0908 | mlxd |
+| white | #F7F7F8 | demos, drawings, the 404 |
 
-- Grid gaps and paddings on Tailwind steps; page gutter via --space-page-x.
-- Cards: bg-1, 1px --rule border, --rad, padding 20-24px.
-- Stat rails: cells separated by 1px --rule via gap-px on a --rule background.
-- No shadows except --shadow-soft/--shadow-paper on elevated cards.
-- No gradients, no glassmorphism, no text shadows, no animated backgrounds
-  (sole exception: the §5 DotField ground system).
+A project keeps its ground everywhere it has a hero or a tile. Reading pages
+use the reader's own scheme and no ground.
 
-## 4. Iconography and glyphs
+`@theme inline` in app/globals.css is load-bearing: without it Tailwind
+utilities read the value a token had on `:root` and grounds do nothing.
 
-No icon libraries. The full set: ● live/status dot, ○ open slot, ✓ pass,
-✕ fail (always beside a text label, never color-only), → forward link,
-← back link, ↗ external link, · separator, § only in legal/spec contexts.
+## 2. The ring (lib/brand/ring.ts)
+
+Outer circle R 100. Hollow r 66, centre 13 right and 3 up. Frame 212 units.
+Flat (`Mark`), dial (`RingGauge`), drawing (`RingConstruction`), specimen
+(`RingSpecimen`) and the three renders in `public/brand/` all use these numbers,
+so they register to the pixel. The dial maps 0 to 100 ms clockwise from the top,
+one tick per millisecond.
+
+Do not put a photo in it, spin it, or use it as a bullet.
+
+## 3. Type
+
+- Archivo for everything read, IBM Plex Mono for code, specimen data and the
+  small print under a number. Both are OFL and self-hosted by next/font.
+- Headings weight 500, tracking -0.02 to -0.045em, tighter as they grow.
+- `.loud` (width 125, weight 800, capitals): one word per page at most.
+- `.reading` (weight 300, tabular): numbers that are the point of the screen.
+- Labels are sentence case. No tracked capitals. Nothing under 12px in HTML.
+- Body 17px / 1.65 in posts, measure 68ch.
+
+## 4. Shape and space
+
+- Rows with a hairline between them, not cards. A panel (bg-1, 1px rule) is for
+  something you operate or a table of artifacts.
+- No shadows, gradients, blur or glass. Print grain on the red ground only.
+- No eyebrow above a title that says the same thing as the title.
+- No icon libraries. Glyphs: ● live, ○ open, ✓ pass, ✕ fail, always with a word.
 
 ## 5. Motion
 
-- UI transitions under 200ms, opacity/transform only.
-- prefers-reduced-motion collapses all motion (global clamp in tokens.css).
-- Brand-motion exceptions (KernelSilk, kernel-tail, DotField): pause
-  offscreen and on hidden tabs, render a static frame under reduced motion,
-  opacity/transform-class motion only (canvas alpha/radius/displacement
-  counts). DotField is the one sanctioned background system: the dot
-  fabric runs as the site-wide ground (fixed viewport canvas, world-space
-  grid that scrolls with the page) with route-keyed variants chosen in
-  FieldGround: home = full fabric (wave, gravity, ripples), benchmarks =
-  metronome tick on the accent subset, cadence = downward ledger wave,
-  drawings = fine graph paper, research posts = faintest reading room,
-  all other routes = quiet default. Same physics, same reduced-motion
-  static frame, only coefficients differ. Alphas kept low so text
-  contrast never moves. No background outside this system may animate.
+- Scenes (`components/brand/Scene.tsx`): the ring is `position: fixed` inside a
+  section with `clip-path: inset(0)`, so scrolling cuts it from one material to
+  the next. CSS only. An ancestor with a transform breaks it.
+- One entry per scene, and it is what that thing does: the specimen gets its
+  labels, the dial takes its reading, the drawing is drawn. Up to 1400 ms, once.
+- Controls answer in under 200 ms. The dial's change of reading takes 900 ms.
+- Reduced motion: everything is complete on load, and the reading changes at
+  once. Without script everything is visible.
+- Under 900px wide or 560px tall the ring sits in the flow above the text.
 
 ## 6. Voice (enforced in copy review, linted where mechanical)
 
@@ -83,12 +117,12 @@ No icon libraries. The full set: ● live/status dot, ○ open slot, ✓ pass,
 
 ## 7. Component idioms
 
-- Status strip: mono 10.5px row under the header, ● leading, · separated.
-- Plot card: caption row (series left, conditions right), bars, hairline-topped
-  provenance footnote linking /benchmarks.
-- Honesty panel: danger-bordered card titled "what this does not show".
+- Specs (`components/brand/Specs.tsx`): `label: value` rows. A project's state
+  word comes from `lib/estate.ts` and nowhere else.
+- Plot card: series left, conditions right, bars, then the provenance line.
+- Honesty panel: danger-bordered panel titled "what this does not show".
 - Reproduce bar: mono command + copy button that swaps to "✓ copied" for 1.4s.
-- Dark plate: #0C0C0E contained figure ground for **working drawings and brand
+- Dark plate: #130E0A contained figure ground for **working drawings and brand
   marks** in both themes, with a mono caption bottom-left. v1.1 narrowed this
   from "diagrams" to "working drawings": the plate pins its inks (see
   `components/drawings/inks.ts`) so a drawing looks identical in light and
@@ -141,7 +175,9 @@ No icon libraries. The full set: ● live/status dot, ○ open slot, ✓ pass,
   (threshold 0 matters: pixelmatch's default 0.2 ignores low-contrast
   changes and once passed a whole dark-theme background swap). Motion
   disabled via reduced motion; fonts awaited; deviceScaleFactor 1.
-- The home status strip shows two counts that the nightly job rewrites. The
+- The home hero shows two counts that the nightly job rewrites. The
   spec pins those two numbers (`data-nightly`) and compares everything else.
 - Baseline update is a deliberate act: `npm run test:visual -- --update-snapshots`
   plus a commit message explaining what changed visually and why.
+- The committed baselines are still v1. They are retaken when v2 goes to
+  coconutlabs.org, not before, so `main` keeps a working gate until then.
