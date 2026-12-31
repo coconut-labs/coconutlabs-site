@@ -163,51 +163,50 @@ test("cadence signup maps the worker's three response shapes", async ({ page }) 
   await expect(status).toHaveText("That did not go through. Check the address and try once more.");
 });
 
-test("theme toggle cycles system, light, dark and persists across reload", async ({ page }) => {
+for (const os of ["light", "dark"] as const) {
+  test(`every press of the theme button changes the page, starting from a ${os} OS`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: os });
+    await page.goto("/");
+    const toggle = page.getByTestId("theme-toggle");
+    const html = page.locator("html");
+    const other = os === "light" ? "dark" : "light";
+
+    // The ground colour of everything that paints one: page, header, scenes.
+    const grounds = () =>
+      page.evaluate(() =>
+        [document.body, ...document.querySelectorAll(".ground")].map((el) => getComputedStyle(el).backgroundColor),
+      );
+
+    // The scheme in force is on the page before anyone picks, and the button
+    // names the one it goes to.
+    await expect(html).toHaveAttribute("data-theme", os);
+    await expect(toggle).toHaveText(new RegExp(other, "i"), { useInnerText: true });
+    const first = await grounds();
+    expect(first.length).toBeGreaterThan(6);
+
+    await toggle.click();
+    await expect(html).toHaveAttribute("data-theme", other);
+    const second = await grounds();
+    second.forEach((colour, i) => expect(colour, `ground ${i} did not change`).not.toBe(first[i]));
+
+    // The choice survives a reload and beats the OS.
+    await page.reload();
+    await expect(html).toHaveAttribute("data-theme", other);
+    expect(await grounds()).toEqual(second);
+
+    await toggle.click();
+    await expect(html).toHaveAttribute("data-theme", os);
+    expect(await grounds()).toEqual(first);
+  });
+}
+
+test("the page follows the OS until the reader picks", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
-  const toggle = page.getByTestId("theme-toggle");
   const html = page.locator("html");
-
-  await expect(toggle).toHaveText(/System/);
-  await expect(html).not.toHaveAttribute("data-theme");
-
-  await toggle.click();
-  await expect(toggle).toHaveText(/Light/);
   await expect(html).toHaveAttribute("data-theme", "light");
-
-  await toggle.click();
-  await expect(toggle).toHaveText(/Dark/);
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("dark");
-
-  // The no-flash script replays the stored choice before paint.
-  await page.reload();
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  await expect(toggle).toHaveText(/Dark/);
-
-  // Full cycle: dark returns to system, attribute and storage cleared.
-  await toggle.click();
-  await expect(toggle).toHaveText(/System/);
-  await expect(html).not.toHaveAttribute("data-theme");
-  expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe(null);
-});
-
-test("explicit light theme wins over a dark OS preference", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/");
-  const toggle = page.getByTestId("theme-toggle");
-
-  // Lowercased: the production CSS minifier lowercases hex literals.
-  const bg = () =>
-    page.evaluate(() =>
-      getComputedStyle(document.documentElement).getPropertyValue("--bg-0").trim().toLowerCase(),
-    );
-
-  expect(await bg()).toBe("#130e0a"); // system: follows the OS
-  await toggle.click(); // system -> light
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  expect(await bg()).toBe("#f6f5f4"); // forced light despite dark OS
+  await expect(html).toHaveAttribute("data-theme", "dark");
 });
 
 test("chrome does not overflow at 375px, closed or open", async ({ page }) => {

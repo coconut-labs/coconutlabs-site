@@ -53,16 +53,20 @@ baseline (FIFO, solo) is ink, never orange and never red.
 `.ground.ground-<name>` re-scopes the same token names for its subtree, in both
 schemes. A component does not know which ground it is on.
 
-| Ground | Page colour | Whose |
-|---|---|---|
-| ink | #130E0A | the lab: header, footer, hero, Coconut OS |
-| red | #B90B1B | Ironwright |
-| bench | #E3E4E8 | KVWarden |
-| copper | #0B0908 | mlxd |
-| white | #F7F7F8 | demos, drawings, the 404 |
+| Ground | Light | Dark | Whose |
+|---|---|---|---|
+| ink | #EDE8E1 | #130E0A | the lab: header, footer, hero, Coconut OS |
+| red | #B90B1B | #22070A | Ironwright |
+| bench | #E3E4E8 | #15161A | KVWarden |
+| copper | #F2E4D8 | #0B0908 | mlxd |
+| white | #F7F7F8 | #0C0D10 | demos, drawings, the 404 |
 
 A project keeps its ground everywhere it has a hero or a tile. Reading pages
 use the reader's own scheme and no ground.
+
+The theme button has two states, and one press changes every ground on the
+page. tests/e2e/shell.spec.ts checks each of them. A ground that looks the same
+in both schemes is a bug.
 
 `@theme inline` in app/globals.css is load-bearing: without it Tailwind
 utilities read the value a token had on `:root` and grounds do nothing.

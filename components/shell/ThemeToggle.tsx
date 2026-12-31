@@ -1,73 +1,66 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { CHROME } from "@/lib/brand/chrome";
 
-/* Three-state theme control, header chrome. Cycles system → light → dark on
-   one 44px button: glyph + visible label, styled to sit beside Menu.
-   "light"/"dark" set data-theme on <html> (tokens.css overrides key off it)
-   and persist to localStorage("theme"); "system" removes both so the
-   prefers-color-scheme media block takes over again. The inline script in
-   app/layout.tsx replays the stored choice before first paint, so this
-   component only has to keep the attribute and the label in sync after
-   hydration. First render always says System; the mount effect adopts the
-   stored value, which matches what the no-flash script already painted. */
+/* Light or dark, one button. Every press changes what is on screen: the old
+   three-step cycle (system, light, dark) always had one press that did
+   nothing, because "system" already was one of the other two.
 
-type Theme = "system" | "light" | "dark";
+   The scheme in force is always on <html data-theme>. The no-flash script in
+   app/layout.tsx puts it there before first paint, from the reader's stored
+   choice or else the OS. The label comes from CSS keyed off that attribute,
+   so it is right before hydration and cannot drift from the page. */
 
-const ORDER: Theme[] = ["system", "light", "dark"];
+function apply(theme: "light" | "dark") {
+  document.documentElement.setAttribute("data-theme", theme);
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.setAttribute("content", CHROME[theme]);
+  }
+}
 
-const GLYPH: Record<Theme, string> = { system: "◐", light: "○", dark: "●" };
-
-const LABEL: Record<Theme, string> = { system: "System", light: "Light", dark: "Dark" };
-
-function apply(theme: Theme) {
-  const root = document.documentElement;
-  if (theme === "system") {
-    root.removeAttribute("data-theme");
-  } else {
-    root.setAttribute("data-theme", theme);
+function stored(): string | null {
+  try {
+    return localStorage.getItem("theme");
+  } catch {
+    return null;
   }
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("system");
-
-  // Adopt the persisted choice after hydration. Reading localStorage during
-  // render would mismatch the server markup.
+  // Until the reader picks, keep following the OS if it changes.
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem("theme");
-      if (stored === "light" || stored === "dark") setTheme(stored);
-    } catch {
-      /* storage unavailable: stay on system */
-    }
+    const os = window.matchMedia("(prefers-color-scheme: dark)");
+    const follow = () => {
+      if (!stored()) apply(os.matches ? "dark" : "light");
+    };
+    os.addEventListener("change", follow);
+    return () => os.removeEventListener("change", follow);
   }, []);
 
-  const cycle = () => {
-    const next: Theme = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length] ?? "system";
-    setTheme(next);
+  const flip = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     apply(next);
     try {
-      if (next === "system") {
-        localStorage.removeItem("theme");
-      } else {
-        localStorage.setItem("theme", next);
-      }
+      localStorage.setItem("theme", next);
     } catch {
-      /* storage unavailable: attribute still applied for this page view */
+      /* storage unavailable: still applied for this page view */
     }
   };
 
   return (
     <button
-      aria-label={`Theme: ${LABEL[theme].toLowerCase()}. Switch theme`}
       className="focus-ring flex min-h-[44px] cursor-pointer items-center gap-[8px] rounded-sm px-[2px] py-[6px] text-[15px] text-ink-1"
       data-testid="theme-toggle"
-      onClick={cycle}
+      onClick={flip}
       type="button"
     >
-      <span aria-hidden="true">{GLYPH[theme]}</span>
-      {LABEL[theme]}
+      <span className="to-dark">
+        <span aria-hidden="true">● </span>Dark<span className="sr-only"> theme</span>
+      </span>
+      <span className="to-light">
+        <span aria-hidden="true">○ </span>Light<span className="sr-only"> theme</span>
+      </span>
     </button>
   );
 }

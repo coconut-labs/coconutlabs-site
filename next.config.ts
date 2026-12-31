@@ -28,7 +28,7 @@ const withMDX = createMDX({
 });
 
 /* The rebrand preview is a plain static export served by a Cloudflare Worker
-   (see wrangler.rebrand.jsonc). Everything else, production included, builds
+   (see workers/rebrand). Everything else, production included, builds
    the normal way. Redirects and rewrites do not exist in an export, so
    scripts/rebrand-static.mjs writes them into Cloudflare's own files. */
 const isStaticPreview = process.env.STATIC_PREVIEW === "1";

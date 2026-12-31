@@ -1,8 +1,8 @@
 /* Coconut Labs tokens, v2.0. The catalog is docs/design-system.md.
 
    Two schemes and five grounds. A scheme (light or dark) is what the reader
-   picks. A ground is what a section is made of: it re-scopes the same token
-   names for its subtree, so any component dropped on a ground adapts without
+   picks. A ground is what a section is made of, in both schemes: it re-scopes
+   the same token names for its subtree, so any component dropped on a ground adapts without
    knowing which one it is on. Token names are unchanged from v1, which is why
    the demo pages did not have to be rewritten. */
 
@@ -80,16 +80,35 @@
 }
 
 /* ---- grounds ----------------------------------------------------------
-   Fixed in both schemes. The selector doubles the class so it outranks the
-   scheme blocks above whatever the source order. */
+   Each one has a light and a dark version, so the theme button changes the
+   whole page and not only the parts between scenes. The no-flash script in
+   app/layout.tsx always puts the scheme in force on <html>, so the attribute
+   is the only switch needed here. Without script a ground stays light. */
 
 .ground {
   background: var(--bg-0);
   color: var(--ink-0);
 }
 
-/* The lab. Warm black, the header and footer of every page. */
+/* The lab. Stone by day, warm black by night. Also the header and footer. */
 .ground.ground-ink {
+  color-scheme: light;
+  --bg-0: #EDE8E1;
+  --bg-1: #F8F5F0;
+  --bg-2: #E4DED5;
+  --bg-3: #DAD3C8;
+  --ink-0: #130E0A;
+  --ink-1: #463E37;
+  --ink-2: #5D544C;
+  --rule: rgba(19, 14, 10, 0.2);
+  --hair: rgba(19, 14, 10, 0.1);
+  --accent: #A53A0A;
+  --accent-fill: #D94A10;
+  --success: #355E43;
+  --danger: #A3122A;
+}
+
+:root[data-theme="dark"] .ground.ground-ink {
   color-scheme: dark;
   --bg-0: #130E0A;
   --bg-1: #1E1812;
@@ -106,7 +125,8 @@
   --danger: #F28B95;
 }
 
-/* Ironwright. The specimen on a red field. No orange here: it would vanish. */
+/* Ironwright. The specimen on a red field, or on the same red gone cold.
+   No orange here: it would vanish. */
 .ground.ground-red {
   color-scheme: dark;
   --bg-0: #B90B1B;
@@ -122,6 +142,23 @@
   --accent-fill: #F8DCAC;
   --success: #FFF3D6;
   --danger: #FFF3D6;
+}
+
+:root[data-theme="dark"] .ground.ground-red {
+  color-scheme: dark;
+  --bg-0: #22070A;
+  --bg-1: #34090E;
+  --bg-2: #1A0507;
+  --bg-3: #430C13;
+  --ink-0: #FFEDE0;
+  --ink-1: #F0CDBF;
+  --ink-2: #D7A597;
+  --rule: rgba(255, 237, 224, 0.24);
+  --hair: rgba(255, 237, 224, 0.12);
+  --accent: #FF8A73;
+  --accent-fill: #E23B3B;
+  --success: #FFEDE0;
+  --danger: #FFEDE0;
 }
 
 /* KVWarden. The bench: cool grey, so one orange reading is the only colour. */
@@ -142,8 +179,42 @@
   --danger: #A3122A;
 }
 
-/* mlxd. Black stage, copper light. */
+:root[data-theme="dark"] .ground.ground-bench {
+  color-scheme: dark;
+  --bg-0: #15161A;
+  --bg-1: #1F2127;
+  --bg-2: #101115;
+  --bg-3: #2A2C34;
+  --ink-0: #ECEDF1;
+  --ink-1: #BDC0C9;
+  --ink-2: #9498A3;
+  --rule: rgba(236, 237, 241, 0.2);
+  --hair: rgba(236, 237, 241, 0.1);
+  --accent: #F26E30;
+  --accent-fill: #F26E30;
+  --success: #93B98F;
+  --danger: #F28B95;
+}
+
+/* mlxd. Copper, on a pale plate or a black stage. */
 .ground.ground-copper {
+  color-scheme: light;
+  --bg-0: #F2E4D8;
+  --bg-1: #FBF3EB;
+  --bg-2: #E8D7C8;
+  --bg-3: #DECAB8;
+  --ink-0: #1C100A;
+  --ink-1: #523D31;
+  --ink-2: #6A5345;
+  --rule: rgba(28, 16, 10, 0.2);
+  --hair: rgba(28, 16, 10, 0.1);
+  --accent: #8F3E17;
+  --accent-fill: #B5562A;
+  --success: #355E43;
+  --danger: #A3122A;
+}
+
+:root[data-theme="dark"] .ground.ground-copper {
   color-scheme: dark;
   --bg-0: #0B0908;
   --bg-1: #17110E;
@@ -160,7 +231,7 @@
   --danger: #F28B95;
 }
 
-/* Demos and drawings. White, with the construction lines left in. */
+/* Demos and drawings, with the construction lines left in. */
 .ground.ground-white {
   color-scheme: light;
   --bg-0: #F7F7F8;
@@ -169,13 +240,40 @@
   --bg-3: #E2E2E5;
   --ink-0: #0E0E10;
   --ink-1: #44454B;
-  --ink-2: #62656C;
-  --rule: rgba(14, 14, 16, 0.18);
-  --hair: rgba(14, 14, 16, 0.09);
+  --ink-2: #5E6168;
+  --rule: rgba(14, 14, 16, 0.2);
+  --hair: rgba(14, 14, 16, 0.1);
   --accent: #AE3D0B;
   --accent-fill: #D94A10;
+  --success: #3A6549;
+  --danger: #A3122A;
   --guide: #8A9098;
   --handle: #E5484D;
+}
+
+:root[data-theme="dark"] .ground.ground-white {
+  color-scheme: dark;
+  --bg-0: #0C0D10;
+  --bg-1: #16181D;
+  --bg-2: #08090B;
+  --bg-3: #20232A;
+  --ink-0: #F2F3F5;
+  --ink-1: #B9BCC4;
+  --ink-2: #8F939D;
+  --rule: rgba(242, 243, 245, 0.2);
+  --hair: rgba(242, 243, 245, 0.1);
+  --accent: #F26E30;
+  --accent-fill: #F26E30;
+  --success: #93B98F;
+  --danger: #F28B95;
+  --guide: #5E6470;
+  --handle: #FF6B6F;
+}
+
+/* The theme button names the scheme it goes to. */
+:root[data-theme="dark"] .to-dark,
+:root:not([data-theme="dark"]) .to-light {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

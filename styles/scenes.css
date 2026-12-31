@@ -572,3 +572,39 @@
 .specimen-tile .notes {
   display: none;
 }
+
+/* ---- preview only: the seed switch ------------------------------------ */
+
+.seed-switch {
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: var(--rad);
+  bottom: 1rem;
+  display: flex;
+  font-size: 14px;
+  padding-left: 0.85rem;
+  position: fixed;
+  right: 1rem;
+  z-index: 40;
+}
+
+.seed-switch span {
+  color: var(--ink-1);
+  padding-right: 0.35rem;
+}
+
+.seed-switch a {
+  align-items: center;
+  color: var(--ink-1);
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 40px;
+}
+
+.seed-switch a[aria-current] {
+  background: var(--ink-0);
+  color: var(--bg-0);
+  font-weight: 500;
+}

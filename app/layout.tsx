@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { Footer } from "@/components/shell/Footer";
 import { Header } from "@/components/shell/Header";
+import { SeedSwitch } from "@/components/shell/SeedSwitch";
+import { CHROME } from "@/lib/brand/chrome";
 import { buildMetadata } from "@/lib/seo";
 import { archivo, plexMono } from "./fonts";
 import "./globals.css";
@@ -17,11 +19,14 @@ export const metadata: Metadata = {
   },
 };
 
-/* The header is the same warm black in both schemes, so the browser chrome
-   above it is too. */
+/* The browser chrome matches the header in either scheme. ThemeToggle keeps it
+   right after a press. */
 export const viewport: Viewport = {
   colorScheme: "light dark",
-  themeColor: "#130E0A",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: CHROME.light },
+    { media: "(prefers-color-scheme: dark)", color: CHROME.dark },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -33,15 +38,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body>
         {/* No-flash theme replay. Parser-blocking and first in the document
-            body, so a stored explicit theme lands on <html> before anything
-            paints. App Router owns <head>, and React does not hoist inline
+            body, so the scheme (the stored choice, or else the OS) is on <html>
+            before anything paints. App Router owns <head>, and React does not hoist inline
             scripts, so first-in-body is the earliest slot we control; it
             runs before first paint of any content below it. Kept tiny and
             try/wrapped: storage can be unavailable (private mode). */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})();',
+              '(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();',
           }}
         />
         <a className="skip-link" href="#main">
@@ -52,7 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="main">{children}</main>
           <Footer />
           {/* Vercel serves the script this loads, so it 404s anywhere else. */}
-          {process.env.STATIC_PREVIEW === "1" ? null : <Analytics />}
+          {process.env.STATIC_PREVIEW === "1" ? <SeedSwitch /> : <Analytics />}
         </div>
       </body>
     </html>

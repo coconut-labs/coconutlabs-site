@@ -1,0 +1,15 @@
+// The router on rebrand.coconutlabs.org. Deploy it with scripts/rebrand-deploy.mjs.
+// Production is Vercel and is not touched by this file.
+{
+  "name": "coconutlabs-rebrand",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "rebrand.coconutlabs.org", "custom_domain": true }],
+  // One line per seed that has been deployed.
+  "services": [{ "binding": "SEED_1", "service": "coconutlabs-seed-1" }],
+  // What a visitor gets who has not picked. IRONWRIGHT_ORIGIN is given at deploy.
+  "vars": { "LIVE_SEED": "1" }
+}
