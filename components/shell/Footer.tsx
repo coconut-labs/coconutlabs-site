@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HOSTNAME_RAIL, NAV_COLUMNS } from "@/lib/nav";
-import { Mark } from "@/components/brand/Mark";
+import { Mark } from "@seed/brand";
 import { CadenceSignup } from "./CadenceSignup";
 
 /* The footer, on the lab's own ground in both schemes. Four rows:

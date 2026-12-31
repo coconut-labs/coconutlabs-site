@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { CHROME } from "@/lib/brand/chrome";
+import { CHROME } from "@seed/brand";
 
 /* Light or dark, one button. Every press changes what is on screen: the old
    three-step cycle (system, light, dark) always had one press that did

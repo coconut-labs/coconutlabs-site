@@ -5,14 +5,21 @@ import { useEffect, useRef, useState } from "react";
 import { RingGauge } from "@/components/brand/RingGauge";
 import { Scene } from "@/components/brand/Scene";
 import { Specs } from "@/components/brand/Specs";
+import { KVWARDEN } from "@/lib/claims";
 import { STATE } from "@/lib/estate";
 
-/* The canonical run: quiet-tenant p99 time to first token, 1x A100,
-   Llama-3.1-8B, vLLM 0.19.1, 300 s, first 10 s left out of every arm. */
-const SOLO = 52.4;
+const SOLO = KVWARDEN.alone;
 const ARMS = {
-  off: { ms: 81.5, name: "No limit", note: "First come, first served. That is 1.56× the quiet user’s wait with the GPU to itself." },
-  on: { ms: 61.5, name: "Limit per user", note: "That is 1.17× its wait with the GPU to itself. The price: 68% of the heavy user’s requests were refused." },
+  off: {
+    ms: KVWARDEN.noLimit,
+    name: "No limit",
+    note: `First come, first served. That is ${KVWARDEN.noLimitRatio} the quiet user’s wait with the GPU to itself.`,
+  },
+  on: {
+    ms: KVWARDEN.withLimit,
+    name: "Limit per user",
+    note: `That is ${KVWARDEN.withLimitRatio} its wait with the GPU to itself. The price: ${KVWARDEN.refused} of the heavy user’s requests were refused.`,
+  },
 } as const;
 type Arm = keyof typeof ARMS;
 
@@ -82,8 +89,8 @@ export function KvwardenScene() {
           className="mt-4 max-w-[30rem]"
           items={[
             { label: "state", value: STATE.kvwarden },
-            { label: "measured on", value: "1× A100, Llama-3.1-8B, vLLM 0.19.1, 300 s, first 10 s left out" },
-            { label: "sample", value: "one run per arm, n=310 to 311" },
+            { label: "measured on", value: KVWARDEN.regime },
+            { label: "sample", value: KVWARDEN.sample },
           ]}
         />
         <div className="mt-7 flex flex-wrap gap-3">

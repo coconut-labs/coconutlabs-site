@@ -1,20 +1,12 @@
-import { BenchScene } from "@/components/home/BenchScene";
-import { HeroScene } from "@/components/home/HeroScene";
-import { IronwrightScene } from "@/components/home/IronwrightScene";
-import { KvwardenScene } from "@/components/home/KvwardenScene";
 import { RecentResults, Surfaces, TheLab } from "@/components/home/LabSections";
-import { MlxdScene } from "@/components/home/MlxdScene";
+import { Home } from "@seed/home";
 
-/* Five scenes with one ring held still behind them, then the plain part.
-   Order is priority: Ironwright is the thing we most want a stranger to run. */
+/* The seed's own opening, then the plain part every seed shares. Order is
+   priority: Ironwright is the thing we most want a stranger to run. */
 export default function HomePage() {
   return (
     <>
-      <HeroScene />
-      <IronwrightScene />
-      <KvwardenScene />
-      <MlxdScene />
-      <BenchScene />
+      <Home />
       <RecentResults />
       <Surfaces />
       <TheLab />

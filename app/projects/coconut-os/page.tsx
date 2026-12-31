@@ -1,9 +1,9 @@
-import { RingConstruction } from "@/components/brand/RingConstruction";
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { loadProject } from "@/lib/content";
 import { STATE } from "@/lib/estate";
 import { Markdown } from "@/lib/markdown";
 import { buildMetadata } from "@/lib/seo";
+import { SeedObject } from "@seed/object";
 
 export const metadata = buildMetadata({
   title: "Coconut OS · Coconut Labs",
@@ -15,11 +15,11 @@ export default async function CoconutOsPage() {
   const project = await loadProject("coconut-os");
   return (
     <>
-      {/* Only a drawing, because that is what it is: specs and prototypes. */}
+      {/* In seed 1 this is only a drawing, because that is what it is: specs and prototypes. */}
       <ProjectHero
         ground="ink"
         name={project.name}
-        ring={<RingConstruction />}
+        ring={<SeedObject detail eager of="coconut-os" />}
         specs={[
           { label: "state", value: STATE.coconutOs },
           { label: "what exists", value: "specs and kernel prototypes, nothing to install" },

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IRONWRIGHT_APP } from "@/lib/seed";
 import { buildMetadata } from "@/lib/seo";
 import Commands from "./Commands";
 import Replay from "./Replay";
@@ -42,7 +43,18 @@ export default function IronwrightDemoPage() {
         </p>
         <p className="mt-3 max-w-2xl text-base leading-7 text-ink-1">
           This page plays back one run of the engine. Nothing runs on a server, and nothing you
-          click is sent anywhere by the demo. It is not the hosted version, which does not exist yet.
+          click is sent anywhere by the demo.{" "}
+          {IRONWRIGHT_APP ? (
+            <>
+              The running version is{" "}
+              <a className="link focus-ring" href={IRONWRIGHT_APP}>
+                the live demo
+              </a>
+              .
+            </>
+          ) : (
+            "It is not the hosted version, which does not exist yet."
+          )}
         </p>
 
         <div className="mt-10">

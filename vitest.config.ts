@@ -12,6 +12,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      "@seed": fileURLToPath(new URL("./seeds/1", import.meta.url)),
       "@": fileURLToPath(new URL(".", import.meta.url)),
     },
   },

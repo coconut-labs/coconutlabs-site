@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { PREVIEW } from "../preview";
 
 test("every page's social card exists and is an image", async ({ request }) => {
   for (const route of ["/", "/projects", "/evidence/2026-in-review"]) {
@@ -12,6 +13,7 @@ test("every page's social card exists and is an image", async ({ request }) => {
 });
 
 test("a card cannot be made for a page that does not exist", async ({ request }) => {
+  test.skip(PREVIEW, "Cloudflare answers 301");
   expect((await request.get("/og/anything-you-like.png")).status()).toBe(404);
   // The old address took any title from the query string.
   const old = await request.get("/api/og?title=Anything", { maxRedirects: 0 });

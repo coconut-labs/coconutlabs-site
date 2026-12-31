@@ -3,6 +3,7 @@ import { RingRender } from "@/components/brand/RingRender";
 import { Scene } from "@/components/brand/Scene";
 import { loadEvidenceFeed } from "@/lib/content";
 import { getRepoSignals } from "@/lib/github";
+import { HEADLINE } from "@/seeds/1/headline";
 
 /* The counts come from the nightly signals snapshot, so the pixel gate pins
    them (data-nightly, tests/visual/visual.spec.ts). Dates are absolute. */
@@ -19,7 +20,7 @@ export async function HeroScene() {
     >
       <div className="scene-copy">
         <h1 className="display" id="hero-title">
-          Software, cut open.
+          {HEADLINE}
         </h1>
         <p className="lede mt-7 max-w-[36ch]">
           Coconut Labs builds tools for old data, shared GPUs and small machines. Each one comes

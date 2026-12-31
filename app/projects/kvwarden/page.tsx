@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { RingGauge } from "@/components/brand/RingGauge";
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { loadProject } from "@/lib/content";
 import { STATE } from "@/lib/estate";
 import { Markdown } from "@/lib/markdown";
 import { buildMetadata } from "@/lib/seo";
+import { SeedObject } from "@seed/object";
 
 export const metadata = buildMetadata({
   title: "KVWarden · Coconut Labs",
@@ -19,9 +19,7 @@ export default async function KVWardenPage() {
       <ProjectHero
         ground="bench"
         name={project.name}
-        ring={
-          <RingGauge label="ms to first token, p99" live marker={{ ms: 52.4, label: "alone 52.4" }} ms={61.5} />
-        }
+        ring={<SeedObject detail eager of="kvwarden" />}
         specs={[
           { label: "state", value: STATE.kvwarden },
           { label: "result", value: "quiet tenant p99 in a flood: 1.17× of solo, 1.56× on FIFO" },

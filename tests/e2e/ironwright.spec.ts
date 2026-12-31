@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { PREVIEW } from "../preview";
 
 /* Ironwright ships films, not an in-browser demo, so the page's contract is
    honesty about that (the replay lives on /demo, with its own spec): five lazy videos (intro + four packs), the fifth pack
@@ -105,7 +106,7 @@ test("the page says the team version is not deployed and not ready", async ({ pa
   const row = page.locator("details", { hasText: "What changed since the films" });
   // Closed on phones, opened after hydration on desktop.
   await row.evaluate((el) => el.setAttribute("open", ""));
-  await expect(row.getByText("It is not deployed anywhere", { exact: false })).toBeVisible();
+  await expect(row.getByText(PREVIEW ? "you can read everything in it and change nothing" : "It is not deployed anywhere", { exact: false })).toBeVisible();
   await expect(row.getByText("not ready to launch", { exact: false })).toBeVisible();
   await expect(row.getByText("five are fixed on main", { exact: false })).toBeVisible();
   await expect(row.locator('a[href$="docs/review/2026-11-production-qa.md"]')).toHaveCount(1);

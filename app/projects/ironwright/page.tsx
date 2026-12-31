@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { RingRender } from "@/components/brand/RingRender";
 import Disclosure from "@/components/demos/Disclosure";
 import Steps from "@/components/demos/Steps";
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { STATE } from "@/lib/estate";
+import { IRONWRIGHT_APP } from "@/lib/seed";
 import { buildMetadata } from "@/lib/seo";
+import { SeedObject } from "@seed/object";
 import Demo from "./Demo";
 import Commands from "./demo/Commands";
 
@@ -47,7 +48,7 @@ export default function IronwrightPage() {
         ground="red"
         loud
         name="Ironwright"
-        ring={<RingRender eager material="iron" />}
+        ring={<SeedObject detail eager of="ironwright" />}
         specs={[
           { label: "state", value: STATE.ironwright },
           { label: "try it on", value: "five made-up companies" },
@@ -55,7 +56,12 @@ export default function IronwrightPage() {
         ]}
         tagline="A company that runs on old iron: mainframe fixed-width files, aging databases, CSV drops. Ironwright takes it to the point where an AI agent can make a real business decision on top of that data, safely."
       >
-        <Link className="btn btn-solid focus-ring" href="/projects/ironwright/demo">
+        {IRONWRIGHT_APP ? (
+          <a className="btn btn-solid focus-ring" href={IRONWRIGHT_APP}>
+            Open the live demo
+          </a>
+        ) : null}
+        <Link className={`btn ${IRONWRIGHT_APP ? "btn-line" : "btn-solid"} focus-ring`} href="/projects/ironwright/demo">
           Click through a recorded run
         </Link>
         <a className="btn btn-line focus-ring" href="https://github.com/ShreyPatel4/ironwright">
@@ -200,8 +206,10 @@ export default function IronwrightPage() {
           <Disclosure summary="What changed since the films, and what is not ready" defaultOpenDesktop>
             <p className="max-w-2xl text-base leading-7 text-ink-1">
               The repository now also holds a version for teams: sign up, upload exports from your
-              own systems, and run the same gated pipeline over them. It runs on your own machine.
-              It is not deployed anywhere, and there is no hosted service to sign up for.
+              own systems, and run the same gated pipeline over them.{" "}
+              {IRONWRIGHT_APP
+                ? "The live demo is that version with the door set to visitors: you can read everything in it and change nothing. There is no hosted service to sign up for."
+                : "It runs on your own machine. It is not deployed anywhere, and there is no hosted service to sign up for."}
             </p>
             <p className="mt-4 max-w-2xl text-base leading-7 text-ink-1">
               Our own QA says it is not ready to launch. It named six defects to fix first. As of

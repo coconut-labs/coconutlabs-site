@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { PREVIEW } from "../preview";
 
 /* Every renamed URL keeps working. The off-domain hops are asserted at the
    response layer with maxRedirects 0 so the suite never leaves the local
@@ -23,6 +24,7 @@ test.describe("legacy route redirects", () => {
   });
 
   test("/research/:slug follows the rename", async ({ page }) => {
+    test.skip(PREVIEW, "needs Cloudflare's own rules");
     const response = await page.goto("/research/tenant-fairness-on-shared-inference");
     expect(response?.status()).toBe(200);
     expect(page.url()).toMatch(/\/evidence\/tenant-fairness-on-shared-inference$/);
@@ -42,6 +44,7 @@ test.describe("legacy route redirects", () => {
   });
 
   test("the two moved essays point at the personal site", async ({ request }) => {
+    test.skip(PREVIEW, "Cloudflare answers 301");
     const cases: [string, string][] = [
       [
         "/research/a-model-in-the-room",
@@ -60,6 +63,7 @@ test.describe("legacy route redirects", () => {
   });
 
   test("the memorable doors point at their hosts", async ({ request }) => {
+    test.skip(PREVIEW, "Cloudflare answers 302");
     const cases: [string, string][] = [
       // The waterline/library tunnel origin was retired 2026-08-22; those
       // doors now land on the living in-house pages.

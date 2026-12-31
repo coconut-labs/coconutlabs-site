@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import data from "../../app/projects/ironwright/demo/runs.json" with { type: "json" };
+import { PREVIEW } from "../preview";
 
 test("the Ironwright page leads to the demo", async ({ page }) => {
   await page.goto("/projects/ironwright");
@@ -69,7 +70,7 @@ for (const pack of data.packs) {
 
 test("the page says what it is not", async ({ page }) => {
   await page.goto("/projects/ironwright/demo");
-  await expect(page.getByText("It is not the hosted version", { exact: false })).toBeVisible();
+  await expect(page.getByText(PREVIEW ? "The running version is" : "It is not the hosted version", { exact: false })).toBeVisible();
   await expect(page.getByText("The reviewers are simulated", { exact: false })).toBeVisible();
   await expect(page.getByText("None was called", { exact: false })).toBeVisible();
 });

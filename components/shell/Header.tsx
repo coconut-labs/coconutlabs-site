@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Mark } from "@/components/brand/Mark";
+import { Mark } from "@seed/brand";
 import { NAV_COLUMNS } from "@/lib/nav";
 import { ThemeToggle } from "./ThemeToggle";
 

@@ -1,0 +1,256 @@
+@import "../../styles/stage.css";
+
+/* Seed 2. A fruit crate: every layer of the nut has its own ripe colour, and
+   the type is a fat old-style serif over a plain grotesque. Same token names as
+   styles/tokens.css, so nothing else on the site has to know. */
+
+:root[data-seed="2"] {
+  color-scheme: light;
+  --font-display: var(--font-young), "Young Serif", Georgia, serif;
+  --font-sans: var(--font-hanken), "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", "SFMono-Regular", Consolas, monospace;
+  --rad: 10px;
+  --bg-0: #F5FAF7;
+  --bg-1: #FFFFFF;
+  --bg-2: #E7F1EC;
+  --bg-3: #D9E8E1;
+  --ink-0: #0B2B2C;
+  --ink-1: #31504F;
+  --ink-2: #4A6665;
+  --rule: rgba(11, 43, 44, 0.22);
+  --hair: rgba(11, 43, 44, 0.11);
+  --accent: #A8193F;
+  --accent-fill: #D6315A;
+  --success: #1F5F45;
+  --danger: #9B1230;
+}
+
+:root[data-seed="2"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg-0: #061E20;
+  --bg-1: #0C2C2F;
+  --bg-2: #041719;
+  --bg-3: #123A3D;
+  --ink-0: #EAF6F2;
+  --ink-1: #B3CCC6;
+  --ink-2: #87A59F;
+  --rule: rgba(234, 246, 242, 0.22);
+  --hair: rgba(234, 246, 242, 0.11);
+  --accent: #FF8CA3;
+  --accent-fill: #F2557A;
+  --success: #8FD0A8;
+  --danger: #FF9DAC;
+}
+
+/* The lab: a lagoon. */
+:root[data-seed="2"] .ground.ground-ink {
+  color-scheme: light;
+  --bg-0: #BFE3DD;
+  --bg-1: #D6EEEA;
+  --bg-2: #AFD8D1;
+  --bg-3: #9FCCC4;
+  --ink-0: #072B2D;
+  --ink-1: #1F4647;
+  --ink-2: #2F5555;
+  --rule: rgba(7, 43, 45, 0.22);
+  --hair: rgba(7, 43, 45, 0.11);
+  --accent: #A3183D;
+  --accent-fill: #D6315A;
+  --success: #1F5F45;
+  --danger: #9B1230;
+}
+
+:root[data-seed="2"][data-theme="dark"] .ground.ground-ink {
+  color-scheme: dark;
+  --bg-0: #062A2D;
+  --bg-1: #0D383B;
+  --bg-2: #042124;
+  --bg-3: #14464A;
+  --ink-0: #EAF6F2;
+  --ink-1: #B9D3CD;
+  --ink-2: #8DB0A9;
+  --rule: rgba(234, 246, 242, 0.22);
+  --hair: rgba(234, 246, 242, 0.11);
+  --accent: #FF8CA3;
+  --accent-fill: #F2557A;
+  --success: #8FD0A8;
+  --danger: #FF9DAC;
+}
+
+/* Husk, Ironwright: mango. */
+:root[data-seed="2"] .ground.ground-red {
+  color-scheme: light;
+  --bg-0: #EDBB60;
+  --bg-1: #F6D08A;
+  --bg-2: #E3AC4C;
+  --bg-3: #D79E3D;
+  --ink-0: #2A1504;
+  --ink-1: #4B2C0F;
+  --ink-2: #573618;
+  --rule: rgba(42, 21, 4, 0.22);
+  --hair: rgba(42, 21, 4, 0.11);
+  --accent: #8E1433;
+  --accent-fill: #B3204A;
+  --success: #1F5F45;
+  --danger: #9B1230;
+}
+
+:root[data-seed="2"][data-theme="dark"] .ground.ground-red {
+  color-scheme: dark;
+  --bg-0: #2A1706;
+  --bg-1: #3A220C;
+  --bg-2: #201104;
+  --bg-3: #4A2D12;
+  --ink-0: #FFEFD6;
+  --ink-1: #E3C79F;
+  --ink-2: #BF9E72;
+  --rule: rgba(255, 239, 214, 0.22);
+  --hair: rgba(255, 239, 214, 0.11);
+  --accent: #FFC062;
+  --accent-fill: #EDA63A;
+  --success: #8FD0A8;
+  --danger: #FF9DAC;
+}
+
+/* Shell, KVWarden: guava. */
+:root[data-seed="2"] .ground.ground-bench {
+  color-scheme: light;
+  --bg-0: #F4B9A9;
+  --bg-1: #FACFC3;
+  --bg-2: #EAA898;
+  --bg-3: #E09A89;
+  --ink-0: #33100C;
+  --ink-1: #572A23;
+  --ink-2: #64352D;
+  --rule: rgba(51, 16, 12, 0.22);
+  --hair: rgba(51, 16, 12, 0.11);
+  --accent: #96143A;
+  --accent-fill: #BC2450;
+  --success: #1F5F45;
+  --danger: #9B1230;
+}
+
+:root[data-seed="2"][data-theme="dark"] .ground.ground-bench {
+  color-scheme: dark;
+  --bg-0: #341411;
+  --bg-1: #46201B;
+  --bg-2: #290F0C;
+  --bg-3: #572B25;
+  --ink-0: #FFE9E2;
+  --ink-1: #E6C0B5;
+  --ink-2: #C49A8E;
+  --rule: rgba(255, 233, 226, 0.22);
+  --hair: rgba(255, 233, 226, 0.11);
+  --accent: #FFA08A;
+  --accent-fill: #EE6E57;
+  --success: #8FD0A8;
+  --danger: #FF9DAC;
+}
+
+/* Flesh, mlxd: young leaf. */
+:root[data-seed="2"] .ground.ground-copper {
+  color-scheme: light;
+  --bg-0: #B4D690;
+  --bg-1: #CCE5B1;
+  --bg-2: #A4C97E;
+  --bg-3: #96BD6F;
+  --ink-0: #12290F;
+  --ink-1: #2C4726;
+  --ink-2: #38532F;
+  --rule: rgba(18, 41, 15, 0.22);
+  --hair: rgba(18, 41, 15, 0.11);
+  --accent: #8F163A;
+  --accent-fill: #B82650;
+  --success: #1F5F45;
+  --danger: #9B1230;
+}
+
+:root[data-seed="2"][data-theme="dark"] .ground.ground-copper {
+  color-scheme: dark;
+  --bg-0: #14290F;
+  --bg-1: #1F3A18;
+  --bg-2: #0F200B;
+  --bg-3: #2A4A21;
+  --ink-0: #EEF8E4;
+  --ink-1: #C3D8B3;
+  --ink-2: #98B386;
+  --rule: rgba(238, 248, 228, 0.22);
+  --hair: rgba(238, 248, 228, 0.11);
+  --accent: #B9E07F;
+  --accent-fill: #8FC44C;
+  --success: #8FD0A8;
+  --danger: #FF9DAC;
+}
+
+/* Water, the evidence and the demos. */
+:root[data-seed="2"] .ground.ground-white {
+  color-scheme: light;
+  --bg-0: #D2EDF5;
+  --bg-1: #E6F6FA;
+  --bg-2: #C1E2EC;
+  --bg-3: #B0D7E3;
+  --ink-0: #06263A;
+  --ink-1: #264659;
+  --ink-2: #35566A;
+  --rule: rgba(6, 38, 58, 0.22);
+  --hair: rgba(6, 38, 58, 0.11);
+  --accent: #A0173F;
+  --accent-fill: #CE2E58;
+  --success: #1F5F45;
+  --danger: #9B1230;
+}
+
+:root[data-seed="2"][data-theme="dark"] .ground.ground-white {
+  color-scheme: dark;
+  --bg-0: #07283A;
+  --bg-1: #0E3850;
+  --bg-2: #051F2E;
+  --bg-3: #174761;
+  --ink-0: #E8F6FB;
+  --ink-1: #B4D0DD;
+  --ink-2: #88AABA;
+  --rule: rgba(232, 246, 251, 0.22);
+  --hair: rgba(232, 246, 251, 0.11);
+  --accent: #7FD3EA;
+  --accent-fill: #3FA9C7;
+  --success: #8FD0A8;
+  --danger: #FF9DAC;
+}
+
+/* ---- type ------------------------------------------------------------- */
+
+:root[data-seed="2"] :is(.display, .scene-title, .page-title, .room-title) {
+  font-weight: 400;
+  letter-spacing: -0.022em;
+}
+
+:root[data-seed="2"] .display {
+  font-size: clamp(3rem, 6.6vw, 7rem);
+  line-height: 0.98;
+}
+
+:root[data-seed="2"] .scene-title {
+  font-size: clamp(2.2rem, 3.9vw, 4rem);
+  line-height: 1.04;
+}
+
+:root[data-seed="2"] .room-title.loud {
+  font-size: clamp(3rem, 7.4vw, 7.5rem);
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+
+:root[data-seed="2"] .btn {
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+}
+
+:root[data-seed="2"] .specs {
+  font-size: 12.5px;
+}
+
+:root[data-seed="2"] .figure {
+  font-weight: 700;
+}

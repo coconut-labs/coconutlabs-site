@@ -6,7 +6,7 @@
    cannot carry rewrites, so /live, which production proxies to a Worker,
    becomes a redirect to the live site here. The preview must not be indexed:
    it is the same content as coconutlabs.org, whose canonicals it keeps. */
-import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createJiti } from "jiti";
 
@@ -17,6 +17,13 @@ const MAX_ASSET = 25 * 1024 * 1024;
 if (!existsSync(join(OUT, "index.html"))) {
   console.error("rebrand-static: no out/index.html. Run STATIC_PREVIEW=1 next build first.");
   process.exit(1);
+}
+
+// Every seed's files are in public/. This build only needs its own.
+if (existsSync(join(OUT, "seeds"))) {
+  for (const n of readdirSync(join(OUT, "seeds"))) {
+    if (n !== (process.env.SEED ?? "1")) rmSync(join(OUT, "seeds", n), { recursive: true });
+  }
 }
 
 const jiti = createJiti(import.meta.url);

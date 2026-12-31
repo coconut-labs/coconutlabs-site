@@ -1,0 +1,202 @@
+/* A staged home page: steps of text over one picture held in the window
+   (components/home/Step.tsx, FilmStage.tsx). Used by seeds 2 and up. */
+
+.stage {
+  position: relative;
+}
+
+.stage-hold {
+  display: none;
+}
+
+.step {
+  min-height: calc(100svh - var(--header-height));
+  position: relative;
+}
+
+.step-copy {
+  max-width: 38rem;
+  padding: 0 var(--space-page-x) 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.step-still {
+  aspect-ratio: 1;
+  height: auto;
+  margin: 0 auto;
+  padding: 2rem 0 1.25rem;
+  width: min(72vw, 22rem);
+}
+
+.figure {
+  white-space: nowrap;
+}
+
+.layer-list {
+  display: grid;
+  gap: 0 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.75rem;
+}
+
+.layer-list a {
+  border-top: 2px solid var(--ink-0);
+  display: block;
+  font-size: 1.06rem;
+  min-height: 44px;
+  padding: 0.7rem 0 1.1rem;
+}
+
+.layer-list .layer-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+@media (hover: hover) {
+  .layer-list a:hover {
+    color: var(--accent);
+  }
+}
+
+@media (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1) {
+  .step {
+    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 41vw) minmax(0, 1fr);
+  }
+
+  .step-copy {
+    padding: clamp(2.5rem, 6svh, 5rem) 0 clamp(2.5rem, 6svh, 5rem) var(--space-page-x);
+  }
+
+  .step-still {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0;
+    width: min(46vw, 74svh);
+  }
+
+  .step-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* The whole nut laid out: the words go above it and below it. */
+  .step-all {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .step-all .step-still {
+    display: none;
+  }
+
+  .stage[data-live] .step-copy {
+    opacity: var(--here, 1);
+  }
+
+  .stage[data-live] .step-copy:focus-within {
+    opacity: 1;
+  }
+
+  .step-all .step-copy {
+    align-self: start;
+    height: calc(100svh - var(--header-height));
+    position: sticky;
+    top: var(--header-height);
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    justify-content: space-between;
+    max-width: none;
+    padding-right: var(--space-page-x);
+  }
+
+  .layer-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The film is running: the steps give up their own ground and their still, and
+   scroll over the one that is held. */
+.stage {
+  transition: background-color 700ms var(--ease-control);
+}
+
+.stage[data-live] .stage-hold {
+  display: block;
+  height: calc(100svh - var(--header-height));
+  margin-bottom: calc(-1 * (100svh - var(--header-height)));
+  pointer-events: none;
+  position: sticky;
+  top: var(--header-height);
+}
+
+.stage[data-live] .stage-film {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.stage-steps {
+  position: relative;
+}
+
+.stage[data-live] .step {
+  background: none;
+}
+
+/* The page has its final height before the film arrives, or a link straight to
+   a step would land in the wrong place. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .step {
+    min-height: 118svh;
+  }
+}
+
+.stage[data-live] .step-still {
+  visibility: hidden;
+}
+
+/* On a phone the film is a panel at the top of the window, and the words pass
+   under it. */
+@media not ((min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1)) {
+  .stage[data-live] .stage-hold {
+    background: var(--bg-0);
+    height: 46svh;
+    margin-bottom: -46svh;
+    transition: background-color 700ms var(--ease-control);
+    z-index: 3;
+  }
+
+  .step-still {
+    height: 46svh;
+    object-fit: contain;
+    padding: 1rem 0;
+    width: 100%;
+  }
+
+  .stage[data-live] :is(a, button) {
+    scroll-margin-top: calc(46svh + var(--header-height) + 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage .step:first-child .step-copy > * {
+    animation: rise 900ms var(--ease-paper) both;
+    animation-delay: calc(120ms + var(--n, 0) * 90ms);
+  }
+
+  .stage .step:first-child .step-copy > :nth-child(2) {
+    --n: 1;
+  }
+
+  .stage .step:first-child .step-copy > :nth-child(3) {
+    --n: 2;
+  }
+}

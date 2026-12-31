@@ -3,10 +3,11 @@ import { Analytics } from "@vercel/analytics/react";
 import { Footer } from "@/components/shell/Footer";
 import { Header } from "@/components/shell/Header";
 import { SeedSwitch } from "@/components/shell/SeedSwitch";
-import { CHROME } from "@/lib/brand/chrome";
 import { buildMetadata } from "@/lib/seo";
-import { archivo, plexMono } from "./fonts";
+import { SEED } from "@/lib/seed";
 import "./globals.css";
+import { CHROME } from "@seed/brand";
+import { fontClass } from "@seed/fonts";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://coconutlabs.org"),
@@ -32,7 +33,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      className={`${archivo.variable} ${plexMono.variable}`}
+      className={fontClass}
+      data-seed={SEED}
       lang="en"
       suppressHydrationWarning
     >

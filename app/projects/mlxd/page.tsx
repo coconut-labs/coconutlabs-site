@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { RingRender } from "@/components/brand/RingRender";
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { loadProject } from "@/lib/content";
 import { STATE } from "@/lib/estate";
 import { Markdown } from "@/lib/markdown";
 import { buildMetadata } from "@/lib/seo";
+import { SeedObject } from "@seed/object";
 
 export const metadata = buildMetadata({
   title: "mlxd · Coconut Labs",
@@ -19,7 +19,7 @@ export default async function MlxdPage() {
       <ProjectHero
         ground="copper"
         name={project.name}
-        ring={<RingRender eager material="copper" />}
+        ring={<SeedObject detail eager of="mlxd" />}
         specs={[
           { label: "state", value: STATE.mlxd },
           { label: "result", value: "a light tenant’s median request: 43.3 s direct, 9.4 s through mlxd" },

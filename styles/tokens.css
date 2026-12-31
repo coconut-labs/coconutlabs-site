@@ -28,6 +28,7 @@
   --shadow-soft: 0 0 0 transparent;
   --shadow-paper: 0 0 0 transparent;
   --font-sans: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
   --font-serif: var(--font-sans);
   --font-body: var(--font-sans);
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;

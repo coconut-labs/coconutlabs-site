@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { PREVIEW } from "../preview";
 
 test("header renders the mark, the name and the menu button", async ({ page }) => {
   await page.goto("/");
@@ -61,6 +62,7 @@ test("menu closes on navigation", async ({ page }) => {
 });
 
 test("footer carries the Steady Cadence row and the baseline row", async ({ page }) => {
+  test.skip(PREVIEW, "no signup on the preview");
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
   await expect(footer).toBeVisible();
@@ -118,6 +120,7 @@ test("footer carries the Steady Cadence row and the baseline row", async ({ page
 });
 
 test("cadence signup maps the worker's three response shapes", async ({ page }) => {
+  test.skip(PREVIEW, "no signup on the preview");
   // Hermetic: the live worker is never hit. Response shapes mirror the probed
   // contract: 201 {ok} new, 200 {ok, already} duplicate, 422 {ok:false} error.
   let call = 0;

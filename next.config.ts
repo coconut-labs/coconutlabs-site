@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import bundleAnalyzer from "@next/bundle-analyzer";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
@@ -45,6 +46,21 @@ const nextConfig: NextConfig = {
       { source: "/live", destination: "https://coconutlabs-live.shrey77-wrk.workers.dev/live" },
       { source: "/live/:path*", destination: "https://coconutlabs-live.shrey77-wrk.workers.dev/live/:path*" },
     ];
+  },
+
+  /* Which brand seed this build is (seeds/README.md). tsconfig points @seed at
+     seed 1 for the type checker, and Next's own resolver would follow that
+     even over an alias, so the name is rewritten before anything resolves it. */
+  webpack(config, { webpack }) {
+    const seed = resolve(process.cwd(), "seeds", process.env.SEED ?? "1");
+    config.plugins.push(
+      new webpack.NormalModuleReplacementPlugin(/^@seed\//, (r: { request: string }) => {
+        r.request = r.request.replace("@seed", seed);
+      }),
+    );
+    // Two seeds built in one folder must not share compiled modules.
+    if (config.cache && typeof config.cache === "object") config.cache.version = `${config.cache.version}|seed ${seed}`;
+    return config;
   },
 
   pageExtensions: ["ts", "tsx", "md", "mdx"],

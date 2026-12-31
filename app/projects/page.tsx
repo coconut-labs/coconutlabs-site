@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { RingConstruction } from "@/components/brand/RingConstruction";
-import { RingGauge } from "@/components/brand/RingGauge";
-import { RingRender } from "@/components/brand/RingRender";
 import type { Ground } from "@/components/brand/Scene";
 import { loadProject, loadWork } from "@/lib/content";
 import { STATE } from "@/lib/estate";
 import { leadOf, Markdown } from "@/lib/markdown";
 import { buildMetadata } from "@/lib/seo";
+import { SeedObject } from "@seed/object";
 
 export const metadata = buildMetadata({
   title: "Projects · Coconut Labs",
@@ -101,7 +99,7 @@ export default async function ProjectsPage() {
               { label: "GitHub", href: "https://github.com/ShreyPatel4/ironwright" },
             ]}
             name="Ironwright"
-            ring={<RingRender eager material="iron" />}
+            ring={<SeedObject eager of="ironwright" />}
             state={STATE.ironwright}
             tagline="Old files go in. A decision you can audit comes out."
           >
@@ -120,7 +118,7 @@ export default async function ProjectsPage() {
               { label: "GitHub", href: "https://github.com/coconut-labs/kvwarden" },
             ]}
             name={kvwarden.name}
-            ring={<RingGauge live ms={61.5} />}
+            ring={<SeedObject of="kvwarden" />}
             state={`${STATE.kvwarden} · ${kvwarden.result}`}
             tagline={kvwarden.tagline}
           >
@@ -132,7 +130,7 @@ export default async function ProjectsPage() {
             href="/projects/mlxd"
             links={[{ label: "Read the measurement", href: "/evidence/one-noisy-tenant-on-a-mac" }]}
             name={mlxd.name}
-            ring={<RingRender material="copper" />}
+            ring={<SeedObject of="mlxd" />}
             state={STATE.mlxd}
             tagline={mlxd.tagline}
           >
@@ -144,7 +142,7 @@ export default async function ProjectsPage() {
             href="/projects/coconut-os"
             links={[{ label: "coconutos.org", href: "https://coconutos.org" }]}
             name={coconutOs.name}
-            ring={<RingConstruction />}
+            ring={<SeedObject of="coconut-os" />}
             state={`${STATE.coconutOs} · specs and kernel prototypes`}
             tagline={coconutOs.tagline}
           >
@@ -156,7 +154,7 @@ export default async function ProjectsPage() {
             href="/projects/gallery"
             links={[{ label: "The atlas", href: "/projects/agentic-mlops" }]}
             name="Hall of demos"
-            ring={<RingConstruction />}
+            ring={<SeedObject of="demos" />}
             state="running in your browser"
             tagline="An agentic MLOps atlas and a set of measured prototypes."
           >

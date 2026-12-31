@@ -3,6 +3,7 @@ import { RingSpecimen } from "@/components/brand/RingSpecimen";
 import { Scene } from "@/components/brand/Scene";
 import { Specs } from "@/components/brand/Specs";
 import { STATE } from "@/lib/estate";
+import { IRONWRIGHT_APP } from "@/lib/seed";
 
 export function IronwrightScene() {
   return (
@@ -26,9 +27,15 @@ export function IronwrightScene() {
           ]}
         />
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link className="btn btn-solid focus-ring" href="/projects/ironwright/demo">
-            Click through a recorded run
-          </Link>
+          {IRONWRIGHT_APP ? (
+            <a className="btn btn-solid focus-ring" href={IRONWRIGHT_APP}>
+              Open the live demo
+            </a>
+          ) : (
+            <Link className="btn btn-solid focus-ring" href="/projects/ironwright/demo">
+              Click through a recorded run
+            </Link>
+          )}
           <Link className="btn btn-line focus-ring" href="/projects/ironwright">
             How it works
           </Link>

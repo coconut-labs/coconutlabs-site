@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SEED } from "../preview";
 
 test("reduced motion route walk", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -12,6 +13,7 @@ test("reduced motion route walk", async ({ page }) => {
 });
 
 test("reduced motion: every scene is complete before it is scrolled to", async ({ page }) => {
+  test.skip(SEED !== "1", "seed 1's scenes");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".scene")).toHaveCount(5);

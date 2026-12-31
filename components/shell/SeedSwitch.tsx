@@ -27,9 +27,24 @@ export function SeedSwitch() {
     };
   }, []);
 
+  // On a phone it would sit on the buttons, so it leaves while the reader goes
+  // down the page and comes back when they turn round.
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setAway(y > last && y > 80);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   if (!state) return null;
   return (
-    <nav aria-label="Brand seed" className="seed-switch ground ground-ink no-print" data-testid="seed-switch">
+    <nav aria-label="Brand seed" className="seed-switch ground ground-ink no-print" data-away={away || undefined} data-testid="seed-switch">
       <span aria-hidden="true">Seed</span>
       {state.seeds.map((n) => (
         // A plain link: the router has to answer it, not the client router.
