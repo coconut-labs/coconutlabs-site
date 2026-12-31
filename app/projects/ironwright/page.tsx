@@ -80,9 +80,9 @@ export default function IronwrightPage() {
           It takes one made-up bank from its old files to decisions, and prints what policy refused.
           No model is called. It writes a folder named{" "}
           <span className="font-mono text-[13px]">data</span> where you run it, and about 700 MB of
-          packages into uv&rsquo;s cache (Linux, commit cd191f7, 2026-12-30). It does not install the{" "}
-          <span className="font-mono text-[13px]">ironwright</span> command. To get that one, for example
-          to follow a case step by step, run{" "}
+          packages into uv&rsquo;s cache (Linux, commit af13e3e, 2026-12-31). It ends with the
+          full commands to paste next, for example to follow one case step by step. To type only{" "}
+          <span className="font-mono text-[13px]">ironwright</span> from then on, run{" "}
           <span className="font-mono text-[13px] [overflow-wrap:anywhere]">
             uv tool install git+https://github.com/ShreyPatel4/ironwright
           </span>
