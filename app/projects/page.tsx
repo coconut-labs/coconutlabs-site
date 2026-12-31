@@ -3,6 +3,7 @@ import type { Ground } from "@/components/brand/Scene";
 import { loadProject, loadWork } from "@/lib/content";
 import { STATE } from "@/lib/estate";
 import { leadOf, Markdown } from "@/lib/markdown";
+import { IRONWRIGHT_APP } from "@/lib/seed";
 import { buildMetadata } from "@/lib/seo";
 import { SeedObject } from "@seed/object";
 
@@ -95,6 +96,7 @@ export default async function ProjectsPage() {
             ground="red"
             href="/projects/ironwright"
             links={[
+              ...(IRONWRIGHT_APP ? [{ label: "Open the live demo", href: IRONWRIGHT_APP }] : []),
               { label: "Click through a recorded run", href: "/projects/ironwright/demo" },
               { label: "GitHub", href: "https://github.com/ShreyPatel4/ironwright" },
             ]}

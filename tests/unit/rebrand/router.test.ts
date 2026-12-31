@@ -39,6 +39,7 @@ describe("seeds", () => {
     expect(r.headers.get("vary")).toContain("cookie");
     expect(r.headers.get("x-robots-tag")).toBe("noindex");
     expect((await get("/_next/static/a.js")).headers.get("cache-control")).toBeNull();
+    expect((await get("/seeds/2/film/l/000.avif")).headers.get("cache-control")).toBe("public, max-age=86400");
   });
 
   it("lists them for the switch", async () => {

@@ -619,8 +619,19 @@
     transition: translate 240ms var(--ease-control), visibility 240ms;
   }
 
+  /* On a staged home page the picture is on top and has no words in it. */
+  body:has(.stage) .seed-switch {
+    bottom: auto;
+    top: calc(var(--header-height) + 0.75rem);
+  }
+
   .seed-switch[data-away]:not(:focus-within) {
     translate: 0 calc(100% + 1.5rem);
     visibility: hidden;
   }
+}
+
+/* A long identifier in a sentence breaks before it runs off a phone. */
+:is(p, li, dd) {
+  overflow-wrap: break-word;
 }

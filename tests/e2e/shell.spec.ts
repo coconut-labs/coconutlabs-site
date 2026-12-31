@@ -173,6 +173,8 @@ for (const os of ["light", "dark"] as const) {
     const toggle = page.getByTestId("theme-toggle");
     const html = page.locator("html");
     const other = os === "light" ? "dark" : "light";
+    // The seed switch arrives after the page and has a ground of its own.
+    if (PREVIEW) await expect(page.getByTestId("seed-switch")).toBeVisible();
 
     // The ground colour of everything that paints one: page, header, scenes.
     const grounds = () =>
@@ -195,6 +197,7 @@ for (const os of ["light", "dark"] as const) {
     // The choice survives a reload and beats the OS.
     await page.reload();
     await expect(html).toHaveAttribute("data-theme", other);
+    if (PREVIEW) await expect(page.getByTestId("seed-switch")).toBeVisible();
     expect(await grounds()).toEqual(second);
 
     await toggle.click();

@@ -3,12 +3,13 @@ import { describe, expect, it } from "vitest";
 import { contrastOn } from "@/components/drawings/inks";
 import { CHROME as CHROME_1 } from "@/seeds/1/brand";
 import { CHROME as CHROME_2 } from "@/seeds/2/brand";
+import { CHROME as CHROME_3 } from "@/seeds/3/brand";
 
 /* Every seed, both schemes, every ground: the words can be read, the theme
    button has something to change, and the browser bar matches the header. */
 
 const GROUNDS = ["ink", "red", "bench", "copper", "white"];
-const CHROME: Record<string, { light: string; dark: string }> = { "1": CHROME_1, "2": CHROME_2 };
+const CHROME: Record<string, { light: string; dark: string }> = { "1": CHROME_1, "2": CHROME_2, "3": CHROME_3 };
 const seeds = readdirSync("seeds").filter((n) => /^\d+$/.test(n));
 
 function block(css: string, selector: string): Record<string, string> {

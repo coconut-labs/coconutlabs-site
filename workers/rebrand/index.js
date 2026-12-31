@@ -52,7 +52,11 @@ async function site(request, env) {
   out.headers.set("x-seed", seed);
   // The same address is a different page in another seed, so nothing but the
   // content-hashed files may be reused without asking.
-  if (!new URL(request.url).pathname.startsWith("/_next/static/")) {
+  const { pathname } = new URL(request.url);
+  if (/^\/seeds\/\d+\//.test(pathname) && answer.ok) {
+    // A seed's film and model carry its number, so they are the same for all.
+    out.headers.set("cache-control", "public, max-age=86400");
+  } else if (!pathname.startsWith("/_next/static/")) {
     out.headers.set("cache-control", "no-cache");
     out.headers.append("vary", "cookie");
   }

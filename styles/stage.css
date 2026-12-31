@@ -63,28 +63,33 @@
 
 @media (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1) {
   .step {
-    align-items: center;
+    align-items: start;
     display: grid;
     grid-template-columns: minmax(0, 41vw) minmax(0, 1fr);
   }
 
+  /* In the middle of the window when the step is at rest, not of the step. */
   .step-copy {
-    padding: clamp(2.5rem, 6svh, 5rem) 0 clamp(2.5rem, 6svh, 5rem) var(--space-page-x);
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: center;
+    min-height: calc(100svh - var(--header-height));
+    padding: 1.5rem 0 1.5rem var(--space-page-x);
   }
 
   .step-still {
+    --side: min(46vw, 74svh);
+
     grid-column: 2;
     grid-row: 1;
+    margin-top: calc((100svh - var(--header-height) - var(--side)) / 2);
     padding: 0;
-    width: min(46vw, 74svh);
+    width: var(--side);
   }
 
-  .step-copy {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  /* The whole nut laid out: the words go above it and below it. */
+  /* The whole of it laid out: the words go above it and below it. */
   .step-all {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
@@ -103,7 +108,6 @@
   }
 
   .step-all .step-copy {
-    align-self: start;
     height: calc(100svh - var(--header-height));
     position: sticky;
     top: var(--header-height);
@@ -123,8 +127,10 @@
 
 /* The film is running: the steps give up their own ground and their still, and
    scroll over the one that is held. */
-.stage {
-  transition: background-color 700ms var(--ease-control);
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    transition: background-color 700ms var(--ease-control);
+  }
 }
 
 .stage[data-live] .stage-hold {

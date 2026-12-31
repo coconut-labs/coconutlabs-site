@@ -1,0 +1,298 @@
+@import "../../styles/stage.css";
+
+/* Seed 3. One strong ground and one bright machine: the page stays in blues and
+   the colour is all on the object. "Dark" is the workshop with the lights out,
+   where the marbles glow. Same token names as styles/tokens.css. */
+
+:root[data-seed="3"] {
+  color-scheme: light;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", "Arial Black", sans-serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-martian), "Martian Mono", "SFMono-Regular", Consolas, monospace;
+  --rad: 14px;
+  --bg-0: #F4F6FF;
+  --bg-1: #FFFFFF;
+  --bg-2: #E8ECFF;
+  --bg-3: #D8DFFF;
+  --ink-0: #0C1440;
+  --ink-1: #333C6B;
+  --ink-2: #4C5582;
+  --rule: rgba(12, 20, 64, 0.2);
+  --hair: rgba(12, 20, 64, 0.1);
+  --accent: #1F3CE8;
+  --accent-fill: #1F3CE8;
+  --success: #0B6B45;
+  --danger: #B4231F;
+}
+
+:root[data-seed="3"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg-0: #060917;
+  --bg-1: #0C1128;
+  --bg-2: #04060F;
+  --bg-3: #161D3F;
+  --ink-0: #EDF0FF;
+  --ink-1: #B1B9DC;
+  --ink-2: #8891BB;
+  --rule: rgba(237, 240, 255, 0.3);
+  --hair: rgba(237, 240, 255, 0.14);
+  --accent: #FFCB45;
+  --accent-fill: #FF5A38;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+/* The machine's own ground: cobalt. */
+:root[data-seed="3"] .ground.ground-ink {
+  color-scheme: dark;
+  --bg-0: #1F3CE8;
+  --bg-1: #2F4CF2;
+  --bg-2: #1833CF;
+  --bg-3: #1229B0;
+  --ink-0: #FFFFFF;
+  --ink-1: #DDE4FF;
+  --ink-2: #CBD5FF;
+  --rule: rgba(255, 255, 255, 0.3);
+  --hair: rgba(255, 255, 255, 0.14);
+  --accent: #FFD84A;
+  --accent-fill: #FF4A26;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+:root[data-seed="3"][data-theme="dark"] .ground.ground-ink {
+  color-scheme: dark;
+  --bg-0: #070B24;
+  --bg-1: #0E1538;
+  --bg-2: #050819;
+  --bg-3: #19224F;
+  --ink-0: #EDF0FF;
+  --ink-1: #B4BDE6;
+  --ink-2: #8C97C9;
+  --rule: rgba(237, 240, 255, 0.3);
+  --hair: rgba(237, 240, 255, 0.14);
+  --accent: #FFCB45;
+  --accent-fill: #FF5A38;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+/* The drum, Ironwright: violet. */
+:root[data-seed="3"] .ground.ground-red {
+  color-scheme: dark;
+  --bg-0: #5B22D6;
+  --bg-1: #6B35E2;
+  --bg-2: #4C18BC;
+  --bg-3: #3E119E;
+  --ink-0: #FFFFFF;
+  --ink-1: #E6DBFF;
+  --ink-2: #D8C8FF;
+  --rule: rgba(255, 255, 255, 0.3);
+  --hair: rgba(255, 255, 255, 0.14);
+  --accent: #FFD84A;
+  --accent-fill: #FF4A26;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+:root[data-seed="3"][data-theme="dark"] .ground.ground-red {
+  color-scheme: dark;
+  --bg-0: #140727;
+  --bg-1: #20103C;
+  --bg-2: #0E041D;
+  --bg-3: #301A56;
+  --ink-0: #F3ECFF;
+  --ink-1: #C6B5E8;
+  --ink-2: #9F8BC9;
+  --rule: rgba(243, 236, 255, 0.3);
+  --hair: rgba(243, 236, 255, 0.14);
+  --accent: #FFCB45;
+  --accent-fill: #FF5A38;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+/* The gate, KVWarden: ultramarine. */
+:root[data-seed="3"] .ground.ground-bench {
+  color-scheme: dark;
+  --bg-0: #2A2FC9;
+  --bg-1: #3B40D8;
+  --bg-2: #2025AE;
+  --bg-3: #181C92;
+  --ink-0: #FFFFFF;
+  --ink-1: #DEE0FF;
+  --ink-2: #CDD0FF;
+  --rule: rgba(255, 255, 255, 0.3);
+  --hair: rgba(255, 255, 255, 0.14);
+  --accent: #FFD84A;
+  --accent-fill: #FF4A26;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+:root[data-seed="3"][data-theme="dark"] .ground.ground-bench {
+  color-scheme: dark;
+  --bg-0: #0A0A2A;
+  --bg-1: #141441;
+  --bg-2: #06061D;
+  --bg-3: #1F2059;
+  --ink-0: #EEEFFF;
+  --ink-1: #B9BBE9;
+  --ink-2: #9193CC;
+  --rule: rgba(238, 239, 255, 0.3);
+  --hair: rgba(238, 239, 255, 0.14);
+  --accent: #FFCB45;
+  --accent-fill: #FF5A38;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+/* The small wheel, mlxd: sea blue. */
+:root[data-seed="3"] .ground.ground-copper {
+  color-scheme: dark;
+  --bg-0: #0A56B4;
+  --bg-1: #1766C8;
+  --bg-2: #084899;
+  --bg-3: #063A7E;
+  --ink-0: #FFFFFF;
+  --ink-1: #D9E8FF;
+  --ink-2: #C6DCFF;
+  --rule: rgba(255, 255, 255, 0.3);
+  --hair: rgba(255, 255, 255, 0.14);
+  --accent: #FFD84A;
+  --accent-fill: #FF4A26;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+:root[data-seed="3"][data-theme="dark"] .ground.ground-copper {
+  color-scheme: dark;
+  --bg-0: #04142B;
+  --bg-1: #0A2142;
+  --bg-2: #030E1F;
+  --bg-3: #12305C;
+  --ink-0: #E9F2FF;
+  --ink-1: #ADC4E4;
+  --ink-2: #85A0C6;
+  --rule: rgba(233, 242, 255, 0.3);
+  --hair: rgba(233, 242, 255, 0.14);
+  --accent: #FFCB45;
+  --accent-fill: #FF5A38;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+/* The count, the evidence and the demos: deep teal. */
+:root[data-seed="3"] .ground.ground-white {
+  color-scheme: dark;
+  --bg-0: #0A5C68;
+  --bg-1: #136E7B;
+  --bg-2: #074C57;
+  --bg-3: #053D46;
+  --ink-0: #FFFFFF;
+  --ink-1: #D3F0F3;
+  --ink-2: #BFE6EB;
+  --rule: rgba(255, 255, 255, 0.3);
+  --hair: rgba(255, 255, 255, 0.14);
+  --accent: #FFD84A;
+  --accent-fill: #FF4A26;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+:root[data-seed="3"][data-theme="dark"] .ground.ground-white {
+  color-scheme: dark;
+  --bg-0: #031A1F;
+  --bg-1: #082A31;
+  --bg-2: #021216;
+  --bg-3: #0F3D47;
+  --ink-0: #E6F8FA;
+  --ink-1: #A8CFD5;
+  --ink-2: #7FAAB1;
+  --rule: rgba(230, 248, 250, 0.3);
+  --hair: rgba(230, 248, 250, 0.14);
+  --accent: #FFCB45;
+  --accent-fill: #FF5A38;
+  --success: #7FE0B4;
+  --danger: #FFA79A;
+}
+
+/* ---- type ------------------------------------------------------------- */
+
+:root[data-seed="3"] :is(.display, .scene-title, .page-title, .room-title) {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+:root[data-seed="3"] .display {
+  font-size: clamp(3.2rem, 7vw, 7.4rem);
+  line-height: 0.9;
+}
+
+:root[data-seed="3"] .scene-title {
+  font-size: clamp(2.3rem, 4.1vw, 4.2rem);
+  line-height: 0.96;
+}
+
+:root[data-seed="3"] .room-title.loud {
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-stretch: 100%;
+  letter-spacing: -0.055em;
+  text-transform: none;
+}
+
+:root[data-seed="3"] .btn {
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+:root[data-seed="3"] .specs {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+:root[data-seed="3"] .figure {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* At its normal width this face is a quarter wider than the other seeds' and
+   runs code off a phone. */
+:root[data-seed="3"] :is(code, pre, kbd, samp, .font-mono, .specs) {
+  font-stretch: 75%;
+}
+
+/* A close-up is cut out of a machine that goes on past it, so it is seen
+   through a round window and not left with straight edges in the air. */
+:root[data-seed="3"] :is(.porthole, .step-still:not([src*="whole"])) {
+  aspect-ratio: 1;
+  background: var(--bg-1);
+  border-radius: 50%;
+}
+
+@media not ((min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1)) {
+  :root[data-seed="3"] .step-still:not([src*="whole"]) {
+    height: 42svh;
+    margin-block: 2svh;
+    padding: 0;
+    width: auto;
+  }
+}
+
+/* The machine can be turned by hand. */
+@media (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1) {
+  :root[data-seed="3"] .stage[data-live] {
+    cursor: grab;
+  }
+
+  :root[data-seed="3"] .stage[data-live] .step-copy {
+    cursor: auto;
+  }
+}
+
+@media not ((min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1)) {
+  :root[data-seed="3"] .stage-hold {
+    pointer-events: auto;
+    touch-action: pan-y;
+  }
+}

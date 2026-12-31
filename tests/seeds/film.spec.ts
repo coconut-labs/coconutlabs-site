@@ -1,22 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { live, stage, stills, toStep } from "./helpers";
 
 /* Seed 2's home page with motion on, which the rest of the suite never has. */
 test.skip(process.env.SEED !== "2", "seed 2 only");
 
 const STEPS = ["hero-title", "layers-title", "husk-title", "shell-title", "flesh-title", "water-title"];
-
-const stage = (page: Page) => page.locator(".stage");
-const live = async (page: Page, path = "/") => {
-  await page.goto(path);
-  await expect(stage(page)).toHaveAttribute("data-live", "yes", { timeout: 20_000 });
-};
-const toStep = (page: Page, i: number) =>
-  page.evaluate((n) => {
-    const step = document.querySelectorAll(".stage-steps > *")[n]!;
-    const header = document.querySelector("header")!.getBoundingClientRect().height;
-    window.scrollTo({ top: step.getBoundingClientRect().top + window.scrollY - header, behavior: "instant" });
-  }, i);
 
 test("the film follows the page down and back up", async ({ page }) => {
   await live(page);
@@ -69,24 +58,12 @@ test("words can be read at every step, in both themes", async ({ page }) => {
 });
 
 test.describe("no film", () => {
-  const stills = async (page: Page) => {
-    for (let i = 0; i < STEPS.length; i++) {
-      await page.locator(`#${STEPS[i]}`).scrollIntoViewIfNeeded();
-      await expect(page.locator(`#${STEPS[i]}`)).toBeVisible();
-    }
-    const shown = await page.locator(".step-still").evaluateAll((all) =>
-      all.filter((i) => getComputedStyle(i).visibility === "visible" && getComputedStyle(i).display !== "none").length,
-    );
-    expect(shown).toBeGreaterThanOrEqual(5);
-    await expect(stage(page)).not.toHaveAttribute("data-live");
-  };
-
   test("reduced motion gets stills, and none of the film's bytes", async ({ page }) => {
     const film: string[] = [];
     page.on("request", (r) => r.url().includes("/film/") && film.push(r.url()));
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await stills(page);
+    await stills(page, STEPS, 5);
     expect(film).toEqual([]);
   });
 
@@ -95,7 +72,7 @@ test.describe("no film", () => {
     page.on("request", (r) => r.url().includes("/film/") && film.push(r.url()));
     await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true }, configurable: true }));
     await page.goto("/");
-    await stills(page);
+    await stills(page, STEPS, 5);
     expect(film).toEqual([]);
   });
 
@@ -103,7 +80,7 @@ test.describe("no film", () => {
     await page.route("**/film/**", (r) => r.fulfill({ status: 200, contentType: "image/avif", body: "not a picture" }));
     await page.goto("/");
     await page.waitForTimeout(1500);
-    await stills(page);
+    await stills(page, STEPS, 5);
   });
 });
 

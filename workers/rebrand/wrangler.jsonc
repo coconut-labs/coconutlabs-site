@@ -9,7 +9,11 @@
   "observability": { "enabled": true },
   "routes": [{ "pattern": "rebrand.coconutlabs.org", "custom_domain": true }],
   // One line per seed that has been deployed.
-  "services": [{ "binding": "SEED_1", "service": "coconutlabs-seed-1" }],
+  "services": [
+    { "binding": "SEED_1", "service": "coconutlabs-seed-1" },
+    { "binding": "SEED_2", "service": "coconutlabs-seed-2" },
+    { "binding": "SEED_3", "service": "coconutlabs-seed-3" }
+  ],
   // What a visitor gets who has not picked. IRONWRIGHT_ORIGIN is given at deploy.
   "vars": { "LIVE_SEED": "1" }
 }

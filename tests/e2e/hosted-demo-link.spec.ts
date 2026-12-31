@@ -3,7 +3,7 @@ import { PREVIEW } from "../preview";
 
 /* /projects/ironwright/app/ only answers on the preview host. A link to it from
    coconutlabs.org would be a dead one. */
-for (const path of ["/", "/projects/ironwright", "/projects/ironwright/demo"]) {
+for (const path of ["/", "/projects", "/projects/ironwright", "/projects/ironwright/demo"]) {
   test(`${path} ${PREVIEW ? "links to" : "does not mention"} the running Ironwright`, async ({ page }) => {
     await page.goto(path);
     const links = page.locator('a[href^="/projects/ironwright/app"]');

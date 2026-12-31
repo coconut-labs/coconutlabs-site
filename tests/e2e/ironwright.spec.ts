@@ -116,6 +116,7 @@ test("the page says the team version is not deployed and not ready", async ({ pa
    test server never has it. Nothing is hosted yet, so the path must not lead
    anywhere. */
 test("the hosted console path is a 404 while no key is set", async ({ request }) => {
+  test.skip(PREVIEW, "the preview has one");
   for (const path of ["/projects/ironwright/app", "/projects/ironwright/app/auth/login"]) {
     const res = await request.get(path);
     expect(res.status(), path).toBe(404);
