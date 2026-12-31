@@ -37,6 +37,12 @@ test("one command to run it sits above the films, and copies whole", async ({ pa
   );
 });
 
+test("the page says the demo prints its next commands, so an install is optional", async ({ page }) => {
+  await page.goto("/projects/ironwright");
+  await expect(page.getByText("It ends with the full commands to paste next", { exact: false })).toBeVisible();
+  await expect(page.getByText("It does not install the", { exact: false })).toHaveCount(0);
+});
+
 test("on a phone the command scrolls inside its bar and the page fits", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/projects/ironwright");
