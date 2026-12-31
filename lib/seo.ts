@@ -17,7 +17,10 @@ export function buildMetadata({
   type = "website",
 }: MetadataInput): Metadata {
   const url = new URL(path, siteUrl());
-  const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl()).toString();
+  // Cards load from the host that has them. The preview's exist only there;
+  // its canonicals still point at the real site.
+  const imageBase = process.env.STATIC_PREVIEW === "1" ? "https://rebrand.coconutlabs.org" : siteUrl();
+  const imageUrl = image.startsWith("http") ? image : new URL(image, imageBase).toString();
 
   return {
     title,

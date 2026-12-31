@@ -25,7 +25,8 @@ export default async function KVWardenPage() {
         specs={[
           { label: "state", value: STATE.kvwarden },
           { label: "result", value: "quiet tenant p99 in a flood: 1.17× of solo, 1.56× on FIFO" },
-          { label: "measured on", value: "1× A100, Llama-3.1-8B, vLLM 0.19.1, 300 s, n=311, first 10 s left out" },
+          { label: "sample", value: "one run per arm, n=310 to 311" },
+          { label: "measured on", value: "1× A100, Llama-3.1-8B, vLLM 0.19.1, 300 s, first 10 s left out" },
         ]}
         tagline={project.tagline}
       >
