@@ -13,7 +13,7 @@ export function buildMetadata({
   title,
   description,
   path = "/",
-  image = "/api/og",
+  image = "/og/home.png",
   type = "website",
 }: MetadataInput): Metadata {
   const url = new URL(path, siteUrl());
