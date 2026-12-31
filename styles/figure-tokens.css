@@ -1,9 +1,9 @@
 /* Figure ink set and figure chrome. Catalog v1.1, section 7.
  *
  * Seven names, all aliases of existing catalog tokens. No new colors. A
- * custom property that aliases another custom property resolves at the point
- * of use, so these follow the theme without a per-scheme block: --fig-ink is
- * whatever --ink-0 is in the scheme that is live.
+ * custom property that aliases another custom property resolves on the element
+ * that declares it, so these follow the reader's scheme without a per-scheme
+ * block. They are re-declared on .ground below for the same reason.
  *
  * The dark plate is NOT the ground here. Per the v1.1 narrowing, the plate is
  * for working drawings and brand marks; an inline teaching figure rides the
@@ -13,7 +13,8 @@
  * by any .fig-* rule, because the same markup is emitted by the vanilla
  * renderer into standalone HTML pages and the book build. */
 
-:root {
+:root,
+.ground {
   --fig-ink: var(--ink-0); /* strokes, primary labels */
   --fig-dim: var(--ink-2); /* secondary labels, frames, baselines, control paths */
   --fig-rule: var(--rule); /* hairlines, grids, axes */
@@ -94,9 +95,7 @@
   color: var(--fig-dim);
   flex: none;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
 }
 
 .fig-rail {
@@ -174,9 +173,7 @@
 .fig-caption-left {
   color: var(--fig-dim);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
 }
 
 .fig-caption-right {
@@ -229,10 +226,8 @@
   color: var(--fig-dim);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
   padding: 1rem;
-  text-transform: uppercase;
 }
 
 .fig-read > summary:focus-visible {

@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Coconut Labs favicon — collapses the cellular vocabulary (4 dots + 3 dotted
-  dividers + brackets) to its essence: four dots in a 2x2 grid. Reads cleanly
-  at every favicon size. Adapts to the user's color scheme.
--->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<!-- The Coconut Labs ring: one circle, one hollow, 13 units off centre. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-116 -116 232 232">
   <style>
-    circle { fill: #1A1611; }
-    @media (prefers-color-scheme: dark) {
-      circle { fill: #ECE6D6; }
-    }
+    path { fill: #130E0A; }
+    @media (prefers-color-scheme: dark) { path { fill: #F3ECE2; } }
   </style>
-  <circle cx="11" cy="11" r="3"/>
-  <circle cx="21" cy="11" r="3"/>
-  <circle cx="11" cy="21" r="3"/>
-  <circle cx="21" cy="21" r="3"/>
+  <path fill-rule="evenodd" d="M-100 0a100 100 0 1 0 200 0a100 100 0 1 0 -200 0ZM-53 -3a66 66 0 1 0 132 0a66 66 0 1 0 -132 0Z"/>
 </svg>

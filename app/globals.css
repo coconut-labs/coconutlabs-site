@@ -1,10 +1,15 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+/* In the components layer, so a spacing utility on a call site still wins. */
+@import "../styles/scenes.css" layer(components);
 @import "../styles/figure-tokens.css";
 @import "../styles/post.css";
 @import "../styles/print.css";
 
-@theme {
+/* inline, so a utility reads the token where it is used. Without it every
+   utility reads the value the token had on :root, and a ground (tokens.css)
+   could not re-scope anything. */
+@theme inline {
   --color-bg-0: var(--bg-0);
   --color-bg-1: var(--bg-1);
   --color-bg-2: var(--bg-2);
@@ -15,13 +20,14 @@
   --color-rule: var(--rule);
   --color-hair: var(--hair);
   --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
   --font-body: var(--font-body);
   --font-mono: var(--font-mono);
-  /* Direction A: one 2px radius everywhere ("no rounded-pill UI anywhere").
+  /* One 2px radius everywhere.
      Tailwind v4 renumbered its radius scale — rounded-sm now resolves to 4px
      (--radius-xs is the 2px step), so every rounded-sm/md/lg/xl in the tree
      was rendering off-spec. Collapsing the named steps onto --rad fixes all
@@ -56,9 +62,6 @@
   }
 
   body {
-    /* Was a sage radial plus a warm three-stop linear gradient, both hardcoded
-       rather than tokenised, so the neutral flip never reached them. The brief
-       is one flat ground and no gradients. */
     background: var(--bg-0);
     color: var(--ink-0);
     font-family: var(--font-sans);
@@ -67,8 +70,8 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--bg-1);
+    background: var(--ink-0);
+    color: var(--bg-0);
   }
 
   a {
@@ -76,8 +79,7 @@
     text-decoration: none;
   }
 
-  /* Direction A: headings are weight 600 across the site. Preflight has
-     headings inherit weight, so unclassed h1-h6 were rendering at 400;
+  /* Headings are weight 500. Preflight has them inherit, which renders 400;
      any font-* utility on a heading still wins over this. */
   h1,
   h2,
@@ -85,7 +87,8 @@
   h4,
   h5,
   h6 {
-    font-weight: 600;
+    font-weight: 500;
+    text-wrap: balance;
   }
 
   button,
@@ -97,13 +100,14 @@
 }
 
 .page-shell {
+  isolation: isolate;
   min-height: 100vh;
-  overflow: clip;
+  position: relative;
 }
 
 .skip-link {
   background: var(--ink-0);
-  border-radius: 0 0 6px 0;
+  border-radius: 0;
   color: var(--bg-1);
   left: 0;
   padding: 0.75rem 1rem;
@@ -136,14 +140,6 @@
   }
 }
 
-.paper-texture {
-  isolation: isolate;
-  position: relative;
-}
-
-/* The 34px grid overlay that used to ride on .paper-texture is gone. It was
-   two more hardcoded warm gradients on a ground that is now flat. */
-
 .content-band {
   padding: var(--space-section-y) var(--space-page-x);
 }
@@ -153,20 +149,16 @@
   max-width: 88rem;
 }
 
-/* The thin-paper fiber layer (two inline feTurbulence SVGs, multiply-blended)
-   is gone with the rest of the paper brand. .paper-texture now only carries
-   the isolation context that keeps negative-z children visible. */
+/* A whole row that is a link. The name underlines, the row does not move. */
+.row-link {
+  transition: color 160ms var(--ease-control);
+}
 
-/* .wash / .wash-ambient are gone with the ambient WatercolorWash mounts in
-   app/layout.tsx and components/home/Hero.tsx. The design handoff has no
-   ambient washes: watercolor survives only as bounded plates with a 1px rule
-   and a caption (hall-of-demos cards, the KVWarden closing plate, About
-   avatars). components/canvas/WatercolorWash.tsx is kept for that use. */
-
-@media print {
-  .wash,
-  .wash-ambient,
-  .paper-texture::after {
-    display: none;
+@media (hover: hover) {
+  .row-link:hover :is(h2, h3, span:first-child) {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 }

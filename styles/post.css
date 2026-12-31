@@ -2,17 +2,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin-inline: auto;
-  max-width: min(100% - 2rem, 92rem);
-  padding: clamp(6rem, 12vw, 10rem) var(--space-page-x);
+  max-width: 97rem;
+  padding: clamp(3.5rem, 7vw, 6rem) var(--space-page-x);
 }
 
-/* Direction A body spec: 16.5px, 1.55-1.72, --ink2, text-wrap pretty, 44-68ch.
-   Was clamping up to 1.28rem, which rendered 20.48px at 1440 — noticeably
-   larger than the handoff and outside its band. */
 .post-body {
   color: var(--ink-1);
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.65;
   max-width: var(--measure);
   text-wrap: pretty;
@@ -20,19 +17,20 @@
 
 .post-body h2,
 .post-body h3 {
+  color: var(--ink-0);
   font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.024em;
+  line-height: 1.12;
   margin-block: 2.5em 0.65em;
 }
 
 .post-body h2 {
-  font-size: clamp(1.35rem, 1.4vw + 1rem, 1.5rem);
+  font-size: clamp(1.6rem, 1.6vw + 1rem, 2.1rem);
 }
 
 .post-body h3 {
-  font-size: clamp(1.2rem, 1vw + 0.95rem, 1.3rem);
+  font-size: clamp(1.25rem, 0.6vw + 1rem, 1.4rem);
 }
 
 .post-body p,
@@ -42,6 +40,24 @@
 .post-body figure,
 .post-body blockquote {
   margin-block: 1.1em;
+}
+
+.post-body ul {
+  list-style: disc;
+  padding-left: 1.15rem;
+}
+
+.post-body ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+
+.post-body li {
+  margin-block: 0.45em;
+}
+
+.post-body li::marker {
+  color: var(--ink-2);
 }
 
 .post-body a {
@@ -60,9 +76,9 @@
 }
 
 .post-body pre {
-  background: var(--ink-0);
+  background: var(--bg-2);
   border-radius: var(--rad);
-  color: var(--bg-1);
+  color: var(--ink-0);
   font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.6;
@@ -100,6 +116,27 @@
   }
 }
 
+/* The two halves of a post share .post-shell, so its padding is on the outside
+   edges only. */
+.post-head {
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.post-main {
+  padding-top: 0;
+}
+
+.post-body > :first-child {
+  margin-top: 0;
+}
+
+/* The opening paragraph of a project page reads as its introduction. */
+.post-lead > p:first-child {
+  color: var(--ink-0);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  line-height: 1.5;
+}
+
 /* Pipe tables in research notes. Wide tables scroll inside their own
    container so the page body never scrolls sideways. */
 .post-table-wrap {
@@ -121,12 +158,10 @@
 .post-body th {
   color: var(--ink-2);
   font-family: var(--font-mono);
-  font-size: 0.76em;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.1em;
   padding: 0.5rem 1.1rem 0.5rem 0;
   text-align: left;
-  text-transform: uppercase;
 }
 
 .post-body td {

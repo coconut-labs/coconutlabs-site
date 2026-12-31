@@ -1,145 +1,192 @@
-/* Direction A ("Instrument"), per the design handoff. Both schemes ship; the
-   root carries light and [data-theme="dark"] overrides. Existing token names
-   are kept so no component has to change: bg-0/1/2 map to the handoff's
-   paper/card/sunk, ink-0/1/2 to ink/ink2/ink3, success/danger to pos/neg. */
+/* Coconut Labs tokens, v2.0. The catalog is docs/design-system.md.
+
+   Two schemes and five grounds. A scheme (light or dark) is what the reader
+   picks. A ground is what a section is made of: it re-scopes the same token
+   names for its subtree, so any component dropped on a ground adapts without
+   knowing which one it is on. Token names are unchanged from v1, which is why
+   the demo pages did not have to be rewritten. */
+
 :root {
   color-scheme: light;
-  --bg-0: #F7F7F5;
+  --bg-0: #F6F5F4;
   --bg-1: #FFFFFF;
-  --bg-2: #F0F0EA;
-  --bg-3: #EDEDEA;
-  --ink-0: #0B0B0C;
-  --ink-1: #4A4A55;
-  /* Darkened from #7A7A88, which was 3.94:1 on --bg-0 and 3.65:1 on the
-     reading ground. It is used at 12px on /research and /projects, so it
-     needed the 4.5:1 body threshold, not the 3:1 large-text one.
-     #6A6A78 measures 4.96:1 and 4.60:1. */
-  --ink-2: #6A6A78;
-  --rule: rgba(17,17,17,0.12);
-  /* Card-internal dividers, one step lighter than --rule. New in Direction A. */
-  --hair: rgba(17,17,17,0.06);
-  --accent: #2440CC;
-  --success: #4a7355;
-  --danger: #8f3d2f;
-  /* Tint was rgb(26 22 17), a warm brown left from the paper palette. On an
-     off-white ground it read as a yellow halo. Now neutral ink. */
-  --shadow-soft: 0 18px 50px rgb(11 11 12 / 0.10);
-  --shadow-paper: 0 26px 90px rgb(11 11 12 / 0.16);
-  /* Direction A is Geist throughout, display and body. The neutral flip had
-     aliased --font-serif and --font-body to Neue Haas Grotesk Display, which
-     is not a licensed face here and was silently falling back to Helvetica.
-     --font-serif is kept as an alias of sans so the components still asking
-     for it keep rendering; the handoff has no serif anywhere. */
-  --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --bg-2: #ECEAE8;
+  --bg-3: #E3E0DD;
+  --ink-0: #130E0A;
+  --ink-1: #463E37;
+  --ink-2: #655C54;
+  --rule: rgba(19, 14, 10, 0.16);
+  --hair: rgba(19, 14, 10, 0.08);
+  /* The one orange. It means live, measured by us, or press this. The dark
+     scheme takes the bright value; on a light ground that value is 2.8:1, so
+     light gets its own. */
+  --accent: #AE3D0B;
+  --accent-fill: #D94A10;
+  --success: #3A6549;
+  --danger: #A3122A;
+  /* Nothing is lifted off the page. The names stay so old call sites resolve. */
+  --shadow-soft: 0 0 0 transparent;
+  --shadow-paper: 0 0 0 transparent;
+  --font-sans: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-sans);
   --font-body: var(--font-sans);
-  --font-mono: var(--font-geist-mono), "Geist Mono", "SFMono-Regular", Consolas, monospace;
-  /* Handoff calls this --gut: clamp(20px, 4vw, 64px). Was 1rem..4.5rem. */
-  --space-page-x: clamp(20px, 4vw, 64px);
-  --space-section-y: clamp(5rem, 12vw, 10rem);
-  /* Near-square. The handoff is explicit: no rounded-pill UI anywhere. */
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --space-page-x: clamp(20px, 4.4vw, 72px);
+  --space-section-y: clamp(4rem, 8vw, 7rem);
+  /* Square. The ring is the only round thing we draw. */
   --rad: 2px;
-  /* Was 62ch, which measured 64 characters rendered. The target band is
-     65 to 75, and measure is the single largest readability lever here. */
   --measure: 68ch;
-  --header-height: 72px;
+  --header-height: 64px;
   --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-paper-tear: cubic-bezier(0.7, 0, 0.13, 1);
+  --ease-control: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* .theme-reading used to repaint research notes onto warm paper (#f4eedf /
-   #fbf7ec / #e7deca). That survived the neutral flip and was why a note still
-   read warm while the rest of the site had gone off-white. The class is still
-   applied in app/research/[slug]/layout.tsx; it now inherits one ground. */
-
-/* Dark scheme. Values are the handoff's, with one correction: its --ink3
-   #7C7C88 measures 4.46:1 on --bg-1 #141417, just under the 4.5 body
-   threshold, and ink3 carries 10.5-11px mono labels. #82828E is the nearest
-   value clearing 4.5 on all three grounds (5.15 / 4.84 / 5.00). */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-0: #0C0C0E;
-  --bg-1: #141417;
-  --bg-2: #101013;
-  --bg-3: #17171B;
-  --ink-0: #F2F2F0;
-  --ink-1: #A8A8B2;
-  --ink-2: #82828E;
-  --rule: rgba(255,255,255,0.16);
-  --hair: rgba(255,255,255,0.07);
-  --accent: #7D93FF;
-  --success: #7fb894;
-  --danger: #e0836f;
-  --shadow-soft: 0 18px 50px rgb(0 0 0 / 0.44);
-  --shadow-paper: 0 26px 90px rgb(0 0 0 / 0.58);
+  --bg-0: #130E0A;
+  --bg-1: #1E1812;
+  --bg-2: #18120D;
+  --bg-3: #261E17;
+  --ink-0: #F3ECE2;
+  --ink-1: #C8BDAF;
+  --ink-2: #A09384;
+  --rule: rgba(233, 224, 211, 0.2);
+  --hair: rgba(233, 224, 211, 0.1);
+  --accent: #F26E30;
+  --accent-fill: #F26E30;
+  --success: #93B98F;
+  --danger: #F28B95;
 }
 
-/* Honour the OS preference until the user picks explicitly, at which point
-   the root attribute above wins. */
+/* Honour the OS preference until the reader picks, at which point the root
+   attribute above wins. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg-0: #0C0C0E;
-    --bg-1: #141417;
-    --bg-2: #101013;
-    --bg-3: #17171B;
-    --ink-0: #F2F2F0;
-    --ink-1: #A8A8B2;
-    --ink-2: #82828E;
-    --rule: rgba(255,255,255,0.16);
-    --hair: rgba(255,255,255,0.07);
-    --accent: #7D93FF;
-    --success: #7fb894;
-    --danger: #e0836f;
-    --shadow-soft: 0 18px 50px rgb(0 0 0 / 0.44);
-    --shadow-paper: 0 26px 90px rgb(0 0 0 / 0.58);
+    --bg-0: #130E0A;
+    --bg-1: #1E1812;
+    --bg-2: #18120D;
+    --bg-3: #261E17;
+    --ink-0: #F3ECE2;
+    --ink-1: #C8BDAF;
+    --ink-2: #A09384;
+    --rule: rgba(233, 224, 211, 0.2);
+    --hair: rgba(233, 224, 211, 0.1);
+    --accent: #F26E30;
+    --accent-fill: #F26E30;
+    --success: #93B98F;
+    --danger: #F28B95;
   }
 }
 
-@keyframes hero-breathe {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.004);
-  }
+/* ---- grounds ----------------------------------------------------------
+   Fixed in both schemes. The selector doubles the class so it outranks the
+   scheme blocks above whatever the source order. */
+
+.ground {
+  background: var(--bg-0);
+  color: var(--ink-0);
 }
 
-@keyframes rule-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+/* The lab. Warm black, the header and footer of every page. */
+.ground.ground-ink {
+  color-scheme: dark;
+  --bg-0: #130E0A;
+  --bg-1: #1E1812;
+  --bg-2: #18120D;
+  --bg-3: #261E17;
+  --ink-0: #F3ECE2;
+  --ink-1: #C8BDAF;
+  --ink-2: #A09384;
+  --rule: rgba(233, 224, 211, 0.2);
+  --hair: rgba(233, 224, 211, 0.1);
+  --accent: #F26E30;
+  --accent-fill: #F26E30;
+  --success: #93B98F;
+  --danger: #F28B95;
 }
 
-@keyframes paper-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotateX(0deg);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0) rotateX(2deg);
-  }
+/* Ironwright. The specimen on a red field. No orange here: it would vanish. */
+.ground.ground-red {
+  color-scheme: dark;
+  --bg-0: #B90B1B;
+  --bg-1: #8F0613;
+  --bg-2: #A30917;
+  --bg-3: #8F0613;
+  --ink-0: #FFF3D6;
+  --ink-1: #FCE6C6;
+  --ink-2: #F8D6B4;
+  --rule: rgba(255, 243, 214, 0.38);
+  --hair: rgba(255, 243, 214, 0.2);
+  --accent: #F8DCAC;
+  --accent-fill: #F8DCAC;
+  --success: #FFF3D6;
+  --danger: #FFF3D6;
 }
 
-@keyframes first-reveal {
-  0% {
-    clip-path: inset(0 0 0 0);
-  }
-  100% {
-    clip-path: inset(0 0 100% 0);
-  }
+/* KVWarden. The bench: cool grey, so one orange reading is the only colour. */
+.ground.ground-bench {
+  color-scheme: light;
+  --bg-0: #E3E4E8;
+  --bg-1: #F1F2F5;
+  --bg-2: #D8DADF;
+  --bg-3: #CFD1D8;
+  --ink-0: #1C1B1E;
+  --ink-1: #45464D;
+  --ink-2: #585A62;
+  --rule: rgba(28, 27, 30, 0.2);
+  --hair: rgba(28, 27, 30, 0.1);
+  --accent: #A83A0A;
+  --accent-fill: #D94A10;
+  --success: #3A6549;
+  --danger: #A3122A;
+}
+
+/* mlxd. Black stage, copper light. */
+.ground.ground-copper {
+  color-scheme: dark;
+  --bg-0: #0B0908;
+  --bg-1: #17110E;
+  --bg-2: #110D0B;
+  --bg-3: #211813;
+  --ink-0: #FFF6EC;
+  --ink-1: #D2C4B6;
+  --ink-2: #A4968A;
+  --rule: rgba(255, 246, 236, 0.24);
+  --hair: rgba(255, 246, 236, 0.12);
+  --accent: #E8A07D;
+  --accent-fill: #E8A07D;
+  --success: #93B98F;
+  --danger: #F28B95;
+}
+
+/* Demos and drawings. White, with the construction lines left in. */
+.ground.ground-white {
+  color-scheme: light;
+  --bg-0: #F7F7F8;
+  --bg-1: #FFFFFF;
+  --bg-2: #ECECEE;
+  --bg-3: #E2E2E5;
+  --ink-0: #0E0E10;
+  --ink-1: #44454B;
+  --ink-2: #62656C;
+  --rule: rgba(14, 14, 16, 0.18);
+  --hair: rgba(14, 14, 16, 0.09);
+  --accent: #AE3D0B;
+  --accent-fill: #D94A10;
+  --guide: #8A9098;
+  --handle: #E5484D;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+    transition-delay: 0s !important;
     transition-duration: 0.001ms !important;
   }
 }

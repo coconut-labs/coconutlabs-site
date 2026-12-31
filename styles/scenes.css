@@ -1,0 +1,574 @@
+/* Scenes: one screen, one ground, the ring held still. See
+   components/brand/Scene.tsx for how the cut works. */
+
+.scene {
+  --ring-d: min(65svh, 39vw);
+  clip-path: inset(0);
+  position: relative;
+}
+
+.scene-ring {
+  height: var(--ring-d);
+  left: 69vw;
+  pointer-events: none;
+  position: fixed;
+  top: calc(50svh + var(--header-height) / 2);
+  transform: translate(-50%, -50%);
+  width: var(--ring-d);
+  z-index: 1;
+}
+
+.ring-img,
+.ring-overlay {
+  display: block;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.ring-overlay {
+  overflow: visible;
+}
+
+.scene-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: max(calc(100svh - var(--header-height)), 40rem);
+  padding: clamp(3rem, 7svh, 5.5rem) var(--space-page-x);
+  position: relative;
+}
+
+.scene-copy {
+  max-width: min(39vw, 36rem);
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- type ------------------------------------------------------------- */
+
+.display {
+  font-size: clamp(2.75rem, 6.1vw, 6.25rem);
+  font-weight: 500;
+  letter-spacing: -0.038em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.scene-title {
+  font-size: clamp(2.1rem, 3.7vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.lede {
+  color: var(--ink-1);
+  font-size: clamp(1.06rem, 1.25vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* The loud voice. One word per page at most. */
+.loud {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.76;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Readings are thin and tabular, the largest and lightest thing in view. */
+.reading {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.regime {
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+/* ---- specimen data ---------------------------------------------------- */
+
+.specs {
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.specs > div {
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  gap: 0 1rem;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  padding: 0.55rem 0;
+}
+
+.specs dt {
+  color: var(--ink-2);
+}
+
+.specs dd {
+  color: var(--ink-0);
+  margin: 0;
+}
+
+/* ---- buttons ---------------------------------------------------------- */
+
+.btn {
+  align-items: center;
+  border: 1px solid var(--ink-0);
+  border-radius: var(--rad);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  min-height: 48px;
+  padding: 0.6rem 1.25rem;
+  text-align: center;
+  transition:
+    background-color 180ms var(--ease-control),
+    color 180ms var(--ease-control);
+}
+
+.btn-solid {
+  background: var(--ink-0);
+  color: var(--bg-0);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--ink-0);
+}
+
+@media (hover: hover) {
+  .btn-solid:hover {
+    background: transparent;
+    color: var(--ink-0);
+  }
+
+  .btn-line:hover {
+    background: var(--ink-0);
+    color: var(--bg-0);
+  }
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--accent);
+  }
+}
+
+/* ---- the red scene ---------------------------------------------------- */
+
+/* Print grain, so a flat red field does not look like an empty div. */
+.ground-red.scene::after,
+.ground-red.room::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  content: "";
+  inset: 0;
+  opacity: 0.13;
+  pointer-events: none;
+  position: absolute;
+}
+
+.scene-word {
+  bottom: 2.4svh;
+  font-size: 10.85vw;
+  left: calc(var(--space-page-x) - 0.05em);
+  position: absolute;
+  z-index: 0;
+}
+
+.scene-red .scene-body {
+  padding-bottom: calc(10.4vw + 4svh);
+}
+
+/* Room for the two labels on the left of the specimen. */
+.scene-red .scene-copy {
+  max-width: min(32vw, 30rem);
+}
+
+.scene-red .scene-title {
+  font-size: clamp(1.9rem, 3.1vw, 3.1rem);
+}
+
+.leader {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 0.45;
+  vector-effect: none;
+}
+
+.leader-dot {
+  fill: var(--ink-0);
+}
+
+.leader-text {
+  fill: var(--ink-0);
+  font-family: var(--font-mono);
+  font-size: 5.1px;
+}
+
+/* ---- the gauge -------------------------------------------------------- */
+
+.tick {
+  stroke: var(--ink-0);
+  stroke-linecap: butt;
+  stroke-opacity: 0.17;
+  stroke-width: 1.7;
+  transition:
+    stroke 200ms linear calc(var(--i) * 7ms),
+    stroke-opacity 200ms linear calc(var(--i) * 7ms);
+}
+
+.tick[data-on] {
+  stroke: var(--ink-1);
+  stroke-opacity: 1;
+}
+
+[data-live] .tick[data-on] {
+  stroke: var(--accent-fill);
+}
+
+.gauge-value {
+  fill: var(--ink-0);
+  font-family: var(--font-sans);
+  font-size: 41px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  letter-spacing: -0.045em;
+}
+
+.gauge-label,
+.gauge-marker text {
+  fill: var(--ink-1);
+  font-family: var(--font-mono);
+  font-size: 5px;
+}
+
+.gauge-marker line {
+  stroke: var(--ink-0);
+  stroke-width: 0.9;
+}
+
+/* Two states, checked by the reader. The selected half is raised by value,
+   not by shadow, and carries the word as well as the colour. */
+.segmented {
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad);
+  display: inline-grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  padding: 3px;
+}
+
+.segmented label {
+  align-items: center;
+  border-radius: var(--rad);
+  color: var(--ink-1);
+  cursor: pointer;
+  display: flex;
+  font-size: 15px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  transition: background-color 200ms var(--ease-control);
+}
+
+.segmented input {
+  height: 1px;
+  opacity: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.segmented label:has(:checked) {
+  background: var(--bg-1);
+  color: var(--ink-0);
+  font-weight: 500;
+}
+
+.segmented label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- construction ----------------------------------------------------- */
+
+.ring-construction .guides * {
+  fill: none;
+  stroke: var(--guide, var(--ink-2));
+  stroke-width: 0.35;
+}
+
+.ring-construction .cut {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 1.1;
+}
+
+.ring-construction .notes line {
+  stroke: var(--ink-1);
+  stroke-width: 0.35;
+}
+
+.ring-construction .notes text {
+  fill: var(--ink-1);
+  font-family: var(--font-mono);
+  font-size: 5px;
+}
+
+.ring-construction .handles * {
+  fill: var(--handle, var(--accent));
+}
+
+/* ---- entries ----------------------------------------------------------
+   One per scene, and each one is what that thing does: the specimen gets its
+   labels, the gauge takes its reading, the drawing is drawn. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-hero .ring-img {
+    animation: ring-in 1400ms var(--ease-paper) both;
+  }
+
+  .scene-hero .scene-copy > * {
+    animation: rise 1000ms var(--ease-paper) both;
+    animation-delay: calc(140ms + var(--n, 0) * 90ms);
+  }
+
+  .scene-hero .scene-copy > :nth-child(2) {
+    --n: 1;
+  }
+
+  .scene-hero .scene-copy > :nth-child(3) {
+    --n: 2;
+  }
+
+  .leader {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 520ms var(--ease-paper) calc(200ms + var(--i) * 110ms);
+  }
+
+  .leader-dot,
+  .leader-text {
+    transition: opacity 320ms linear calc(200ms + var(--i) * 110ms);
+  }
+
+  .leader-text {
+    transition-delay: calc(480ms + var(--i) * 110ms);
+  }
+
+  [data-seen="no"] .leader {
+    stroke-dashoffset: 1;
+  }
+
+  [data-seen="no"] .leader-dot,
+  [data-seen="no"] .leader-text {
+    opacity: 0;
+  }
+
+  .guides *,
+  .cut {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 900ms var(--ease-paper);
+  }
+
+  .cut {
+    transition-delay: 420ms;
+  }
+
+  .notes,
+  .handles {
+    transition: opacity 400ms linear 900ms;
+  }
+
+  [data-seen="no"] .guides *,
+  [data-seen="no"] .cut {
+    stroke-dashoffset: 1;
+  }
+
+  [data-seen="no"] .notes,
+  [data-seen="no"] .handles {
+    opacity: 0;
+  }
+}
+
+@keyframes ring-in {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* ---- project rooms ---------------------------------------------------- */
+
+/* The top of a project page: same ground and same ring as its scene on the
+   home page, at a height that lets the page start. */
+.room {
+  position: relative;
+}
+
+.room-inner {
+  align-items: center;
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(38vw, 30rem));
+  padding: clamp(3rem, 7vw, 6rem) var(--space-page-x);
+  position: relative;
+  z-index: 1;
+}
+
+.room-ring {
+  aspect-ratio: 1;
+  position: relative;
+}
+
+.room-title {
+  font-size: clamp(3rem, 7.4vw, 7.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.room-title.loud {
+  font-size: clamp(2.5rem, 6.5vw, 6.6rem);
+  line-height: 0.95;
+}
+
+/* ---- narrow ----------------------------------------------------------- */
+
+@media (max-width: 899px), (max-height: 559px) {
+  .scene {
+    --ring-d: min(76vw, 21rem);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scene-ring {
+    left: auto;
+    margin: 2.75rem auto 0;
+    position: relative;
+    top: auto;
+    transform: none;
+  }
+
+  .scene-body {
+    display: block;
+    min-height: 0;
+    padding-block: 2.25rem 4rem;
+  }
+
+  .scene-copy,
+  .scene-red .scene-copy {
+    max-width: 38rem;
+  }
+
+  .scene-red .scene-ring {
+    --ring-d: min(55vw, 17rem);
+    margin-block: 3.5rem 1.5rem;
+  }
+
+  .leader-text {
+    font-size: 7px;
+  }
+
+  .scene-red .scene-body {
+    padding-bottom: 4rem;
+  }
+
+  .scene-word {
+    margin-bottom: 1.75rem;
+    position: static;
+  }
+
+  .gauge-label,
+  .gauge-marker text,
+  .ring-construction .notes text {
+    font-size: 6.4px;
+  }
+
+  .room-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .room-ring {
+    margin-inline: auto;
+    order: -1;
+    width: min(64vw, 18rem);
+  }
+}
+
+/* The facts under the hero: bottom left on a wide screen, in the flow on a
+   narrow one. */
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 900px) and (min-height: 700px) {
+  .hero-facts {
+    bottom: 1.75rem;
+    left: var(--space-page-x);
+    margin: 0;
+    position: absolute;
+  }
+}
+
+/* ---- inner pages ------------------------------------------------------ */
+
+.page-title {
+  font-size: clamp(2.6rem, 5.4vw, 5.25rem);
+  font-weight: 500;
+  letter-spacing: -0.038em;
+  line-height: 1;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+/* The 404: guides only, the two circles still dashed. */
+.ring-unbuilt .cut {
+  stroke-dasharray: 0.006 0.006;
+  stroke-width: 0.6;
+}
+
+.ring-unbuilt .notes {
+  display: none;
+}
+
+/* A drawing at tile size keeps its lines and drops its figures: they would be
+   too small to read. */
+.specimen-tile .notes {
+  display: none;
+}
