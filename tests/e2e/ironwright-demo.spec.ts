@@ -128,10 +128,36 @@ test("the copy button says it copied", async ({ page }) => {
   ]);
 });
 
-test("nothing scrolls sideways on a phone", async ({ page }) => {
+test("nothing sticks out sideways on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/projects/ironwright/demo");
   await page.getByText("First lines of the old files").click();
-  const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(over).toBeLessThanOrEqual(0);
+  await expect(page.locator("main pre").first()).toBeVisible();
+  // The page shell clips what sticks out, so the document width alone proves nothing, and
+  // text can run out of a box that fits. So measure every box and every line of text, and
+  // let only a box that scrolls by itself hide some of it.
+  const out = await page.locator("main").evaluate((main) => {
+    // Hidden on purpose: inside a box that scrolls, or only for screen readers.
+    const mayHide = (node: Node) => {
+      for (let p = node.parentElement; p && p !== main; p = p.parentElement)
+        if (["auto", "scroll"].includes(getComputedStyle(p).overflowX) || p.classList.contains("sr-only")) return true;
+      return false;
+    };
+    const found: string[] = [];
+    const walk = document.createTreeWalker(main, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      // An element's range would include what its scrollers hide, so only text uses one.
+      let rects = walk.currentNode instanceof Element ? walk.currentNode.getClientRects() : null;
+      if (!rects) {
+        const range = document.createRange();
+        range.selectNode(walk.currentNode);
+        rects = range.getClientRects();
+      }
+      const sticksOut = [...rects].some((r) => r.width > 0 && (r.right > innerWidth + 1 || r.left < -1));
+      if (sticksOut && !mayHide(walk.currentNode))
+        found.push(`${walk.currentNode.nodeName} "${(walk.currentNode.textContent ?? "").trim().slice(0, 40)}"`);
+    }
+    return found;
+  });
+  expect(out).toEqual([]);
 });
